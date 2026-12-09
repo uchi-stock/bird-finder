@@ -1781,15 +1781,28 @@ footer {
   margin: 4px 8px 4px 0;
 }
 
+/* 地図の吹き出し（Googleマップの吹き出しは、白い背景）。アプリの文字色（--fg）は、ダークモードで明るい色になり、
+   白い背景では読めない。吹き出しの中は、背景（白）に合う色を、明示する（コントラスト 4.5:1 以上。#259） */
+.map-popup {
+  color: #1c1c1c;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.map-popup-name {
+  color: #000;
+}
+
 .popup-battle {
   display: block;
   margin-top: 6px;
-  padding: 6px 12px;
-  border: 1px solid var(--line);
+  padding: 6px 14px;
+  border: 1px solid #2f7d4f;
   border-radius: 999px;
-  background: var(--card);
-  color: var(--fg);
+  background: #2f7d4f;
+  color: #fff;
   font: inherit;
+  font-weight: bold;
 }
 
 /* 画像の動きは、transformだけで動かす（描画を軽くする）。「動きを減らす」設定では動かさない */

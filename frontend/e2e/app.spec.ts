@@ -429,6 +429,37 @@ test.describe("みんなの観察（地図）", () => {
     await expect(page.getByTestId("map-canvas")).toBeVisible();
     expect(errors).toEqual([]);
   });
+
+  for (const scheme of ["light", "dark"] as const) {
+    test(`地図の吹き出し（ダミーのバトルの入口）の文字は、${scheme === "dark" ? "ダークモード" : "ライトモード"}でも、背景に対して、読める（コントラスト4.5:1以上。#259）`, async ({ page }, testInfo) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.route("https://*.execute-api.ap-northeast-1.amazonaws.com/**", (r) =>
+        r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ items: [] }) }),
+      );
+      await openApp(page);
+      await gotoTab(page, /地図/);
+      await page.getByRole("button", { name: "みんなの観察" }).click();
+      await page.locator(".bird-pin.dummy").first().dispatchEvent("click");
+      await expect(page.getByRole("button", { name: "バトルする" })).toBeVisible();
+      const ratios = await page.evaluate(() => {
+        const parse = (c: string) => (c.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+        const lum = ([r, g, b]: number[]) => {
+          const f = (v: number) => ((v /= 255) <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+          return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+        };
+        const contrast = (a: string, b: string) => {
+          const [x, y] = [lum(parse(a)), lum(parse(b))];
+          return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+        };
+        const bubble = getComputedStyle(document.querySelector(".gm-style-iw-d")!).backgroundColor; // 吹き出しの背景（白）
+        const btn = getComputedStyle(document.querySelector(".popup-battle")!);
+        const text = (sel: string) => contrast(getComputedStyle(document.querySelector(sel)!).color, bubble);
+        return { 名前: text(".map-popup-name"), 説明: text(".map-popup div"), ボタン: contrast(btn.color, btn.backgroundColor) };
+      });
+      for (const [name, ratio] of Object.entries(ratios)) expect(ratio, `${name}のコントラスト（${scheme}）`).toBeGreaterThanOrEqual(4.5);
+      await shoot(page, testInfo, `map-popup-${scheme}`, `地図の吹き出し（${scheme === "dark" ? "ダーク" : "ライト"}）`, { fullPage: false });
+    });
+  }
 });
 
 for (const size of SIZES) {
