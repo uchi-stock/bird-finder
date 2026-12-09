@@ -778,7 +778,7 @@ footer {
   font-size: 0.95rem;
 }
 
-/* 地図。.map-wrapのisolationは、地図の中の層（Leafletは400〜1000、地図の部品は500）を、地図の中に閉じ込める。
+/* 地図。.map-wrapのisolationは、地図の中の層（Googleマップは、内部で大きなz-indexを使う。地図の部品は500）を、地図の中に閉じ込める。
    閉じ込めないと、ヘッダーやメニュー（z-index 5・40）より上に出て、ハンバーガーやメニューの項目を、地図がタップで奪う（#209） */
 .map-wrap {
   flex: 1;
@@ -816,7 +816,7 @@ footer {
   position: absolute;
   left: 10px;
   right: 10px;
-  bottom: 34px;
+  bottom: 50px;
   z-index: 500;
   margin: 0;
   padding: 8px 10px;
@@ -835,9 +835,14 @@ footer {
   font-size: 0.75rem;
 }
 
+/* ピンは、Googleマップの印（AdvancedMarkerElement）の中身にする。印は、下端が位置に合うため、半分、下げて、中心を合わせる */
 .bird-pin {
+  position: relative;
+  width: 34px;
+  height: 34px;
   background: none;
   border: none;
+  transform: translateY(50%);
 }
 
 .bird-pin .pin-emoji {
@@ -868,8 +873,29 @@ footer {
   text-align: center;
 }
 
-.leaflet-container {
-  font: inherit;
+/* 現在地の青い印 */
+.map-me {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #3b8cff;
+  border: 2px solid #1d6fe0;
+  box-shadow: 0 0 0 4px rgb(59 140 255 / 25%);
+  transform: translateY(50%);
+}
+
+/* 周辺環境の判定にOpenStreetMapのデータを使っているため、出典を出す（Googleの出典は、地図が自分で出す） */
+.map-credit {
+  position: absolute;
+  left: 8px;
+  bottom: 30px;
+  z-index: 500;
+  margin: 0;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 75%);
+  color: #333;
+  font-size: 10px;
 }
 
 /* 拡大表示: 読み込み済みの小さい版を先に出し、大きい版が読み込めたら重ねて切り替える */

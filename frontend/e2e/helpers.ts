@@ -1,4 +1,5 @@
 import { expect, type Page, type TestInfo } from "@playwright/test";
+import path from "node:path";
 import { captureScreenshot } from "./screenshot.js";
 
 // 外部サービス（写真・音源・地図・環境判定）は、CIから実際に呼ばない。すべてモックして、結果を安定させる
@@ -12,12 +13,16 @@ const BLOCKED_HOSTS = [
   "overpass.private.coffee",
   "maps.mail.ru",
   "nominatim.openstreetmap.org",
+  "maps.googleapis.com",
+  "maps.gstatic.com",
   "cyberjapandata.gsi.go.jp",
   "fonts.googleapis.com",
   "fonts.gstatic.com",
 ];
 
 export async function mockExternal(page: Page): Promise<void> {
+  // 地図は、偽のGoogleマップ（外部へ通信せず、APIキーも要らない。単体テストと同じファイル）に差し替える（#257）
+  await page.addInitScript({ path: path.join(process.cwd(), "e2e", "fakeGoogleMaps.js") });
   // 起動時刻に依存して候補が変わらないよう、時刻は朝10時に固定する
   await page.addInitScript(() => {
     Date.prototype.getHours = () => 10;
@@ -54,14 +59,14 @@ export async function showResults(page: Page): Promise<void> {
 /**
  * スクリーンショットを撮る。撮影前に、フォントと、画面に見えている画像の読み込みを待つ。
  * 見えている画像が読み込めていなければ、失敗させる（壊れた画像が写ったまま、通ってしまうのを防ぐ）。
- * 地図のタイル（外部の地図サービスを遮断しているため、読み込めない）は、対象外
+ * 地図の中（偽のGoogleマップ。外部の地図サービスは遮断している）は、対象外
  */
 export async function shoot(page: Page, testInfo: TestInfo, name: string, caption: string, options?: { fullPage?: boolean }): Promise<void> {
   await page.evaluate(async () => {
     await document.fonts.ready;
     const visible = (i: HTMLImageElement) => {
       const r = i.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight && !i.closest(".leaflet-container");
+      return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight && !i.closest(".map-canvas");
     };
     const pending = [...document.images].filter((i) => visible(i) && !i.complete);
     // 読み込みを待つ。長くかかっても、5秒で打ち切る（壊れているかは、後で判定する）
@@ -73,7 +78,7 @@ export async function shoot(page: Page, testInfo: TestInfo, name: string, captio
   const broken = await page.evaluate(() => {
     const visible = (i: HTMLImageElement) => {
       const r = i.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight && !i.closest(".leaflet-container");
+      return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight && !i.closest(".map-canvas");
     };
     return [...document.images].filter((i) => visible(i) && (!i.complete || i.naturalWidth === 0)).map((i) => i.getAttribute("src") || "(src なし)");
   });
