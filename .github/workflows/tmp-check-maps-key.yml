@@ -22,10 +22,15 @@ jobs:
           curl -sSL -o index.html https://uchi-stock.github.io/bird-finder/
           JS=$(grep -o 'assets/index-[^"]*\.js' index.html | head -1)
           curl -sSL -o main.js "https://uchi-stock.github.io/bird-finder/$JS"
+          # 地図は、地図タブを開いたときに読み込む別のファイル（MapView-*.js）に入っている
+          for f in $(grep -o 'MapView-[A-Za-z0-9_-]*\.js' main.js | sort -u); do
+            curl -sSL -o "$f" "https://uchi-stock.github.io/bird-finder/assets/$f"
+          done
           python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
-          import re
-          s = open("main.js", encoding="utf-8", errors="ignore").read()
+          import glob, re
+          s = "".join(open(f, encoding="utf-8", errors="ignore").read() for f in ["main.js", *glob.glob("MapView-*.js")])
           keys = set(re.findall(r"AIza[0-9A-Za-z_\-]{35}", s))
+          print("調べたファイル:", ["main.js", *glob.glob("MapView-*.js")])
           print("Googleのキーらしい文字列:", len(keys), "件（値は表示しない）")
           print("maps.googleapis.com の参照:", "maps.googleapis.com" in s)
           PY
