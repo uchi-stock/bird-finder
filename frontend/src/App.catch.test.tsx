@@ -144,6 +144,7 @@ describe("App: 捕まえる・図鑑", () => {
       fireEvent.click(detail());
       gotoTabSync(/地図/);
       expect(await screen.findByText(/位置が取れなかった記録が1件あります/)).toBeInTheDocument();
+      await waitFor(() => expect(document.querySelector(".fake-gmap")).not.toBeNull()); // 地図ができてから、ピンが無いことを確かめる
       expect(document.querySelectorAll(".bird-pin")).toHaveLength(0);
     } finally {
       vi.useRealTimers();
@@ -153,7 +154,7 @@ describe("App: 捕まえる・図鑑", () => {
     await renderApp();
     await gotoTab(/地図/);
     expect(await screen.findByText(/見つけた場所つきの記録がありません/)).toBeInTheDocument();
-    expect(document.querySelector(".leaflet-control-attribution")).toHaveTextContent("OpenStreetMap");
+    expect(document.querySelector(".map-credit")).toHaveTextContent("OpenStreetMap");
     await gotoTab("探す");
     expect(screen.getByPlaceholderText(/ホーホケキョ/)).toBeInTheDocument();
   });

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
+import { AUTH_FAILURE_EVENT, GoogleMapsUnavailable, loadGoogleMaps, type GoogleMaps } from "../googleMaps";
 import type { MapPoint } from "../domain/sightings";
 import type { LatLon } from "../domain/privacy";
 import type { Bounds } from "../domain/shared";
@@ -24,11 +23,28 @@ interface Props {
 
 // みんなの観察を取得できる縮尺（これより広いと、区画が多すぎて取得しない）。切り替えたとき、これより広ければ寄せる
 const SHARED_MIN_ZOOM = 12;
-const DEFAULT_CENTER: [number, number] = [35.65, 139.54]; // 多摩川中流域
-const TILE_URL = "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png";
-// 出典: 地図は国土地理院、周辺環境の判定はOpenStreetMapのデータを使っているため、あわせて表示する
-const ATTRIBUTION =
-  '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noreferrer">地理院タイル</a> ・ データ: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors';
+const DEFAULT_CENTER = { lat: 35.65, lng: 139.54 }; // 多摩川中流域
+// AdvancedMarkerElementは、地図IDが要る。DEMO_MAP_IDは、Googleが用意した、試験用の地図ID（課金は変わらない）
+const MAP_ID = "DEMO_MAP_ID";
+
+type Marker = google.maps.marker.AdvancedMarkerElement;
+
+/** ピンの見た目（絵文字の丸。件数があれば、右上に件数）。クラス名は、CSS（.bird-pin）で装飾する */
+function pinElement(className: string, emoji: string, badge?: { className: string; text: string }): HTMLElement {
+  const el = document.createElement("div");
+  el.className = className;
+  const e = document.createElement("span");
+  e.className = "pin-emoji";
+  e.textContent = emoji;
+  el.append(e);
+  if (badge) {
+    const b = document.createElement("b");
+    b.className = badge.className;
+    b.textContent = badge.text;
+    el.append(b);
+  }
+  return el;
+}
 
 function popupContent(name: string, p: MapPoint): HTMLElement {
   const el = document.createElement("div");
@@ -40,139 +56,197 @@ function popupContent(name: string, p: MapPoint): HTMLElement {
   return el;
 }
 
-function drawPins(layer: L.LayerGroup, list: MapPoint[], speciesLabel: Props["speciesLabel"], className: string): void {
-  for (const p of list) {
-    const { name, emoji } = speciesLabel(p.speciesId);
-    const icon = L.divIcon({
-      className,
-      html: `<span class="pin-emoji">${emoji}</span>${p.count > 1 ? `<b class="pin-count">${p.count}</b>` : ""}`,
-      iconSize: [34, 34],
-      iconAnchor: [17, 17],
-    });
-    L.marker([p.lat, p.lon], { icon, title: name }).bindPopup(popupContent(name, p)).addTo(layer);
+/** ダミーのポップアップ。ダミーである旨・地点・いる可能性と、「バトルする」 */
+function dummyPopupContent(name: string, p: DummyPoint, onBattle?: (speciesId: string) => void): HTMLElement {
+  const el = document.createElement("div");
+  const strong = document.createElement("strong");
+  strong.textContent = `（ダミー）${name}`;
+  const warn = document.createElement("div");
+  warn.textContent = "ダミーデータ（実際の観察ではありません）";
+  const info = document.createElement("div");
+  info.textContent = `${p.spotLabel}・いる可能性: ${p.likelihood}`;
+  el.append(strong, warn, info);
+  if (onBattle) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "popup-battle";
+    btn.textContent = "バトルする";
+    btn.addEventListener("click", () => onBattle(p.speciesId));
+    el.append(btn);
   }
+  return el;
 }
 
-/** ダミーのピン。破線の枠・灰色がかった色・「ダミー」の札で、本物の記録と取り違えないようにする */
-function drawDummyPins(layer: L.LayerGroup, list: DummyPoint[], speciesLabel: Props["speciesLabel"], onBattle?: (speciesId: string) => void): void {
-  for (const p of list) {
-    const { name, emoji } = speciesLabel(p.speciesId);
-    const icon = L.divIcon({
-      className: "bird-pin dummy",
-      html: `<span class="pin-emoji">${emoji}</span><b class="pin-dummy">ダミー</b>`,
-      iconSize: [28, 28],
-      iconAnchor: [14, 14],
-    });
-    const el = document.createElement("div");
-    const strong = document.createElement("strong");
-    strong.textContent = `（ダミー）${name}`;
-    const warn = document.createElement("div");
-    warn.textContent = "ダミーデータ（実際の観察ではありません）";
-    const info = document.createElement("div");
-    info.textContent = `${p.spotLabel}・いる可能性: ${p.likelihood}`;
-    el.append(strong, warn, info);
-    if (onBattle) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "popup-battle";
-      btn.textContent = "バトルする";
-      btn.addEventListener("click", () => onBattle(p.speciesId));
-      el.append(btn);
-    }
-    L.marker([p.lat, p.lon], { icon, title: `（ダミー）${name}` }).bindPopup(el).addTo(layer);
+/** 指定した点がすべて見える範囲へ寄せる。1点なら、その点へ。寄せすぎないよう、拡大の上限を超えたら戻す */
+function fitPoints(gm: GoogleMaps, map: google.maps.Map, pts: { lat: number; lon: number }[], maxZoom: number): void {
+  if (pts.length === 0) return;
+  if (pts.length === 1) {
+    map.setCenter({ lat: pts[0].lat, lng: pts[0].lon });
+    map.setZoom(maxZoom);
+    return;
   }
+  const bounds = new gm.LatLngBounds();
+  for (const p of pts) bounds.extend({ lat: p.lat, lng: p.lon });
+  map.fitBounds(bounds, 40);
+  gm.event.addListenerOnce(map, "idle", () => {
+    if ((map.getZoom() ?? 0) > maxZoom) map.setZoom(maxZoom);
+  });
+}
+
+function clearMarkers(list: Marker[]): void {
+  for (const m of list) m.map = null;
+  list.length = 0;
+}
+
+/** 読み込めなかった理由の案内（画面の注記） */
+function unavailableMessage(e: unknown): string {
+  if (e instanceof GoogleMapsUnavailable && e.reason === "no-key") return "Google マップの API キーが設定されていないため、地図を表示できません。";
+  return "Google マップを読み込めませんでした。通信の状況を確かめて、もう一度開いてください。";
 }
 
 /** 地図に、見つけた鳥をプロットする。位置はぼかし済みの点だけを受け取る（正確な位置は渡さない） */
 export default function MapView({ points, speciesLabel, withoutLocation, locate, shared, dummy, onBattle }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<L.Map | null>(null);
-  const layerRef = useRef<L.LayerGroup | null>(null);
-  const sharedLayerRef = useRef<L.LayerGroup | null>(null);
-  const dummyLayerRef = useRef<L.LayerGroup | null>(null);
+  const [gm, setGm] = useState<GoogleMaps | null>(null);
+  const [map, setMap] = useState<google.maps.Map | null>(null);
+  const infoRef = useRef<google.maps.InfoWindow | null>(null);
+  const mineRef = useRef<Marker[]>([]);
+  const sharedRef = useRef<Marker[]>([]);
+  const dummyRef = useRef<Marker[]>([]);
+  const meRef = useRef<Marker | null>(null);
   const [mode, setMode] = useState<"mine" | "all">("mine");
-  const meRef = useRef<L.CircleMarker | null>(null);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [mapError, setMapError] = useState("");
 
+  // Google Mapsを読み込む。キーが無い・読み込めない・認証に失敗したときは、案内を出す（アプリ全体は壊さない）
   useEffect(() => {
-    if (!elRef.current || mapRef.current) return;
-    const map = L.map(elRef.current, { zoomControl: false, attributionControl: true }).setView(DEFAULT_CENTER, 11);
-    map.attributionControl.setPrefix(false);
-    L.tileLayer(TILE_URL, { attribution: ATTRIBUTION, maxZoom: 18 }).addTo(map);
-    layerRef.current = L.layerGroup().addTo(map);
-    sharedLayerRef.current = L.layerGroup().addTo(map);
-    dummyLayerRef.current = L.layerGroup().addTo(map);
-    mapRef.current = map;
+    let cancelled = false;
+    loadGoogleMaps().then(
+      (maps) => {
+        if (!cancelled) setGm(maps);
+      },
+      (e: unknown) => {
+        if (!cancelled) setMapError(unavailableMessage(e));
+      },
+    );
+    const onAuthFailure = () => setMapError("Google マップの API キーが使えません（キーの制限・無効など）。設定を確かめてください。");
+    globalThis.addEventListener(AUTH_FAILURE_EVENT, onAuthFailure);
     return () => {
-      map.remove();
-      mapRef.current = null;
-      layerRef.current = null;
-      sharedLayerRef.current = null;
-      dummyLayerRef.current = null;
-      meRef.current = null;
+      cancelled = true;
+      globalThis.removeEventListener(AUTH_FAILURE_EVENT, onAuthFailure);
     };
   }, []);
 
+  // 地図を作る
   useEffect(() => {
-    const map = mapRef.current;
-    const layer = layerRef.current;
-    if (!map || !layer) return;
-    layer.clearLayers();
+    if (!gm || !elRef.current) return;
+    const m = new gm.Map(elRef.current, {
+      center: DEFAULT_CENTER,
+      zoom: 11,
+      mapId: MAP_ID,
+      disableDefaultUI: true,
+      gestureHandling: "greedy",
+      clickableIcons: false,
+    });
+    infoRef.current = new gm.InfoWindow();
+    setMap(m);
+    const mine = mineRef.current;
+    const sharedPins = sharedRef.current;
+    const dummyPins = dummyRef.current;
+    return () => {
+      infoRef.current?.close();
+      clearMarkers(mine);
+      clearMarkers(sharedPins);
+      clearMarkers(dummyPins);
+      if (meRef.current) meRef.current.map = null;
+      meRef.current = null;
+      setMap(null);
+    };
+  }, [gm]);
+
+  /** ピンを置く。タップすると、ポップアップを開く */
+  const place = (list: Marker[], position: { lat: number; lon: number }, content: HTMLElement, title: string, popup: HTMLElement) => {
+    if (!gm || !map) return;
+    const marker = new gm.marker.AdvancedMarkerElement({ map, position: { lat: position.lat, lng: position.lon }, content, title });
+    marker.addListener("click", () => {
+      infoRef.current?.setContent(popup);
+      infoRef.current?.open({ map, anchor: marker });
+    });
+    list.push(marker);
+  };
+
+  const drawPins = (list: Marker[], pts: MapPoint[], className: string) => {
+    for (const p of pts) {
+      const { name, emoji } = speciesLabel(p.speciesId);
+      place(list, p, pinElement(className, emoji, p.count > 1 ? { className: "pin-count", text: String(p.count) } : undefined), name, popupContent(name, p));
+    }
+  };
+
+  // 自分の記録
+  useEffect(() => {
+    if (!gm || !map) return;
+    clearMarkers(mineRef.current);
     if (mode !== "mine") return;
-    drawPins(layer, points, speciesLabel, "bird-pin");
-    if (points.length > 0) map.fitBounds(L.latLngBounds(points.map((p) => [p.lat, p.lon] as [number, number])), { padding: [40, 40], maxZoom: 14 });
-  }, [points, speciesLabel, mode]);
+    drawPins(mineRef.current, points, "bird-pin");
+    fitPoints(gm, map, points, 14);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 描く内容は、点・種の表示名・モードで決まる
+  }, [gm, map, points, speciesLabel, mode]);
 
   // みんなの観察: 表示範囲が変わるたびに、その範囲の記録を取得する（動かしている間は待つ）
   const loadShared = shared?.load;
   useEffect(() => {
-    const map = mapRef.current;
     if (!map || mode !== "all" || !loadShared) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const request = () => {
-      const b = map.getBounds();
-      loadShared({ south: b.getSouth(), west: b.getWest(), north: b.getNorth(), east: b.getEast() });
+      const b = map.getBounds()?.toJSON(); // 地図が落ち着く（最初のidle）まで、表示範囲は、まだ無い
+      if (b) loadShared({ south: b.south, west: b.west, north: b.north, east: b.east });
     };
-    const onMove = () => {
+    const onIdle = () => {
       clearTimeout(timer);
       timer = setTimeout(request, 500);
     };
     request();
-    if (map.getZoom() < SHARED_MIN_ZOOM) map.setZoom(SHARED_MIN_ZOOM); // 寄せた後のmoveendで、あらためて取得する
-    map.on("moveend", onMove);
+    if ((map.getZoom() ?? 0) < SHARED_MIN_ZOOM) map.setZoom(SHARED_MIN_ZOOM); // 寄せた後のidleで、あらためて取得する
+    const listener = map.addListener("idle", onIdle);
     return () => {
       clearTimeout(timer);
-      map.off("moveend", onMove);
+      listener.remove();
     };
-  }, [mode, loadShared]);
+  }, [map, mode, loadShared]);
 
   const sharedPoints = shared?.points;
   useEffect(() => {
-    const layer = sharedLayerRef.current;
-    if (!layer) return;
-    layer.clearLayers();
-    if (mode === "all" && sharedPoints) drawPins(layer, sharedPoints, speciesLabel, "bird-pin shared");
-  }, [sharedPoints, speciesLabel, mode]);
+    if (!gm || !map) return;
+    clearMarkers(sharedRef.current);
+    if (mode === "all" && sharedPoints) drawPins(sharedRef.current, sharedPoints, "bird-pin shared");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 描く内容は、共有の点・種の表示名・モードで決まる
+  }, [gm, map, sharedPoints, speciesLabel, mode]);
 
   // ダミー: 「みんなの観察」に、本物の記録と別のレイヤーで混ぜる（札・破線の枠で区別する）。本物の記録の取得・表示には影響しない
   useEffect(() => {
-    const layer = dummyLayerRef.current;
-    if (!layer) return;
-    layer.clearLayers();
-    if (mode === "all" && dummy) drawDummyPins(layer, dummy, speciesLabel, onBattle);
-  }, [dummy, speciesLabel, mode, onBattle]);
+    if (!gm || !map) return;
+    clearMarkers(dummyRef.current);
+    if (mode !== "all" || !dummy) return;
+    for (const p of dummy) {
+      const { name, emoji } = speciesLabel(p.speciesId);
+      place(dummyRef.current, p, pinElement("bird-pin dummy", emoji, { className: "pin-dummy", text: "ダミー" }), `（ダミー）${name}`, dummyPopupContent(name, p, onBattle));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 描く内容は、ダミー・種の表示名・モード・バトルの入口で決まる
+  }, [gm, map, dummy, speciesLabel, mode, onBattle]);
 
   const goToMe = async () => {
     setBusy(true);
     setMsg("");
     try {
       const me = await locate();
-      const map = mapRef.current;
-      if (!map) return;
-      meRef.current?.remove();
-      meRef.current = L.circleMarker([me.lat, me.lon], { radius: 8, color: "#1d6fe0", fillColor: "#3b8cff", fillOpacity: 0.9 }).addTo(map);
-      map.setView([me.lat, me.lon], 14);
+      if (!gm || !map) return;
+      if (meRef.current) meRef.current.map = null;
+      const dot = document.createElement("div");
+      dot.className = "map-me";
+      meRef.current = new gm.marker.AdvancedMarkerElement({ map, position: { lat: me.lat, lng: me.lon }, content: dot, title: "現在地" });
+      map.setCenter({ lat: me.lat, lng: me.lon });
+      map.setZoom(14);
     } catch (e) {
       setMsg(e instanceof Error ? e.message : "現在地を取得できませんでした");
     } finally {
@@ -199,19 +273,25 @@ export default function MapView({ points, speciesLabel, withoutLocation, locate,
         </span>
         {busy ? "取得中…" : "現在地へ"}
       </button>
-      {mode === "all" && shared && (shared.loading || shared.message || (dummy && dummy.length > 0)) && (
+      {mapError && (
+        <p className="map-note" role="status">
+          {mapError}
+        </p>
+      )}
+      {!mapError && mode === "all" && shared && (shared.loading || shared.message || (dummy && dummy.length > 0)) && (
         <p className={dummy && dummy.length > 0 ? "map-note dummy-note" : "map-note"} role="status">
           {shared.loading ? "みんなの観察を取得しています…" : shared.message}
           {dummy && dummy.length > 0 && <>{shared.loading || shared.message ? " " : ""}「ダミー」の札つきのピンは、実際の観察ではありません（バトルの試作用）。</>}
         </p>
       )}
-      {mode === "mine" && points.length === 0 && (
+      {!mapError && mode === "mine" && points.length === 0 && (
         <p className="map-note" role="status">
           見つけた場所つきの記録がありません。鳥を捕まえると、見つけた場所（約1kmにぼかした位置）がここに出ます。
         </p>
       )}
       {withoutLocation > 0 && <p className="map-note small">位置が取れなかった記録が{withoutLocation}件あります（地図には出ません）。</p>}
       {msg && <p className="map-note small">{msg}</p>}
+      <p className="map-credit">周辺環境の判定: © OpenStreetMap contributors</p>
     </div>
   );
 }

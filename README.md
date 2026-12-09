@@ -110,6 +110,15 @@ standard-tech-stackの「選定の考え方」に沿って要否を判断した�
 - 結果が変わったときだけPRとして出し、自動で反映される（PRはCIを待たずにマージされるため、コミットの前に、結果の検査（単体テスト）を実行し、失敗したらPRを出さない）。今の画像と選んだ画像の表は、実行のJob Summaryで確認できる（気になれば、そのPRを戻せる）
 - 毎回入れ替わらないよう、選び直し済みの写真は、明らかに良い候補があるときだけ入れ替える。検索の失敗が多いとき（障害）は、何も書き換えない。図版・絵画・標本・Public domainの画像は使わない
 
+## 地図（Googleマップ）
+
+- 地図は、Google Maps JavaScript APIで表示する（ピンは`AdvancedMarkerElement`。読み込みは`frontend/src/googleMaps.ts`）
+- APIキーは、GitHubのOrganization Secret `GOOGLE_MAPS_API_KEY`から、デプロイ時に、ビルドへ注入する（`VITE_GOOGLE_MAPS_API_KEY`。`cd.yml`）
+- キーはブラウザに出る前提である。Google Cloudで、HTTPリファラー制限（公開URL）、APIの制限（Maps JavaScript API）、クォータの上限・予算アラートを設定する
+- キーが無い環境（ローカル・フォーク・CI）では、地図の代わりに案内を出す。アプリ全体は壊れない
+- テスト・E2Eは、偽のGoogleマップ（`frontend/e2e/fakeGoogleMaps.js`）で動く。外部へ通信せず、キーも要らない
+- 周辺環境の判定にOpenStreetMapのデータを使うため、出典（© OpenStreetMap contributors）を、地図の左下に出す。Googleの出典は、地図が自分で出す
+
 ## アプリアイコン・ファビコン
 
 元画像は`frontend/icon-source/app-icon-source.png`である。各サイズ（`frontend/public/`のアイコン・ファビコン）は、`frontend/icon-source/make_icons.py`で作る。

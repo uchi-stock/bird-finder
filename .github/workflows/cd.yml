@@ -18,6 +18,10 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      # Googleマップ（#257）のAPIキー。ビルドへ注入する（Organization Secret）。ブラウザに出るキーのため、
+      # Google Cloud側で、HTTPリファラー制限（公開URL）と、APIの制限（Maps JavaScript API）を設定しておく
+      VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page-url }}

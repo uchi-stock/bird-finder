@@ -330,7 +330,7 @@ for (const size of SIZES) {
     test("地図の画面で、メニューを開いても、地図の部品が、メニューの上に出ない（ハンバーガーが押せる。#209）", async ({ page }) => {
       await openApp(page);
       await gotoTab(page, /地図/);
-      await page.waitForSelector(".leaflet-container");
+      await page.waitForSelector(".fake-gmap");
       // 地図の画面で、ハンバーガーが、いちばん上にあり、押せる
       const topAtMenuButton = await page.evaluate(() => {
         const b = document.querySelector(".menu-btn")!.getBoundingClientRect();
@@ -339,10 +339,10 @@ for (const size of SIZES) {
       expect(topAtMenuButton).toContain("menu-btn");
       await page.getByRole("button", { name: "メニュー" }).click();
       await expect(page.getByRole("dialog", { name: "メニュー" })).toBeVisible();
-      // 地図の部品（切り替え・現在地・注記・拡大縮小・出典）が、メニューの背景より上に出て、タップを奪わない
+      // 地図の部品（切り替え・現在地・注記・出典）が、メニューの背景より上に出て、タップを奪わない
       const over = await page.evaluate(() => {
         const list: string[] = [];
-        for (const sel of [".map-locate", ".map-mode", ".map-note", ".leaflet-control-zoom", ".leaflet-control-attribution"]) {
+        for (const sel of [".map-locate", ".map-mode", ".map-note", ".map-credit"]) {
           const target = document.querySelector(sel);
           if (!target) continue;
           const r = target.getBoundingClientRect();

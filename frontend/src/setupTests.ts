@@ -1,6 +1,10 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
+import fakeGoogleMaps from "../e2e/fakeGoogleMaps.js?raw";
 import { afterEach } from "vitest";
+
+// 偽のGoogleマップ（E2Eと同じファイル）。本物は、外部へ通信し、APIキーが要るため、テストでは使わない（#257）
+new Function(fakeGoogleMaps)();
 
 afterEach(() => cleanup());
 
