@@ -48,7 +48,9 @@ function pinElement(className: string, emoji: string, badge?: { className: strin
 
 function popupContent(name: string, p: MapPoint): HTMLElement {
   const el = document.createElement("div");
+  el.className = "map-popup";
   const strong = document.createElement("strong");
+  strong.className = "map-popup-name";
   strong.textContent = name;
   const info = document.createElement("div");
   info.textContent = `${p.date}・${p.count}件（約1kmの範囲）`;
@@ -59,7 +61,9 @@ function popupContent(name: string, p: MapPoint): HTMLElement {
 /** ダミーのポップアップ。ダミーである旨・地点・いる可能性と、「バトルする」 */
 function dummyPopupContent(name: string, p: DummyPoint, onBattle?: (speciesId: string) => void): HTMLElement {
   const el = document.createElement("div");
+  el.className = "map-popup";
   const strong = document.createElement("strong");
+  strong.className = "map-popup-name";
   strong.textContent = `（ダミー）${name}`;
   const warn = document.createElement("div");
   warn.textContent = "ダミーデータ（実際の観察ではありません）";

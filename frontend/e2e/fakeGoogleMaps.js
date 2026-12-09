@@ -3,6 +3,7 @@
 // アプリ（src/googleMaps.ts）は、window.google.mapsがすでにあれば、スクリプトを読み込まず、それを使う。
 // アプリが使う部分だけを、本物と同じ名前・同じ形で作る: Map・AdvancedMarkerElement・InfoWindow・LatLngBounds・event・importLibrary。
 // 画面には、ピン（content）とポップアップ（InfoWindowの中身）を、地図の要素の中へ、そのまま置く。
+// 吹き出しは、本物と同じく、背景が白で、文字色は、指定せず、ページから引き継ぐ（ダークモードの読みにくさを、再現できるように）。
 (function () {
   if (window.google && window.google.maps && window.google.maps.__fake) return;
 
@@ -54,7 +55,7 @@
       if (!map) return;
       const box = document.createElement("div");
       box.className = "gm-style-iw-d";
-      box.style.cssText = "position:absolute;left:12px;top:64px;max-width:60%;z-index:5;padding:8px;background:#fff;color:#000;border:1px solid #999;border-radius:6px";
+      box.style.cssText = "position:absolute;left:12px;top:64px;max-width:60%;z-index:5;padding:8px;background:#fff;border:1px solid #999;border-radius:6px";
       if (typeof this.content === "string") box.textContent = this.content;
       else if (this.content) box.append(this.content);
       map.layer.append(box);

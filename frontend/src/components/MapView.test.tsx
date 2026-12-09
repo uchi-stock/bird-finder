@@ -32,6 +32,7 @@ describe("MapView（Googleマップ。#257）", () => {
     await waitFor(() => expect(pins(container)).toHaveLength(1));
     fireEvent.click(container.querySelector(".bird-pin") as HTMLElement);
     await waitFor(() => expect(container.querySelector(".gm-style-iw-d")).not.toBeNull());
+    expect(container.querySelector(".gm-style-iw-d .map-popup")).not.toBeNull(); // 吹き出しの中は、専用のクラスで、文字色を明示する（#259）
     expect(container.querySelector(".gm-style-iw-d")).toHaveTextContent("スズメ");
     expect(container.querySelector(".gm-style-iw-d")).toHaveTextContent("2026-11-15・2件（約1kmの範囲）");
   });
@@ -187,6 +188,7 @@ describe("MapView（Googleマップ。#257）", () => {
       fireEvent.click(container.querySelector(".bird-pin.dummy") as HTMLElement);
       await waitFor(() => expect(container.querySelector(".gm-style-iw-d")).not.toBeNull());
       const popup = container.querySelector(".gm-style-iw-d");
+      expect(popup?.querySelector(".map-popup")).not.toBeNull();
       expect(popup).toHaveTextContent("（ダミー）スズメ");
       expect(popup).toHaveTextContent("ダミーデータ（実際の観察ではありません）");
       expect(popup).toHaveTextContent("ダミー地点A（水辺）・いる可能性: 中");
