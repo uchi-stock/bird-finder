@@ -1,7 +1,61 @@
 {
+ "Accipiter gentilis": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Northern_Goshawk_%28Accipiter_gentilis%29_%2849249669598%29.jpg/500px-Northern_Goshawk_%28Accipiter_gentilis%29_%2849249669598%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Northern_Goshawk_(Accipiter_gentilis)_(49249669598).jpg",
+  "credit": "Imran Shah from Islamabad, Pakistan",
+  "license": "CC BY-SA 2.0"
+ },
+ "Alcedo atthis": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Flight_of_the_Kingfisher_%2850009165347%29.jpg/500px-Flight_of_the_Kingfisher_%2850009165347%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Flight_of_the_Kingfisher_(50009165347).jpg",
+  "credit": "caroline legg",
+  "license": "CC BY 2.0"
+ },
+ "Anas platyrhynchos": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/20240601_mallard_flying_wethersfield_cove_PD208210.jpg/500px-20240601_mallard_flying_wethersfield_cove_PD208210.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:20240601_mallard_flying_wethersfield_cove_PD208210.jpg",
+  "credit": "Paul Danese",
+  "license": "CC BY-SA 4.0"
+ },
+ "Ardea cinerea": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Flight_12.jpg/500px-Flight_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Flight_12.jpg",
+  "credit": "Martin Fisch",
+  "license": "CC BY 2.0"
+ },
+ "Chroicocephalus ridibundus": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Fly_%2867106145%29.jpeg/500px-Fly_%2867106145%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Fly_(67106145).jpeg",
+  "credit": "Axel Schliemann",
+  "license": "CC BY 3.0"
+ },
+ "Columba livia": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Feral_pigeon_flying%2C_Chiang_Mai%2C_Thailand.jpg/500px-Feral_pigeon_flying%2C_Chiang_Mai%2C_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Feral_pigeon_flying,_Chiang_Mai,_Thailand.jpg",
+  "credit": "Hotcatssan",
+  "license": "CC BY 4.0"
+ },
+ "Corvus corone": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Flying_High_%28240622777%29.jpeg/500px-Flying_High_%28240622777%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Flying_High_(240622777).jpeg",
+  "credit": "Bernhard Hanakam",
+  "license": "CC BY-SA 3.0"
+ },
+ "Corvus macrorhynchos": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Flying_%285489787515%29.jpg/500px-Flying_%285489787515%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Flying_(5489787515).jpg",
+  "credit": "Charles Lam from Hong Kong, China",
+  "license": "CC BY-SA 2.0"
+ },
  "Cyanopica cyanus": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Taking_Off_%287634113474%29.jpg/500px-Taking_Off_%287634113474%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Taking_Off_(7634113474).jpg",
+  "credit": "Charles Lam from Hong Kong, China",
+  "license": "CC BY-SA 2.0"
+ },
+ "Egretta garzetta": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Flying_%2810178656613%29.jpg/500px-Flying_%2810178656613%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Flying_(10178656613).jpg",
   "credit": "Charles Lam from Hong Kong, China",
   "license": "CC BY-SA 2.0"
  },
@@ -17,9 +71,33 @@
   "credit": "Greg Peterson",
   "license": "CC BY-SA 3.0"
  },
+ "Monticola solitarius": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Monticola_solitarius_philippensis_%28female_in_flight%29.jpg/500px-Monticola_solitarius_philippensis_%28female_in_flight%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Monticola_solitarius_philippensis_(female_in_flight).jpg",
+  "credit": "Alpsdake",
+  "license": "CC BY-SA 4.0"
+ },
+ "Motacilla cinerea": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Motacilla_cinerea_robusta_in_flight.JPG/500px-Motacilla_cinerea_robusta_in_flight.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Motacilla_cinerea_robusta_in_flight.JPG",
+  "credit": "Alpsdake",
+  "license": "CC BY-SA 3.0"
+ },
  "Parus minor": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Flying_%2840213749182%29.jpg/500px-Flying_%2840213749182%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Flying_(40213749182).jpg",
+  "credit": "Charles Lam from Hong Kong, China",
+  "license": "CC BY-SA 2.0"
+ },
+ "Phalacrocorax carbo": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Flying_%2839376219315%29.jpg/500px-Flying_%2839376219315%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Flying_(39376219315).jpg",
+  "credit": "Charles Lam from Hong Kong, China",
+  "license": "CC BY-SA 2.0"
+ },
+ "Phoenicurus auroreus": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Flying_%2824058332240%29.jpg/500px-Flying_%2824058332240%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Flying_(24058332240).jpg",
   "credit": "Charles Lam from Hong Kong, China",
   "license": "CC BY-SA 2.0"
  },
@@ -29,10 +107,28 @@
   "credit": "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)",
   "license": "CC BY 4.0"
  },
+ "Psittacula krameri": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Periquito-de-colar%2C_periquito-rabijunco%2C_Rose-ringed_parakeet_%2853776102832%29.jpg/500px-Periquito-de-colar%2C_periquito-rabijunco%2C_Rose-ringed_parakeet_%2853776102832%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Periquito-de-colar,_periquito-rabijunco,_Rose-ringed_parakeet_(53776102832).jpg",
+  "credit": "Luiz Lapa from Oeiras, Portugal",
+  "license": "CC BY 2.0"
+ },
+ "Spodiopsar cineraceus": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/A_bird_in_flight_%287359714972%29.jpg/500px-A_bird_in_flight_%287359714972%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:A_bird_in_flight_(7359714972).jpg",
+  "credit": "Takashi Hososhima from Tokyo, Japan",
+  "license": "CC BY-SA 2.0"
+ },
  "Streptopelia orientalis": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Taking_Off_%2819182724509%29.jpg/500px-Taking_Off_%2819182724509%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Taking_Off_(19182724509).jpg",
   "credit": "Charles Lam from Hong Kong, China",
   "license": "CC BY-SA 2.0"
+ },
+ "Zosterops japonicus": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Zosterops_japonicus_flying_for_catching_the_bug.jpg/500px-Zosterops_japonicus_flying_for_catching_the_bug.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Zosterops_japonicus_flying_for_catching_the_bug.jpg",
+  "credit": "KKPCW",
+  "license": "CC BY-SA 4.0"
  }
 }
