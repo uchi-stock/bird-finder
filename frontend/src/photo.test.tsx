@@ -108,7 +108,8 @@ describe("fetchFlightPhoto / useFlightPhoto", () => {
   it("無効なときは取得しない。有効にすると取得し、無効に戻すと消える", async () => {
     const f = vi.fn(() => json({ query: { pages: { a: page("File:Heron flying.jpg", 1, "https://c/500px-h.jpg") } } }));
     vi.stubGlobal("fetch", f);
-    const { result, rerender } = renderHook(({ on }) => useFlightPhoto("Ardea cinerea", on), { initialProps: { on: false } });
+    // 選び直し済み一覧に無い学名を使う（実在種だとflightPhotos.jsonが優先され通信しない）
+    const { result, rerender } = renderHook(({ on }) => useFlightPhoto("Testus heronus", on), { initialProps: { on: false } });
     expect(result.current).toBeNull();
     expect(f).not.toHaveBeenCalled();
     rerender({ on: true });
