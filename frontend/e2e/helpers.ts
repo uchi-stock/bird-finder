@@ -57,13 +57,22 @@ export async function showResults(page: Page): Promise<void> {
 }
 
 /**
- * スクリーンショットを撮る。撮影前に、フォントと、画面に見えている画像の読み込みを待つ。
+ * スクリーンショットを撮る。撮影前に、フォント・終わりのあるアニメーション・画面に見えている画像の読み込みを待つ（#232）。
  * 見えている画像が読み込めていなければ、失敗させる（壊れた画像が写ったまま、通ってしまうのを防ぐ）。
  * 地図の中（偽のGoogleマップ。外部の地図サービスは遮断している）は、対象外
  */
 export async function shoot(page: Page, testInfo: TestInfo, name: string, caption: string, options?: { fullPage?: boolean }): Promise<void> {
   await page.evaluate(async () => {
     await document.fonts.ready;
+    // メニューの開くアニメーション等の途中で撮ると毎回違う絵になるため、有限回数の
+    // アニメーションの完了を待つ。無限に回るもの（スピナー等）は待たない（#232）
+    const finite = document
+      .getAnimations()
+      .filter((a) => a.effect?.getTiming().iterations !== Infinity);
+    await Promise.race([
+      Promise.all(finite.map((a) => a.finished.catch(() => undefined))),
+      new Promise((res) => setTimeout(res, 5000)),
+    ]);
     const visible = (i: HTMLImageElement) => {
       const r = i.getBoundingClientRect();
       return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight && !i.closest(".map-canvas");
