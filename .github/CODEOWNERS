@@ -20,3 +20,6 @@
 # 依存更新の経路（共通設定の取り込み、サブモジュール）
 /renovate.json @bamiyanapp
 /dev-standards @bamiyanapp
+
+# インフラ・IAM（Serverless Frameworkのprovider.iam等を含む）は手動確認を残す
+/backend/serverless.yml @bamiyanapp
