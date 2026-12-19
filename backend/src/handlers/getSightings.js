@@ -27,10 +27,15 @@ function createHandler({ ddb, env = process.env }) {
           )
         )
       );
+      // 区画ごとの取得結果は区画内では新しい順だが、区画をまたぐと並びは
+      // 区画の指定順になる。そのまま上限で切ると、先の区画の古い投稿が
+      // 後の区画の新しい投稿を押し出してしまうため、全区画分を日付の
+      // 新しい順に並べ直してから上限で切る（同日同士の順序は安定ソートで保つ）
       const items = results
         .flatMap((r) => r.Items ?? [])
-        .slice(0, MAX_ITEMS)
-        .map((i) => ({ speciesId: i.speciesId.S, date: i.date.S, lat: Number(i.lat.N), lon: Number(i.lon.N) }));
+        .map((i) => ({ speciesId: i.speciesId.S, date: i.date.S, lat: Number(i.lat.N), lon: Number(i.lon.N) }))
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, MAX_ITEMS);
       const res = jsonResponse(origin, 200, { items });
       res.headers["Cache-Control"] = "public, max-age=60";
       return res;
