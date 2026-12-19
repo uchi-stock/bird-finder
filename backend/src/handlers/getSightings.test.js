@@ -47,6 +47,21 @@ describe("GET /sightings", () => {
     const { handler } = make({ "713:2790": many });
     expect(JSON.parse((await handler({ queryStringParameters: { tiles: "713:2790" } })).body).items).toHaveLength(MAX_ITEMS);
   });
+  it("複数区画では日付の新しい順に並べ、上限で切っても新しい投稿が残る", async () => {
+    // 先の区画に古い投稿が上限件数ぶんあり、後の区画に新しい投稿が1件ある。
+    // 区画順のまま切ると新しい投稿が押し出されてしまう
+    const manyOld = Array.from({ length: MAX_ITEMS }, (_, i) => item("sparrow", "2026-11-10", 35.65, 139.54 + i * 1e-6));
+    const { handler } = make({
+      "713:2790": manyOld,
+      "713:2791": [item("crow", "2026-11-15", 35.7, 139.6)],
+    });
+    const items = JSON.parse(
+      (await handler({ queryStringParameters: { tiles: "713:2790,713:2791" } })).body
+    ).items;
+    expect(items).toHaveLength(MAX_ITEMS);
+    expect(items[0]).toEqual({ speciesId: "crow", date: "2026-11-15", lat: 35.7, lon: 139.6 });
+    expect(items[1].date).toBe("2026-11-10");
+  });
   it("DynamoDBの障害は500（内部の詳細は返さない）", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     const { handler } = make("fail");
