@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { MAX_BODY_BYTES, createHandler, sourceId } from "./postSighting";
+import { DEFAULT_DAILY_LIMIT, MAX_BODY_BYTES, createHandler, parseDailyLimit, sourceId } from "./postSighting";
 
 const NOW = new Date("2026-11-15T10:00:00Z");
 const ENV = { SIGHTINGS_TABLE: "sightings", RATE_TABLE: "rate", ALLOWED_ORIGIN: "https://uchi-stock.github.io", RATE_PEPPER: "pepper", DAILY_LIMIT: "2" };
@@ -82,6 +82,17 @@ describe("POST /sightings", () => {
     expect(res.body).not.toContain("boom");
     vi.restoreAllMocks();
   });
+  it("上限の設定が不正でも既定値で動き、全投稿が500にならない", async () => {
+    const sent = [];
+    const ddb = { send: vi.fn(async (cmd) => { sent.push(cmd.input); return {}; }) };
+    const h = createHandler({
+      ddb,
+      env: { SIGHTINGS_TABLE: "s", RATE_TABLE: "r", ALLOWED_ORIGIN: "o", DAILY_LIMIT: "abc" },
+      now: () => NOW,
+    });
+    expect((await h(event(good))).statusCode).toBe(201);
+    expect(sent[0].ExpressionAttributeValues[":limit"]).toEqual({ N: String(DEFAULT_DAILY_LIMIT) });
+  });
   it("設定が無い場合の既定値（上限30）で動く", async () => {
     const ddb = { send: vi.fn(async () => ({})) };
     const h = createHandler({ ddb, env: { SIGHTINGS_TABLE: "s", RATE_TABLE: "r", ALLOWED_ORIGIN: "o" }, now: () => NOW });
@@ -96,5 +107,14 @@ describe("sourceId", () => {
     expect(sourceId(event(good, "1.1.1.1"), "q")).not.toBe(a);
     expect(sourceId(event(good, "2.2.2.2"), "p")).not.toBe(a);
     expect(sourceId({}, "p")).toHaveLength(32);
+  });
+});
+
+describe("parseDailyLimit", () => {
+  it("正の整数だけを受け付け、それ以外は既定値にする", () => {
+    expect(parseDailyLimit("5")).toBe(5);
+    for (const bad of [undefined, "", "abc", "0", "-1", "1.5", "NaN", "Infinity"]) {
+      expect(parseDailyLimit(bad)).toBe(DEFAULT_DAILY_LIMIT);
+    }
   });
 });

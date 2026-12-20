@@ -8,6 +8,13 @@ const { tileOf } = require("../tile");
 const { validateSighting } = require("../validate");
 
 const MAX_BODY_BYTES = 2048;
+const DEFAULT_DAILY_LIMIT = 30;
+
+/** 環境変数の上限を読む。正の整数でなければ既定値にする（NaNのままDynamoDBへ渡すと全投稿が500になる） */
+function parseDailyLimit(value) {
+  const limit = Number(value);
+  return Number.isInteger(limit) && limit > 0 ? limit : DEFAULT_DAILY_LIMIT;
+}
 
 /** アクセス元（IP）は、デプロイごとに変わる秘密の値を混ぜたハッシュにして、上限の数え上げにだけ使う（元に戻せない・最大2日で削除） */
 function sourceId(event, pepper) {
@@ -17,7 +24,7 @@ function sourceId(event, pepper) {
 
 function createHandler({ ddb, env = process.env, now = () => new Date(), randomId = () => crypto.randomBytes(6).toString("hex") }) {
   const origin = env.ALLOWED_ORIGIN;
-  const limit = Number(env.DAILY_LIMIT ?? 30);
+  const limit = parseDailyLimit(env.DAILY_LIMIT);
 
   return async function handler(event) {
     try {
@@ -64,6 +71,6 @@ function createHandler({ ddb, env = process.env, now = () => new Date(), randomI
   };
 }
 
-module.exports = { createHandler, sourceId, MAX_BODY_BYTES };
+module.exports = { createHandler, sourceId, parseDailyLimit, MAX_BODY_BYTES, DEFAULT_DAILY_LIMIT };
 // Lambdaのエントリ。テストでは、createHandlerへ偽のDynamoDBを渡す
 module.exports.handler = createHandler({ ddb: new DynamoDBClient({}) });
