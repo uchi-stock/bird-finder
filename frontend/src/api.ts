@@ -38,6 +38,34 @@ export async function fetchSightings(tiles: string[]): Promise<SharedItem[]> {
     throw new Error("みんなの観察を取得できませんでした（通信を確認してください）");
   }
   if (!res.ok) throw new Error("みんなの観察を取得できませんでした");
-  const j = await res.json();
-  return Array.isArray(j?.items) ? (j.items as SharedItem[]) : [];
+  let j: unknown;
+  try {
+    j = await res.json();
+  } catch {
+    throw new Error("みんなの観察を取得できませんでした");
+  }
+  const items = (j as { items?: unknown } | null)?.items;
+  if (!Array.isArray(items)) return [];
+  // 形の違う記録をそのまま地図の集計へ渡すと、緯度経度の整形で例外になり
+  // 全件表示できなくなるため、使える記録だけに絞る
+  return items.filter(isSharedItem);
+}
+
+function isSharedItem(value: unknown): value is SharedItem {
+  if (value === null || typeof value !== "object") return false;
+  const item = value as Record<string, unknown>;
+  return (
+    typeof item.speciesId === "string" &&
+    item.speciesId !== "" &&
+    typeof item.date === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(item.date) &&
+    typeof item.lat === "number" &&
+    Number.isFinite(item.lat) &&
+    item.lat >= 24 &&
+    item.lat <= 46 &&
+    typeof item.lon === "number" &&
+    Number.isFinite(item.lon) &&
+    item.lon >= 122 &&
+    item.lon <= 154
+  );
 }
