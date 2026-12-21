@@ -24,6 +24,10 @@ jobs:
       enable_e2e_test: true
       # 選択肢ツリーのmermaid図をPR差分ビューでも画像として見られるようにする
       enable_mermaid_render: true
+      # 依存更新の適用リスク判定をPRコメントへ出し、high（major更新等）は
+      # 自動マージせず手動確認を残す（自動マージ方針。#276）
+      enable_dependency_risk_summary: true
+      enable_dependency_risk_gating: true
       mermaid_doc_paths: "docs/selection-options.md"
     secrets:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
