@@ -26,6 +26,9 @@ export async function mockExternal(page: Page): Promise<void> {
   // 起動時刻に依存して候補が変わらないよう、時刻は朝10時に固定する
   await page.addInitScript(() => {
     Date.prototype.getHours = () => 10;
+    // クイズの出題は、Date.now()を乱数の種にする。実行のたびに問題が変わり、スクリーンショットが毎回違う絵になるため、固定する（#232）
+    const fixedNow = 1_765_000_000_000;
+    Date.now = () => fixedNow;
   });
   await page.route("https://ja.wikipedia.org/**", (r) =>
     r.fulfill({
@@ -64,6 +67,8 @@ export async function showResults(page: Page): Promise<void> {
 export async function shoot(page: Page, testInfo: TestInfo, name: string, caption: string, options?: { fullPage?: boolean }): Promise<void> {
   await page.evaluate(async () => {
     await document.fonts.ready;
+    // ビルドのたびに変わる表示（メニューの版・更新日時など）は、見えなくする。変更のないPRで、毎回「変化あり」と判定されないため（#232）
+    for (const el of document.querySelectorAll<HTMLElement>("[data-volatile]")) el.style.visibility = "hidden";
     // メニューの開くアニメーション等の途中で撮ると毎回違う絵になるため、有限回数の
     // アニメーションの完了を待つ。無限に回るもの（スピナー等）は待たない（#232）
     const finite = document
