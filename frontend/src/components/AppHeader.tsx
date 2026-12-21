@@ -72,7 +72,7 @@ export function AppHeader({ tab, onTab, caught, total }: Props) {
                 使い方と注意
               </button>
               <PrivacySettings />
-              <p className="version">
+              <p className="version" data-volatile="true">
                 v{__APP_VERSION__} ・ 更新: {formatBuildTime(__APP_BUILD_TIME__)}
               </p>
               <button className="help-close" onClick={() => setPanel(null)}>
