@@ -20,8 +20,23 @@ export function canSaveToStorage(): boolean {
 export function loadCollection(): Collection {
   try {
     const raw = localStorage.getItem(KEY);
-    const parsed = raw ? JSON.parse(raw) : {};
-    return parsed && typeof parsed === "object" ? (parsed as Collection) : {};
+    const parsed: unknown = raw ? JSON.parse(raw) : {};
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    // 形の違う項目（古い形式・壊れた保存値）が混ざると、捕獲回数の表示や
+    // 加算がNaNになるため、使える項目だけに絞る
+    const collection: Collection = {};
+    for (const [speciesId, entry] of Object.entries(parsed)) {
+      if (
+        entry &&
+        typeof entry === "object" &&
+        typeof (entry as { firstAt?: unknown }).firstAt === "string" &&
+        typeof (entry as { count?: unknown }).count === "number" &&
+        Number.isFinite((entry as { count: number }).count)
+      ) {
+        collection[speciesId] = entry as Collection[string];
+      }
+    }
+    return collection;
   } catch {
     return {};
   }
@@ -94,10 +109,29 @@ export function clearHome(): void {
 
 const SIGHTINGS_KEY = "bird-finder:sightings:v1";
 
+function isSighting(value: unknown): value is Sighting {
+  if (!value || typeof value !== "object") return false;
+  const s = value as Partial<Sighting>;
+  if (typeof s.id !== "string" || typeof s.speciesId !== "string" || typeof s.date !== "string") return false;
+  // 位置は任意。ある場合は有限な緯度・経度の両方がそろっていること
+  // （片方だけ・文字列・範囲外だと、地図表示のぼかし処理で全件止まる）
+  if (s.lat === undefined && s.lon === undefined) return true;
+  return (
+    typeof s.lat === "number" &&
+    typeof s.lon === "number" &&
+    Number.isFinite(s.lat) &&
+    Number.isFinite(s.lon) &&
+    Math.abs(s.lat) <= 90 &&
+    Math.abs(s.lon) <= 180
+  );
+}
+
 export function loadSightings(): Sighting[] {
   try {
-    const parsed = JSON.parse(localStorage.getItem(SIGHTINGS_KEY) ?? "[]");
-    return Array.isArray(parsed) ? (parsed as Sighting[]) : [];
+    const parsed: unknown = JSON.parse(localStorage.getItem(SIGHTINGS_KEY) ?? "[]");
+    // 形の違う記録が1件でも混ざると地図表示が例外で全件止まり、保存値が
+    // 残るため起動のたびに再発する。使える記録だけに絞る
+    return Array.isArray(parsed) ? parsed.filter(isSighting) : [];
   } catch {
     return [];
   }
