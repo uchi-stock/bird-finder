@@ -23,6 +23,13 @@ for (const size of SIZES) {
       expect(h1 && menu && h1.x + h1.width <= menu.x + 1).toBe(true);
       // 下部のボタンは無い（画面の移動は、メニューから。#199）
       expect(await page.locator(".tabbar").count()).toBe(0);
+      // 位置情報が許可されていないときの案内の文が、カードの高さの上限で切れず、最後まで見える（#352）
+      const denied = page.getByText(/位置情報.*許可されていません/);
+      await expect(denied).toBeVisible();
+      const card = page.locator(".step", { has: denied });
+      const noteBox = await denied.boundingBox();
+      const cardBox = await card.boundingBox();
+      expect(noteBox && cardBox && noteBox.y + noteBox.height <= cardBox.y + cardBox.height).toBe(true);
       await shoot(page, testInfo, `${size.name}-1-initial`, `初期表示（${size.name}）`, { fullPage: false });
       expect(errors).toEqual([]);
     });
