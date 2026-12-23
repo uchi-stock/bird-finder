@@ -11,6 +11,12 @@
   "credit": "caroline legg",
   "license": "CC BY 2.0"
  },
+ "Anas crecca": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Teal.BDT5867.jpg/500px-Teal.BDT5867.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Teal.BDT5867.jpg",
+  "credit": "Bert de Tilly",
+  "license": "CC BY-SA 4.0"
+ },
  "Anas platyrhynchos": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/20240601_mallard_flying_wethersfield_cove_PD208210.jpg/500px-20240601_mallard_flying_wethersfield_cove_PD208210.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:20240601_mallard_flying_wethersfield_cove_PD208210.jpg",
@@ -124,6 +130,12 @@
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Monticola_solitarius_philippensis_(female_in_flight).jpg",
   "credit": "Alpsdake",
   "license": "CC BY-SA 4.0"
+ },
+ "Motacilla alba": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Flying_Lesson_%285798580040%29.jpg/500px-Flying_Lesson_%285798580040%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Flying_Lesson_(5798580040).jpg",
+  "credit": "Charles Lam from Hong Kong, China",
+  "license": "CC BY-SA 2.0"
  },
  "Motacilla cinerea": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Motacilla_cinerea_robusta_in_flight.JPG/500px-Motacilla_cinerea_robusta_in_flight.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
