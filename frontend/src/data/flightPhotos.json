@@ -17,10 +17,22 @@
   "credit": "Paul Danese",
   "license": "CC BY-SA 4.0"
  },
+ "Anas zonorhyncha": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Anas_zonorhyncha_v2.jpg/500px-Anas_zonorhyncha_v2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Anas_zonorhyncha_v2.jpg",
+  "credit": "Alpsdake",
+  "license": "CC BY-SA 3.0"
+ },
  "Ardea cinerea": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Flight_12.jpg/500px-Flight_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Flight_12.jpg",
   "credit": "Martin Fisch",
+  "license": "CC BY 2.0"
+ },
+ "Charadrius dubius": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Mindre_strandpipare%2C_Skrubba%2C_Stockholm%2C_S%C3%B6rmland%2C_May_2018_%2844519724602%29.jpg/500px-Mindre_strandpipare%2C_Skrubba%2C_Stockholm%2C_S%C3%B6rmland%2C_May_2018_%2844519724602%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Mindre_strandpipare,_Skrubba,_Stockholm,_S%C3%B6rmland,_May_2018_(44519724602).jpg",
+  "credit": "Hans Norelius from Älvsjö, Sweden",
   "license": "CC BY 2.0"
  },
  "Chroicocephalus ridibundus": {
@@ -59,17 +71,47 @@
   "credit": "Charles Lam from Hong Kong, China",
   "license": "CC BY-SA 2.0"
  },
+ "Falco tinnunculus": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Common_kestrel_is_flying_in_Reserva_Natural_Local_do_Estuario_do_Douro.jpg/500px-Common_kestrel_is_flying_in_Reserva_Natural_Local_do_Estuario_do_Douro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Common_kestrel_is_flying_in_Reserva_Natural_Local_do_Estuario_do_Douro.jpg",
+  "credit": "Ivladimirova",
+  "license": "CC0"
+ },
  "Fulica atra": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Coot_in_Landing_%2811240825545%29.jpg/500px-Coot_in_Landing_%2811240825545%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Coot_in_Landing_(11240825545).jpg",
   "credit": "Jacob  Spinks from Northamptonshire, England",
   "license": "CC BY 2.0"
  },
+ "Hirundo rustica": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Swallow_in_flight_129906.jpg/500px-Swallow_in_flight_129906.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Swallow_in_flight_129906.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0"
+ },
+ "Horornis diphone": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Cettia_diphone_in_flight.JPG/500px-Cettia_diphone_in_flight.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Cettia_diphone_in_flight.JPG",
+  "credit": "Alpsdake",
+  "license": "CC BY-SA 3.0"
+ },
  "Lanius bucephalus": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Bull_Headed_Shrike_Lanius_Bucephalus_%E3%83%A2%E3%82%BA_%28190989559%29.jpeg/500px-Bull_Headed_Shrike_Lanius_Bucephalus_%E3%83%A2%E3%82%BA_%28190989559%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Bull_Headed_Shrike_Lanius_Bucephalus_%E3%83%A2%E3%82%BA_(190989559).jpeg",
   "credit": "Greg Peterson",
   "license": "CC BY-SA 3.0"
+ },
+ "Mareca penelope": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Wigeon_in_Flight.jpg/500px-Wigeon_in_Flight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Wigeon_in_Flight.jpg",
+  "credit": "Andy  Vernon",
+  "license": "CC BY 2.0"
+ },
+ "Milvus migrans": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Black_kite_flying_at_Keoladeo_national_park_%28Jan%2C2023%29_04.jpg/500px-Black_kite_flying_at_Keoladeo_national_park_%28Jan%2C2023%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Black_kite_flying_at_Keoladeo_national_park_(Jan,2023)_04.jpg",
+  "credit": "Rohit Sharma",
+  "license": "CC BY-SA 4.0"
  },
  "Monticola solitarius": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Monticola_solitarius_philippensis_%28female_in_flight%29.jpg/500px-Monticola_solitarius_philippensis_%28female_in_flight%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -83,11 +125,23 @@
   "credit": "Alpsdake",
   "license": "CC BY-SA 3.0"
  },
+ "Pandion haliaetus": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Flying_Between_the_Clouds.jpg/500px-Flying_Between_the_Clouds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Flying_Between_the_Clouds.jpg",
+  "credit": "Eric Kilby",
+  "license": "CC BY-SA 2.0"
+ },
  "Parus minor": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Flying_%2840213749182%29.jpg/500px-Flying_%2840213749182%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Flying_(40213749182).jpg",
   "credit": "Charles Lam from Hong Kong, China",
   "license": "CC BY-SA 2.0"
+ },
+ "Passer montanus": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Wing_of_the_sparrow1.jpg/500px-Wing_of_the_sparrow1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Wing_of_the_sparrow1.jpg",
+  "credit": "apple2000",
+  "license": "CC BY-SA 3.0"
  },
  "Phalacrocorax carbo": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Flying_%2839376219315%29.jpg/500px-Flying_%2839376219315%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
