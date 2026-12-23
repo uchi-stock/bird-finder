@@ -12,6 +12,9 @@ export function speciesLabel(id: string): { name: string; emoji: string } {
   return { name: sp?.name_ja ?? id, emoji: id === "pipistrelle_bat" ? "🦇" : "🐦" };
 }
 
+/** 鳴き声（オノマトペ）の入力欄の文字数の上限。鳥のデータの表記は最長11文字で、複数の聞こえ方を区切って書いても、数十文字で足りる。長い文字列で、判定が重くなるのを防ぐ（#353） */
+export const VOICE_MAX_LENGTH = 100;
+
 export const SIZES = [
   { level: 1, ref: "キクイタダキ", cm: "約10cm", emoji: "🐥" },
   { level: 2, ref: "スズメ", cm: "約14cm", emoji: "🐤" },

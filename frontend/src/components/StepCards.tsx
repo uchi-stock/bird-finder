@@ -3,7 +3,7 @@ import { allowedBehaviors, allowedPlaces } from "../domain/choices";
 import { HABITATS } from "../domain/habitat";
 import { STEP_TITLES } from "../domain/labels";
 import type { ObservationState } from "../hooks/useObservation";
-import { BEHAVIORS, COLORS, HABITAT_EMOJI, PLACES, SIZES, TIMES, toggle } from "../options";
+import { BEHAVIORS, COLORS, HABITAT_EMOJI, PLACES, SIZES, TIMES, VOICE_MAX_LENGTH, toggle } from "../options";
 import { Emoji } from "./Emoji";
 
 /** 条件を入力するカード（横スライド）と、現在位置・回答済みを示すドット */
@@ -135,6 +135,7 @@ export function StepCards({ o }: { o: ObservationState }) {
               <input
                 type="text"
                 value={voice}
+                maxLength={VOICE_MAX_LENGTH}
                 disabled={noVoice}
                 placeholder="例: ホーホケキョ、ピーヒョロロ、チチチ"
                 onChange={(e) => setVoice(e.target.value)}

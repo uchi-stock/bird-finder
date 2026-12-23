@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { VOICE_MAX_LENGTH } from "./options";
 import { detectHabitats, section, labelOf, chips, chip, renderApp, setupAppTests, openHelp, openMenu } from "./testApp";
 
 vi.mock("./callAudio", async () => (await import("./testApp")).callAudioMock);
@@ -189,5 +190,18 @@ describe("App: 条件の横スライド", () => {
     await renderApp();
     fireEvent.scroll(document.querySelector(".steps") as HTMLElement);
     expect(screen.getByRole("button", { name: "1. 周辺の環境" })).toHaveClass("cur");
+  });
+});
+
+describe("App: 鳴き声の入力欄の長さの上限（#353）", () => {
+  it("長い文字列を貼り付けても、上限（100文字）で切られる。上限までの入力は、そのまま入る", async () => {
+    await renderApp();
+    const input = screen.getByPlaceholderText(/ホーホケキョ/) as HTMLInputElement;
+    await userEvent.click(input);
+    await userEvent.paste("ホ".repeat(5000));
+    expect(input.value).toHaveLength(VOICE_MAX_LENGTH);
+    await userEvent.clear(input);
+    await userEvent.paste("ホーホケキョ ケキョケキョ");
+    expect(input.value).toBe("ホーホケキョ ケキョケキョ");
   });
 });
