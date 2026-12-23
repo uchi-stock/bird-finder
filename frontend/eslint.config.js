@@ -25,9 +25,6 @@ export default tseslint.config(
   // 新しく足すコードは、上の規約値で検査される
   {
     files: [
-      "src/components/Quiz.tsx",
-      "src/components/MapView.tsx",
-      "src/components/Photo.tsx",
       "src/App.quiz.test.tsx",
       "src/App.search.test.tsx",
     ],
