@@ -44,6 +44,8 @@ let memorySecret: string | null = null;
 function randomSecret(): string {
   const bytes = new Uint8Array(16);
   if (typeof crypto !== "undefined" && "getRandomValues" in crypto) crypto.getRandomValues(bytes);
+  // crypto.getRandomValuesが無い古い環境だけの代替（通常は上の分岐を通る）
+  // eslint-disable-next-line sonarjs/pseudo-random -- 代替の経路のみ。使える環境では、暗号用の乱数を使う
   else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }

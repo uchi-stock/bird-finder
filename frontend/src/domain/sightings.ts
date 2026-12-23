@@ -43,8 +43,11 @@ export function toMapPoints(list: Sighting[], secret: string): MapPoint[] {
     if (prev) prev.count++;
     else byKey.set(key, { key, speciesId: s.speciesId, date: s.date, lat: b.lat, lon: b.lon, count: 1 });
   }
-  return Array.from(byKey.values()).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  return Array.from(byKey.values()).sort(byDateDesc);
 }
+
+/** 日付の新しい順（ISO形式の文字列どうしの比較） */
+export const byDateDesc = (a: { date: string }, b: { date: string }): number => Number(b.date > a.date) - Number(b.date < a.date);
 
 export function countWithoutLocation(list: Sighting[]): number {
   return list.filter((s) => s.lat === undefined || s.lon === undefined).length;

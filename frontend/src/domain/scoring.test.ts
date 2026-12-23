@@ -116,7 +116,7 @@ describe("表示する候補の絞り込み（pickTop）", () => {
   const show = (obs: Observation) => pickTop(identify(obs, species)).map((c) => c.species.name_ja);
   it("最大4件まで", () => {
     expect(show({ ...empty, sizeLevel: 2 }).length).toBeLessThanOrEqual(MAX_SHOWN);
-    expect(show({ ...empty, sizeLevel: 2 }).length).toBe(MAX_SHOWN);
+    expect(show({ ...empty, sizeLevel: 2 })).toHaveLength(MAX_SHOWN);
   });
   it("当てはまる鳥が1種だけなら1件だけ出す（ホーホケキョ → ウグイス）", () => {
     expect(show({ ...empty, onomatopoeia: "ホーホケキョ" })).toEqual(["ウグイス"]);

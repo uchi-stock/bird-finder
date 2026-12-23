@@ -9,7 +9,13 @@ const photos = photosJson as Record<string, { thumbnail?: string; pageUrl?: stri
 const names = new Set((speciesJson as { name_ja: string }[]).map((s) => s.name_ja));
 // 使えるライセンス（Public domainは、古い図版・絵画が大半のため使わない）と、除外する題名（標本・図版・絵画など）。frontend/scripts/photoScore.jsと同じ条件
 const LICENSE = /^(CC0|CC BY(-SA)? [\d.]+)/i;
-const EXCLUDED = /MHNT|NHMUK|NMNH|BMNH|\.ZOO\.|plate|painting|lithograph|engraving|specimen|museum|scroll|folio|tafel|ukiyo|taxiderm|mounted|stuffed|in flight|flying|図|图|圖|絵|画|卷|巻|写生/i;
+const EXCLUDED = new RegExp(
+  [
+    ...["MHNT", "NHMUK", "NMNH", "BMNH", String.raw`\.ZOO\.`, "plate", "painting", "lithograph", "engraving", "specimen", "museum", "scroll", "folio", "tafel", "ukiyo"],
+    ...["taxiderm", "mounted", "stuffed", "in flight", "flying", "[図图圖絵画卷巻]", "写生"],
+  ].join("|"),
+  "i",
+);
 
 describe("photos.json（選び直した写真）", () => {
   it("鳥の名前（キー）は、収録している鳥に実在する", () => {
@@ -29,7 +35,7 @@ describe("photos.json（選び直した写真）", () => {
     }
   });
   it("キーが重複していない（JSONとして読めている）", () => {
-    expect(Object.keys(photos).length).toBe(new Set(Object.keys(photos)).size);
+    expect(Object.keys(photos)).toHaveLength(new Set(Object.keys(photos)).size);
   });
 });
 

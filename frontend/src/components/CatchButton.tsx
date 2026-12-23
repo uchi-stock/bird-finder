@@ -42,11 +42,12 @@ export function CatchButton({ speciesId, collection, onCatch, onShare }: Props) 
   };
   const owned = collection[speciesId]?.count ?? 0;
   const busy = busyPhase(phase);
+  const idleLabel = owned > 0 ? "もう一度捕まえる" : "捕まえる";
   return (
     <div className="catch" ref={rootRef}>
       <button className="catch-btn" onClick={start} disabled={busy}>
         <Emoji c="⚾" />
-        {busy ? "…" : owned > 0 ? "もう一度捕まえる" : "捕まえる"}
+        {busy ? "…" : idleLabel}
       </button>
       {stage && phase !== "idle" && createPortal(<span className={`ball ${phase}`} aria-hidden="true" />, stage)}
       {phase === "done" && result && (

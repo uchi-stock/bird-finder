@@ -4,6 +4,7 @@ import fakeGoogleMaps from "../e2e/fakeGoogleMaps.js?raw";
 import { afterEach } from "vitest";
 
 // 偽のGoogleマップ（E2Eと同じファイル）。本物は、外部へ通信し、APIキーが要るため、テストでは使わない（#257）
+// eslint-disable-next-line sonarjs/code-eval -- テスト基盤。評価するのは、リポジトリ内のファイル（e2e/fakeGoogleMaps.js）だけ
 new Function(fakeGoogleMaps)();
 
 afterEach(() => cleanup());

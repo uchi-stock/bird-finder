@@ -35,6 +35,26 @@ export function App() {
   const { now, onPlay, isActive, stop } = useCallPlayer();
   const online = useOnline();
 
+  // 画面（バトル・図鑑・クイズ・地図・探す）を、上から順に決める
+  const renderMain = () => {
+    if (battleOpp) return <Battle opponentId={battleOpp} collection={collection} onBack={() => setBattleOpp(null)} />;
+    if (tab === "dex") return <Dex collection={collection} now={now} onPlay={onPlay} onStop={stop} isActive={isActive} />;
+    if (tab === "quiz") return <Quiz collection={collection} onCatch={onCatch} onShare={shareSighting} />;
+    if (tab === "map") {
+      return (
+        <Suspense fallback={<p className="hint">地図を読み込み中…</p>}>
+          <MapView points={mapPoints} speciesLabel={speciesLabel} withoutLocation={countWithoutLocation(sightings)} locate={getCoords} shared={shared} dummy={DUMMY_POINTS} onBattle={setBattleOpp} />
+        </Suspense>
+      );
+    }
+    return (
+      <>
+        <StepCards o={o} />
+        <ResultList results={o.results} inputForResults={o.inputForResults} flying={o.flying} reset={o.reset} now={now} onPlay={onPlay} onStop={stop} isActive={isActive} collection={collection} onCatch={onCatch} onShare={shareSighting} />
+      </>
+    );
+  };
+
   return (
     <main className={tab === "dex" || tab === "quiz" || battleOpp ? "app" : "app fit"}>
       <ServiceWorkerRegistration swUrl={`${import.meta.env.BASE_URL}sw.js`} />
@@ -45,22 +65,7 @@ export function App() {
           オフラインです。鳥の判定は使えます。写真・鳴き声・地図は表示できないことがあります。
         </p>
       )}
-      {battleOpp ? (
-        <Battle opponentId={battleOpp} collection={collection} onBack={() => setBattleOpp(null)} />
-      ) : tab === "dex" ? (
-        <Dex collection={collection} now={now} onPlay={onPlay} onStop={stop} isActive={isActive} />
-      ) : tab === "quiz" ? (
-        <Quiz collection={collection} onCatch={onCatch} onShare={shareSighting} />
-      ) : tab === "map" ? (
-        <Suspense fallback={<p className="hint">地図を読み込み中…</p>}>
-          <MapView points={mapPoints} speciesLabel={speciesLabel} withoutLocation={countWithoutLocation(sightings)} locate={getCoords} shared={shared} dummy={DUMMY_POINTS} onBattle={setBattleOpp} />
-        </Suspense>
-      ) : (
-        <>
-          <StepCards o={o} />
-          <ResultList results={o.results} inputForResults={o.inputForResults} flying={o.flying} reset={o.reset} now={now} onPlay={onPlay} onStop={stop} isActive={isActive} collection={collection} onCatch={onCatch} onShare={shareSighting} />
-        </>
-      )}
+      {renderMain()}
     </main>
   );
 }
