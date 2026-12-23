@@ -15,7 +15,8 @@ export function useModal(open: boolean, onClose: () => void) {
   useEffect(() => {
     if (!open) return;
     const before = document.activeElement as HTMLElement | null;
-    ref.current?.querySelector<HTMLElement>("button")?.focus();
+    // スクロールさせない。最初のボタンは、本文の末尾の「閉じる」のことがあり、既定のままだと、本文が下までスクロールされて、見出しが見えなくなる（#351）
+    ref.current?.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onCloseRef.current();
     };
