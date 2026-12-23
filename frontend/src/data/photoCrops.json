@@ -81,13 +81,13 @@
   },
   "Common_pigeon_at_Waterlow_Park,_London,_United_Kingdom_01.jpg": null,
   "Coot_in_Landing_(11240825545).jpg": {
-    "x": 0.031,
-    "y": 0.082,
+    "x": 0.033,
+    "y": 0.083,
     "w": 0.876,
-    "h": 0.877
+    "h": 0.876
   },
   "Daurian_redstart_at_Daisen_Park_in_Osaka,_January_2016_II.jpg": {
-    "x": 0.279,
+    "x": 0.28,
     "y": 0.171,
     "w": 0.526,
     "h": 0.78
@@ -159,12 +159,6 @@
     "w": 0.456,
     "h": 0.684
   },
-  "Flying_Common_sandpiper_bird_(India,_2017).jpg": {
-    "x": 0.293,
-    "y": 0.318,
-    "w": 0.263,
-    "h": 0.35
-  },
   "Flying_High_(240622777).jpeg": {
     "x": 0.245,
     "y": 0.131,
@@ -192,12 +186,6 @@
     "w": 0.7,
     "h": 0.933
   },
-  "Hypsipetes_amaurotis_(in_flight).JPG": {
-    "x": 0.659,
-    "y": 0.421,
-    "w": 0.329,
-    "h": 0.561
-  },
   "Hypsipetes_amaurotis_eating_Melia_azedarach.jpg": {
     "x": 0.117,
     "y": 0.15,
@@ -220,10 +208,10 @@
     "h": 0.726
   },
   "Little_egret_at_Varkala_beach_19.jpg": {
-    "x": 0.19,
+    "x": 0.192,
     "y": 0.165,
-    "w": 0.511,
-    "h": 0.766
+    "w": 0.508,
+    "h": 0.761
   },
   "Mindre_strandpipare,_Skrubba,_Stockholm,_Sörmland,_May_2018_(44519724602).jpg": {
     "x": 0.44,
@@ -304,12 +292,6 @@
   },
   "Taking_Off_(19182724509).jpg": null,
   "Taking_Off_(7634113474).jpg": null,
-  "White_wagtail_in_flight.jpg": {
-    "x": 0.158,
-    "y": 0.161,
-    "w": 0.411,
-    "h": 0.618
-  },
   "Wigeon_in_Flight.jpg": {
     "x": 0.191,
     "y": 0.42,
@@ -319,7 +301,7 @@
   "Wing_of_the_sparrow1.jpg": null,
   "Zosterops_japonicus_flying_for_catching_the_bug.jpg": {
     "x": 0.585,
-    "y": 0.579,
+    "y": 0.578,
     "w": 0.382,
     "h": 0.286
   }
