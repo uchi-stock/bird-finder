@@ -83,10 +83,19 @@ for (const size of SIZES) {
         }),
       );
       await showResults(page);
-      await page.locator(".results li .tile").first().tap();
-      await expect(page.locator(".lightbox .lb-flight-sq")).toBeVisible();
-      const box = await page.locator(".lightbox .lb-flight-sq").boundingBox();
-      expect(box && Math.abs(box.width - box.height) <= 1).toBe(true);
+      // 固定済みの飛翔画像は、切り出し範囲がデータで決まる（「切り出さない」と保存された鳥もある）。
+      // 先頭の鳥に決め打ちすると、自動で更新されるデータで落ちるため、模擬の画像が正方形に切り出される鳥が1つでも出ればよい
+      const tiles = page.locator(".results li .tile");
+      const count = await tiles.count();
+      let square: { width: number; height: number } | null = null;
+      for (let i = 0; i < count && !square; i++) {
+        await tiles.nth(i).tap();
+        const sq = page.locator(".lightbox .lb-flight-sq");
+        // 切り出しは、画像の読み込み後に決まる。切り出されない鳥は、待ちきって次へ進む
+        if (await sq.waitFor({ state: "visible", timeout: 2500 }).then(() => true, () => false)) square = await sq.boundingBox();
+        else await page.keyboard.press("Escape");
+      }
+      expect(square && Math.abs(square.width - square.height) <= 1).toBe(true);
     });
 
     test("条件を入力すると候補が出て、結果は1画面に収まる。カードを横にスライドできる", async ({ page }, testInfo) => {
