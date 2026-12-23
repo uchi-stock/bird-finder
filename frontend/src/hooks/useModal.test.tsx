@@ -26,6 +26,14 @@ describe("useModal", () => {
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "閉じる" }));
   });
 
+  it("フォーカスを移すときに、スクロールさせない（本文の末尾のボタンで、見出しが隠れるのを防ぐ。#351）", () => {
+    const focus = vi.spyOn(HTMLElement.prototype, "focus");
+    const { rerender } = render(<Harness open={false} onClose={vi.fn()} />);
+    rerender(<Harness open onClose={vi.fn()} />);
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    focus.mockRestore();
+  });
+
   it("Escキーでだけ閉じ、閉じると開く前の要素へフォーカスが戻る", () => {
     const onClose = vi.fn();
     const { rerender } = render(<Harness open={false} onClose={onClose} />);

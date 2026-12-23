@@ -141,6 +141,9 @@ for (const size of SIZES) {
       await expect(box).toBeVisible();
       const bg = await box.evaluate((el) => getComputedStyle(el).backgroundColor);
       expect(bg).not.toMatch(/rgba\(.*, 0\)|transparent/);
+      // 小さい画面でも、見出しと最初の項目から読める（開いたときに、末尾の「閉じる」へのフォーカスで、本文が下までスクロールされない。#351）
+      expect(await box.evaluate((el) => el.scrollTop)).toBe(0);
+      await expect(box.getByRole("heading", { name: "使い方と注意" })).toBeInViewport();
       await shoot(page, testInfo, `${size.name}-4-help`, `注意文言のモーダル（${size.name}）`, { fullPage: false });
       await page.getByRole("button", { name: "閉じる" }).click();
       await expect(box).toBeHidden();
