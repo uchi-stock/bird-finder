@@ -75,6 +75,13 @@
 - 選択肢の構造は[`docs/selection-options.md`](docs/selection-options.md)にMermaid図でまとめている
 - 識別精度の測り方と実測値は[`docs/accuracy.md`](docs/accuracy.md)に記録している
 
+## ドキュメント
+
+- [仕様（画面と振る舞い）](docs/specification.md): タブごとの機能、位置とプライバシー、共有のAPI
+- [構成（ディレクトリの責務と依存の向き）](docs/architecture.md): フロントエンドとバックエンドの構成、CIでの検査
+- [判定の精度](docs/accuracy.md): 絞り込みの精度の測り方と結果
+- [条件の選択肢](docs/selection-options.md): 探すタブの条件の選択肢
+
 ## 技術構成の判断（フェーズ3の見直し結果）
 
 standard-tech-stackの「選定の考え方」に沿って要否を判断した結果は次のとおり。
