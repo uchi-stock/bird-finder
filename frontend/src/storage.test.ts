@@ -22,6 +22,19 @@ describe("storage", () => {
     localStorage.setItem("bird-finder:collection:v1", "42");
     expect(loadCollection()).toEqual({});
   });
+  it("形の違う項目が混ざっていても、使える図鑑の項目だけを読み戻す", () => {
+    localStorage.setItem(
+      "bird-finder:collection:v1",
+      JSON.stringify({
+        sparrow: { firstAt: "2026-01-01T00:00:00.000Z", count: 2 },
+        crow: { firstAt: "2026-01-01T00:00:00.000Z", count: "3" },
+        broken: null,
+      }),
+    );
+    expect(loadCollection()).toEqual({ sparrow: { firstAt: "2026-01-01T00:00:00.000Z", count: 2 } });
+    localStorage.setItem("bird-finder:collection:v1", JSON.stringify([{ count: 1 }]));
+    expect(loadCollection()).toEqual({});
+  });
   it("localStorageが使えなくても読み書きで例外にならない", () => {
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("blocked");
@@ -85,6 +98,19 @@ describe("捕まえた記録（見つけた場所つき）の保存", () => {
     expect(loadSightings()).toEqual([]);
     localStorage.setItem("bird-finder:sightings:v1", JSON.stringify({ a: 1 }));
     expect(loadSightings()).toEqual([]);
+  });
+  it("形の違う記録が混ざっていても、使える記録だけを読み戻す", () => {
+    localStorage.setItem(
+      "bird-finder:sightings:v1",
+      JSON.stringify([
+        ...s,
+        null,
+        { id: "b", speciesId: "crow", date: "2026-11-15", lat: "35.6", lon: 139.5 },
+        { id: "c", speciesId: "crow", date: "2026-11-15", lat: 35.6 },
+        { id: "d", speciesId: "crow", date: "2026-11-15" },
+      ]),
+    );
+    expect(loadSightings()).toEqual([...s, { id: "d", speciesId: "crow", date: "2026-11-15" }]);
   });
   it("localStorageが使えなくても例外にならない", () => {
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
