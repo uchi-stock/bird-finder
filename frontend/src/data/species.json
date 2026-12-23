@@ -455,8 +455,8 @@
    "チィチィ"
   ],
   "note": "目の周りの白い輪",
-  "source": "一般的な図鑑知識に基づく暫定値（地域の調査資料での確認は未実施）",
-  "confidence": "unverified",
+  "source": "確認: ja.wikipedia「メジロ」の全長・色（緑がかった背）・環境（里山や市街地の庭木・街路樹）・聞きなし（チー、チー）。https://ja.wikipedia.org/w/index.php?oldid=111908467（2026-12-23取得）。未確認: 季節（多摩川中流域での見られ方）・大きさの区分（約12cmで、区分1と2の境目）。",
+  "confidence": "partial",
   "times": [
    "morning",
    "day",
@@ -506,11 +506,13 @@
   "onomatopoeia": [
    "ギューイ",
    "ギョイギョイ",
-   "ゲーゲー"
+   "ゲーゲー",
+   "ギュイギュイ",
+   "ピューイ"
   ],
   "note": "長い青い尾。群れで行動",
-  "source": "一般的な図鑑知識に基づく暫定値（地域の調査資料での確認は未実施）",
-  "confidence": "unverified",
+  "source": "確認: ja.wikipedia「オナガ」の大きさ（全長34-39cmで、キジバトより一回り大きい）・色・環境（明るい森林や竹林、近接する市街地）・季節（年間を通じ同じ群れで暮らす）・聞きなし。https://ja.wikipedia.org/w/index.php?oldid=112251309（2026-12-23取得）。未確認: 多摩川中流域での見られ方。",
+  "confidence": "partial",
   "times": [
    "morning",
    "day"
@@ -558,8 +560,8 @@
    "ジュビジュビ"
   ],
   "note": "深く切れ込んだ尾。空中で飛びながら採食",
-  "source": "一般的な図鑑知識に基づく暫定値（地域の調査資料での確認は未実施）",
-  "confidence": "unverified",
+  "source": "確認: ja.wikipedia「ツバメ」の色（青みがかった黒・白い腹・赤い顔）・季節（夏鳥。春から秋に日本で過ごす）・環境（人里近くに巣を作る）。https://ja.wikipedia.org/w/index.php?oldid=110925301（2026-12-23取得）。未確認: 大きさの数値・聞きなし・秋の扱い（渡去の時期）。",
+  "confidence": "partial",
   "times": [
    "morning",
    "day",
@@ -602,11 +604,12 @@
   "onomatopoeia": [
    "ヒョロヒョロ",
    "ピーチョロ",
-   "ヒーヨ"
+   "ヒーヨ",
+   "ケケケケケ"
   ],
   "note": "オスは青とオレンジ。高い所でさえずる",
-  "source": "一般的な図鑑知識に基づく暫定値（地域の調査資料での確認は未実施）",
-  "confidence": "unverified",
+  "source": "確認: ja.wikipedia「イソヒヨドリ」の大きさ（全長23cmで、ヒヨドリより少し小さい）・色（雄は暗青と赤褐色、雌は茶褐色）・環境と場所（住宅地・ビル・電線・屋上）・聞きなし（警戒時のケケケケケ）。https://ja.wikipedia.org/w/index.php?oldid=111714317（2026-12-23取得）。未確認: 季節（通年かどうか）。かつての主な生息地の海岸は、環境の選択肢に無い。",
+  "confidence": "partial",
   "times": [
    "morning",
    "day",
@@ -652,11 +655,12 @@
   "onomatopoeia": [
    "チチッ",
    "チュチュン",
-   "ジュジュ"
+   "ジュジュ",
+   "チュチン"
   ],
   "note": "地面を歩き、尾を上下に振る",
-  "source": "一般的な図鑑知識に基づく暫定値（地域の調査資料での確認は未実施）",
-  "confidence": "unverified",
+  "source": "確認: ja.wikipedia「ハクセキレイ」の大きさ（全長21cm）・色・環境（水辺・畑・市街地）・季節（留鳥または漂鳥）・聞きなし（チュチン、チチッ）。https://ja.wikipedia.org/w/index.php?oldid=112107289（2026-12-23取得）。未確認: 多摩川中流域での見られ方。",
+  "confidence": "partial",
   "times": [
    "morning",
    "day",
@@ -704,11 +708,12 @@
   "onomatopoeia": [
    "ジジッ",
    "ジュジュ",
-   "チチッ"
+   "チチッ",
+   "ジュビッ"
   ],
   "note": "背中が黒い。尾を上下に振る",
-  "source": "一般的な図鑑知識に基づく暫定値（地域の調査資料での確認は未実施）",
-  "confidence": "unverified",
+  "source": "確認: ja.wikipedia「セグロセキレイ」の大きさ（全長20-22cmで、ハクセキレイと同大）・色・季節（留鳥または漂鳥）・環境（水辺）・聞きなし（ジュビッ）。https://ja.wikipedia.org/w/index.php?oldid=106395425（2026-12-23取得）。未確認: 環境の「草地・農地」（資料では、畑など乾いた場所での採食は少ない）。",
+  "confidence": "partial",
   "times": [
    "morning",
    "day",
@@ -759,8 +764,8 @@
    "ツツ"
   ],
   "note": "腹が黄色。水辺の石の上",
-  "source": "一般的な図鑑知識に基づく暫定値（地域の調査資料での確認は未実施）",
-  "confidence": "unverified",
+  "source": "確認: ja.wikipedia「キセキレイ」の色（背は灰色、腹は黄色）・環境（渓流・湖沼・水田脇）・季節（冬は暖地や都市近郊へ移る）。https://ja.wikipedia.org/w/index.php?oldid=111706718（2026-12-23取得）。未確認: 大きさの数値・聞きなし。",
+  "confidence": "partial",
   "times": [
    "morning",
    "day",
@@ -809,11 +814,13 @@
   "onomatopoeia": [
    "キリキリ",
    "ビーン",
-   "コロロ"
+   "コロロ",
+   "キリリ",
+   "チョンチョンジューイン"
   ],
   "note": "翼の黄色い帯が目立つ",
-  "source": "一般的な図鑑知識に基づく暫定値（地域の調査資料での確認は未実施）",
-  "confidence": "unverified",
+  "source": "確認: ja.wikipedia「カワラヒワ」の大きさ（約14cmで、スズメよりやや小さい）・色（黄褐色、翼に黄色）・環境（低山から低地の森林、市街地の公園や川原）・聞きなし。https://ja.wikipedia.org/w/index.php?oldid=111732771（2026-12-23取得）。未確認: 季節（通年かどうか）。",
+  "confidence": "partial",
   "times": [
    "morning",
    "day",
