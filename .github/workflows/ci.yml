@@ -29,5 +29,8 @@ jobs:
       enable_dependency_risk_summary: true
       enable_dependency_risk_gating: true
       mermaid_doc_paths: "docs/selection-options.md"
+      # コード重複検知（jscpd）。実測は0.49%（開発共通の目標は5%以下）。回帰を早く気づけるよう、目標より厳しい2%にする（#332）
+      enable_duplication_check: true
+      duplication_threshold: 2
     secrets:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
