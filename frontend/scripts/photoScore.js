@@ -1,6 +1,8 @@
 // 鳥の写真の選別に使う、純粋な関数（GitHub Actionsの選別スクリプトと、単体テストの両方から使う）。
 // 「背景が単純で、中央に被写体がある」写真を選ぶ。画像は、縮小したグレースケール（0〜255）で渡す。
 
+import { stripTags } from "../src/domain/html.ts";
+
 /** 外周とみなす幅（画像の一辺に対する割合） */
 export const RING = 0.22;
 /** 中央とみなす範囲（一辺の、この割合の幅を、中央から取る） */
@@ -100,7 +102,7 @@ export function filterCandidates(pages) {
       title: pg.title,
       thumbnail: info.thumburl,
       pageUrl: info.descriptionurl ?? "https://commons.wikimedia.org/",
-      credit: (meta.Artist?.value ?? "").replace(/<[^>]*>/g, "").trim() || undefined,
+      credit: stripTags(meta.Artist?.value ?? "").trim() || undefined,
       license,
       width: info.width,
       height: info.height,
