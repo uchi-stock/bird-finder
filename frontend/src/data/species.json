@@ -1668,11 +1668,14 @@
   "onomatopoeia": [
    "ケレケレ",
    "ピピピ",
-   "ケケケ"
+   "ケケケ",
+   "キリッキリッ",
+   "キリリリ",
+   "ピッ"
   ],
   "note": "小さく、よく潜る",
-  "source": "一般的な図鑑知識に基づく暫定値（地域の調査資料での確認は未実施）",
-  "confidence": "unverified",
+  "source": "確認: ja.wikipedia「カイツブリ」の大きさ（全長約26cm）・季節（本州中部以南では留鳥として周年生息）・環境（流れの緩やかな河川、湖沼、湿原）・聞きなし（キリッキリッ、キリリリ、ピッ）。https://ja.wikipedia.org/w/index.php?oldid=111959882（2026-12-23取得）。未確認: 色・場所、多摩川中流域での見られ方。",
+  "confidence": "partial",
   "times": [
    "morning",
    "day",
@@ -1718,8 +1721,8 @@
    "キーキー"
   ],
   "note": "赤いくちばしと足",
-  "source": "一般的な図鑑知識に基づく暫定値（地域の調査資料での確認は未実施）",
-  "confidence": "unverified",
+  "source": "確認: ja.wikipedia「ユリカモメ」の大きさ（全長約40cm）・色（冬羽は頭が白く、夏羽は頭が黒褐色。足とくちばしは赤）・季節（冬鳥）・環境（海岸、河川、沼地、湖沼）。https://ja.wikipedia.org/w/index.php?oldid=110434897（2026-12-23取得）。未確認: 聞きなし・場所、多摩川中流域での見られ方。",
+  "confidence": "partial",
   "times": [
    "morning",
    "day"
@@ -1766,8 +1769,8 @@
    "ツィリリ"
   ],
   "note": "尾を上下に振りながら水辺を歩く",
-  "source": "一般的な図鑑知識に基づく暫定値（地域の調査資料での確認は未実施）",
-  "confidence": "unverified",
+  "source": "確認: ja.wikipedia「イソシギ」の大きさ（全長20cm）・色（上面は灰褐色、下面は白）・季節（九州以北で周年生息する留鳥。本州中部以北では夏鳥）・環境（河川、湖沼、水田）。https://ja.wikipedia.org/w/index.php?oldid=110448816（2026-12-23取得）。未確認: 聞きなし・場所、多摩川中流域での見られ方。",
+  "confidence": "partial",
   "times": [
    "morning",
    "day",
@@ -1814,11 +1817,12 @@
   "onomatopoeia": [
    "チー",
    "ツィー",
-   "チッチー"
+   "チッチー",
+   "チーッ"
   ],
   "note": "青く光る背中。水面へ飛び込む",
-  "source": "一般的な図鑑知識に基づく暫定値（地域の調査資料での確認は未実施）",
-  "confidence": "unverified",
+  "source": "確認: ja.wikipedia「カワセミ」の大きさ（全長17cmほど）・色（背中と翼は青、腹はオレンジ）・環境（清流や、都市近郊の小川）・聞きなし（チーッ）。https://ja.wikipedia.org/w/index.php?oldid=112112960（2026-12-23取得）。未確認: 季節・環境の「森・林・公園」・場所、多摩川中流域での見られ方。",
+  "confidence": "partial",
   "times": [
    "morning",
    "day",
@@ -1864,8 +1868,8 @@
    "ピョ"
   ],
   "note": "目の周りの黄色い輪。河原の砂礫地",
-  "source": "一般的な図鑑知識に基づく暫定値（地域の調査資料での確認は未実施）",
-  "confidence": "unverified",
+  "source": "確認: ja.wikipedia「コチドリ」の大きさ（全長約16cm）・色（背面は灰褐色、腹面は白）・環境（海岸、河川の中流域、湖、池、沼、水田、畑）。https://ja.wikipedia.org/w/index.php?oldid=111955438（2026-12-23取得）。未確認: 季節・聞きなし・場所・色の「黒」、多摩川中流域での見られ方。",
+  "confidence": "partial",
   "times": [
    "morning",
    "day",
