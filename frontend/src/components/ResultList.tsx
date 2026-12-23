@@ -5,6 +5,7 @@ import type { NowPlaying } from "../hooks/useCallPlayer";
 import { closeness } from "../options";
 import { CatchButton } from "./CatchButton";
 import { Photo } from "./Photo";
+import { PlayButton } from "./PlayButton";
 import { PlayStatus } from "./PlayStatus";
 
 interface Props {
@@ -73,6 +74,7 @@ export function ResultList({ results, inputForResults, flying, reset, now, onPla
                                   {c.conflicting.length > 0 && <span className="ng">不一致: {c.conflicting.join("・")}</span>}
                                   {c.unknown.length > 0 && <span className="un">未入力: {c.unknown.join("・")}</span>}
                                 </p>
+                                <PlayButton species={c.species} onPlay={onPlay} isActive={isActive} />
                                 {now?.id === c.species.species_id && <PlayStatus now={now} />}
                                 <CatchButton speciesId={c.species.species_id} collection={collection} onCatch={onCatch} onShare={onShare} />
                               </>

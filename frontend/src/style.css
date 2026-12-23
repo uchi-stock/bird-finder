@@ -1197,6 +1197,23 @@ footer {
   font-size: 0.85rem;
 }
 
+/* 拡大表示の、鳴き声の再生・停止のボタン（#350）。暗い背景の上で読めるよう、白い文字。指で押しやすい高さ */
+.play-btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 60%);
+  background: rgb(255 255 255 / 15%);
+  color: #fff;
+  font-weight: bold;
+}
+
+.play-btn[aria-pressed="true"] {
+  background: var(--acc);
+  color: var(--accfg);
+  border-color: var(--acc);
+}
+
 /* 失敗時の案内 */
 .photo-retry {
   margin-top: 4px;
