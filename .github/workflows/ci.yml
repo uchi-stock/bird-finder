@@ -32,5 +32,8 @@ jobs:
       # コード重複検知（jscpd）。実測は0.49%（開発共通の目標は5%以下）。回帰を早く気づけるよう、目標より厳しい2%にする（#332）
       enable_duplication_check: true
       duplication_threshold: 2
+      # アーキテクチャ境界チェック（dependency-cruiser）。循環依存と、frontend/backendの越境importを検知する（#333）。
+      # 設定（dependency-cruiser.config.cjs）は、開発共通からのsymlink
+      enable_architecture_check: true
     secrets:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
