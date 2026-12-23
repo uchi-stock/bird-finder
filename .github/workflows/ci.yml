@@ -35,5 +35,9 @@ jobs:
       # アーキテクチャ境界チェック（dependency-cruiser）。循環依存と、frontend/backendの越境importを検知する（#333）。
       # 設定（dependency-cruiser.config.cjs）は、開発共通からのsymlink
       enable_architecture_check: true
+      # 文書の文体検査（#334）。.claude/skills/配下は、すべてdev-standardsへのシンボリックリンクで、
+      # dev-standards自身のCIが検査しているため、対象にしない。このリポジトリが持つ文書だけを検査する
+      enable_text_lint: true
+      text_lint_paths: "docs/*.md\nREADME.md\nCLAUDE.md\nSECURITY.md"
     secrets:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

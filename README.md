@@ -95,7 +95,7 @@ standard-tech-stackの「選定の考え方」に沿って要否を判断した�
 
 ## 共有バックエンドの運用（費用の目安・上限）
 
-- 想定規模は、1日数十件の投稿と数百回の取得。AWSの無料枠（Lambda・API Gateway・DynamoDBのオンデマンド）の範囲に収まる見込み
+- 想定規模は、1日数十件の投稿と、100回ほどの取得。AWSの無料枠（Lambda・API Gateway・DynamoDBのオンデマンド）の範囲に収まる見込み
 - 上限（`backend/serverless.yml`）: APIは毎秒10件・瞬間20件、1人（アクセス元）あたりの投稿は1日30件。Lambdaの同時実行数の予約は、アカウントの枠が小さく使えない（予約するとデプロイが失敗する）ため、APIの流量制限で抑える
 - 監視: CloudWatchアラーム3つ（Lambdaのエラー・APIの5xx。5分で5件以上）。通知先は作らず、週1回の[`ops-backend-health.yml`](.github/workflows/ops-backend-health.yml)が状態を確認し、異常なら失敗してGitHubの通知で届く（手動でも実行できる）
 - 不正な投稿の削除: [`ops-delete-sightings.yml`](.github/workflows/ops-delete-sightings.yml)をGitHubのActions画面から実行する。区画と日付が必須で、最初は件数の確認だけを行う（`confirm`を`true`にすると削除する）
@@ -113,7 +113,7 @@ standard-tech-stackの「選定の考え方」に沿って要否を判断した�
 ## 地図（Googleマップ）
 
 - 地図は、Google Maps JavaScript APIで表示する（ピンは`AdvancedMarkerElement`。読み込みは`frontend/src/googleMaps.ts`）
-- APIキーは、GitHubのOrganization Secret `GOOGLE_MAPS_API_KEY`から、デプロイ時に、ビルドへ注入する（`VITE_GOOGLE_MAPS_API_KEY`。`cd.yml`）
+- APIキーは、GitHubのOrganization Secret `GOOGLE_MAPS_API_KEY`に置く。デプロイ時に、ビルドへ注入する（`VITE_GOOGLE_MAPS_API_KEY`。`cd.yml`）
 - キーはブラウザに出る前提である。Google Cloudで、HTTPリファラー制限（公開URL）、APIの制限（Maps JavaScript API）、クォータの上限・予算アラートを設定する
 - キーが無い環境（ローカル・フォーク・CI）では、地図の代わりに案内を出す。アプリ全体は壊れない
 - テスト・E2Eは、偽のGoogleマップ（`frontend/e2e/fakeGoogleMaps.js`）で動く。外部へ通信せず、キーも要らない
