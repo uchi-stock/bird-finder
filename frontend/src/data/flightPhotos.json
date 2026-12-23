@@ -17,6 +17,12 @@
   "credit": "Paul Danese",
   "license": "CC BY-SA 4.0"
  },
+ "Anas zonorhyncha": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Spot-billed_duck_taking_off_from_the_water%2C_Expo%E2%80%9970_Commemorative_Park%2C_Osaka%2C_October_2015.jpg/500px-Spot-billed_duck_taking_off_from_the_water%2C_Expo%E2%80%9970_Commemorative_Park%2C_Osaka%2C_October_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Spot-billed_duck_taking_off_from_the_water,_Expo%E2%80%9970_Commemorative_Park,_Osaka,_October_2015.jpg",
+  "credit": "Laitche",
+  "license": "CC BY-SA 4.0"
+ },
  "Ardea cinerea": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Flight_12.jpg/500px-Flight_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Flight_12.jpg",
@@ -59,6 +65,12 @@
   "credit": "Charles Lam from Hong Kong, China",
   "license": "CC BY-SA 2.0"
  },
+ "Falco tinnunculus": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Kestrel_%28Falco_tinnunculus%29_male_in_flight_composite_cr.jpg/500px-Kestrel_%28Falco_tinnunculus%29_male_in_flight_composite_cr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Kestrel_(Falco_tinnunculus)_male_in_flight_composite_cr.jpg",
+  "credit": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0"
+ },
  "Fulica atra": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Coot_in_Landing_%2811240825545%29.jpg/500px-Coot_in_Landing_%2811240825545%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Coot_in_Landing_(11240825545).jpg",
@@ -71,11 +83,29 @@
   "credit": "Greg Peterson",
   "license": "CC BY-SA 3.0"
  },
+ "Mareca penelope": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Wigeon_in_Flight.jpg/500px-Wigeon_in_Flight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Wigeon_in_Flight.jpg",
+  "credit": "Andy  Vernon",
+  "license": "CC BY 2.0"
+ },
+ "Milvus migrans": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Milvus_migrans_-India_-flying-8_%281%29.jpg/500px-Milvus_migrans_-India_-flying-8_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Milvus_migrans_-India_-flying-8_(1).jpg",
+  "credit": "sandeep chandra",
+  "license": "CC BY-SA 2.0"
+ },
  "Monticola solitarius": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Monticola_solitarius_philippensis_%28female_in_flight%29.jpg/500px-Monticola_solitarius_philippensis_%28female_in_flight%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Monticola_solitarius_philippensis_(female_in_flight).jpg",
   "credit": "Alpsdake",
   "license": "CC BY-SA 4.0"
+ },
+ "Motacilla alba": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Flying_Lesson_%285798580040%29.jpg/500px-Flying_Lesson_%285798580040%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Flying_Lesson_(5798580040).jpg",
+  "credit": "Charles Lam from Hong Kong, China",
+  "license": "CC BY-SA 2.0"
  },
  "Motacilla cinerea": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Motacilla_cinerea_robusta_in_flight.JPG/500px-Motacilla_cinerea_robusta_in_flight.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -83,11 +113,23 @@
   "credit": "Alpsdake",
   "license": "CC BY-SA 3.0"
  },
+ "Pandion haliaetus": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/I_Love_Those_Wings_%288716197976%29.jpg/500px-I_Love_Those_Wings_%288716197976%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:I_Love_Those_Wings_(8716197976).jpg",
+  "credit": "Tony Alter from Newport News, USA",
+  "license": "CC BY 2.0"
+ },
  "Parus minor": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Flying_%2840213749182%29.jpg/500px-Flying_%2840213749182%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Flying_(40213749182).jpg",
   "credit": "Charles Lam from Hong Kong, China",
   "license": "CC BY-SA 2.0"
+ },
+ "Passer montanus": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Vrabec_poln%C3%BD.jpg/500px-Vrabec_poln%C3%BD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Vrabec_poln%C3%BD.jpg",
+  "credit": "Pavadk",
+  "license": "CC BY-SA 4.0"
  },
  "Phalacrocorax carbo": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Flying_%2839376219315%29.jpg/500px-Flying_%2839376219315%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
