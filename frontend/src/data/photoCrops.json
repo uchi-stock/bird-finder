@@ -25,12 +25,6 @@
     "h": 0.774
   },
   "Actitis_hypoleucos_1_tb_(Marek_Szczepanek).jpg": null,
-  "Anas_crecca_landing_on_the_water.JPG": {
-    "x": 0.008,
-    "y": 0.235,
-    "w": 0.621,
-    "h": 0.719
-  },
   "Anas_zonorhyncha_v2.jpg": null,
   "Barn_Swallow_in_Bakkhali_January_2025_by_Tisha_Mukherjee_01.jpg": {
     "x": 0.357,
@@ -87,13 +81,13 @@
   },
   "Common_pigeon_at_Waterlow_Park,_London,_United_Kingdom_01.jpg": null,
   "Coot_in_Landing_(11240825545).jpg": {
-    "x": 0.033,
-    "y": 0.083,
+    "x": 0.031,
+    "y": 0.082,
     "w": 0.876,
-    "h": 0.876
+    "h": 0.877
   },
   "Daurian_redstart_at_Daisen_Park_in_Osaka,_January_2016_II.jpg": {
-    "x": 0.28,
+    "x": 0.279,
     "y": 0.171,
     "w": 0.526,
     "h": 0.78
@@ -179,6 +173,12 @@
   },
   "Garrulax_canorus_02.jpg": null,
   "Graureiher_Ardea_cinerea.jpg": null,
+  "Great_egret_in_flight_in_GGP.jpg": {
+    "x": 0.177,
+    "y": 0.225,
+    "w": 0.545,
+    "h": 0.709
+  },
   "Great_egret_in_GWC_(43539).jpg": null,
   "Grey_wagtail_at_Tennōji_Park_in_Osaka,_November_2016_-_890.jpg": {
     "x": 0.271,
@@ -191,6 +191,12 @@
     "y": 0.067,
     "w": 0.7,
     "h": 0.933
+  },
+  "Hypsipetes_amaurotis_(in_flight).JPG": {
+    "x": 0.659,
+    "y": 0.421,
+    "w": 0.329,
+    "h": 0.561
   },
   "Hypsipetes_amaurotis_eating_Melia_azedarach.jpg": {
     "x": 0.117,
@@ -214,10 +220,10 @@
     "h": 0.726
   },
   "Little_egret_at_Varkala_beach_19.jpg": {
-    "x": 0.192,
+    "x": 0.19,
     "y": 0.165,
-    "w": 0.508,
-    "h": 0.761
+    "w": 0.511,
+    "h": 0.766
   },
   "Mindre_strandpipare,_Skrubba,_Stockholm,_Sörmland,_May_2018_(44519724602).jpg": {
     "x": 0.44,
@@ -298,6 +304,12 @@
   },
   "Taking_Off_(19182724509).jpg": null,
   "Taking_Off_(7634113474).jpg": null,
+  "White_wagtail_in_flight.jpg": {
+    "x": 0.158,
+    "y": 0.161,
+    "w": 0.411,
+    "h": 0.618
+  },
   "Wigeon_in_Flight.jpg": {
     "x": 0.191,
     "y": 0.42,
@@ -307,7 +319,7 @@
   "Wing_of_the_sparrow1.jpg": null,
   "Zosterops_japonicus_flying_for_catching_the_bug.jpg": {
     "x": 0.585,
-    "y": 0.578,
+    "y": 0.579,
     "w": 0.382,
     "h": 0.286
   }
