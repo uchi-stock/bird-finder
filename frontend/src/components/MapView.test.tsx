@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import MapView from "./MapView";
 import { AUTH_FAILURE_EVENT } from "../googleMaps";
 import type { MapPoint } from "../domain/sightings";
@@ -8,12 +8,21 @@ import type { DummyPoint } from "../domain/dummySpots";
 const label = (id: string) => ({ name: id === "bat" ? "アブラコウモリ" : "スズメ", emoji: id === "bat" ? "🦇" : "🐦" });
 const pt = (over: Partial<MapPoint> = {}): MapPoint => ({ key: "k", speciesId: "sparrow", date: "2026-11-15", lat: 35.65, lon: 139.54, count: 1, ...over });
 const sharedOf = (over = {}) => ({ points: [] as MapPoint[], message: "", loading: false, load: vi.fn(), ...over });
-const locate = vi.fn();
+let locate = vi.fn();
 const pins = (c: HTMLElement, sel = ".bird-pin") => c.querySelectorAll(sel);
-// 偽のGoogleマップは、地図を作ってから（読み込みの後）、ピンを置く。置かれるまで待つ
-const ready = (c: HTMLElement) => waitFor(() => expect(c.querySelector(".fake-gmap")).not.toBeNull());
+// 偽のGoogleマップは、読み込みの後に地図を作る。地図の画面が出ても、状態が更新されるまで「現在地へ」は押せない
+// （準備前に押せると、取得した位置が黙って捨てられる）。押せるようになるまで待つ
+const ready = (c: HTMLElement) =>
+  waitFor(() => {
+    expect(c.querySelector(".fake-gmap")).not.toBeNull();
+    expect(screen.getByRole("button", { name: "現在地へ" })).toBeEnabled();
+  });
 
 describe("MapView（Googleマップ。#257）", () => {
+  // 呼び出し回数を数えるテストが、前のテストに引きずられないよう、テストごとに新しいモックを使う
+  beforeEach(() => {
+    locate = vi.fn();
+  });
   it("記録が無ければ案内を出し、周辺環境の判定の出典（OpenStreetMap）を表示する", async () => {
     const { container } = render(<MapView points={[]} speciesLabel={label} withoutLocation={0} locate={locate} />);
     await ready(container);
@@ -46,6 +55,15 @@ describe("MapView（Googleマップ。#257）", () => {
     render(<MapView points={[pt()]} speciesLabel={label} withoutLocation={2} locate={locate} />);
     expect(screen.getByText(/位置が取れなかった記録が2件あります/)).toBeInTheDocument();
   });
+  it("地図の準備ができるまで「現在地へ」は押せない。押せるようになったら、取得した位置が印になる", async () => {
+    locate.mockResolvedValue({ lat: 35.66, lon: 139.55 });
+    const { container } = render(<MapView points={[]} speciesLabel={label} withoutLocation={0} locate={locate} />);
+    // 準備前に押せると、取得した位置が黙って捨てられる
+    expect(screen.getByRole("button", { name: "現在地へ" })).toBeDisabled();
+    await ready(container);
+    fireEvent.click(screen.getByRole("button", { name: "現在地へ" }));
+    await waitFor(() => expect(pins(container, ".map-me")).toHaveLength(1));
+  });
   it("現在地へ移動でき、青い印が出る。2回目は印を置き換える", async () => {
     locate.mockResolvedValue({ lat: 35.66, lon: 139.55 });
     const { container } = render(<MapView points={[]} speciesLabel={label} withoutLocation={0} locate={locate} />);
@@ -59,7 +77,8 @@ describe("MapView（Googleマップ。#257）", () => {
   it("取得中は押せず、失敗したら理由を表示する", async () => {
     let reject!: (e: unknown) => void;
     locate.mockReturnValue(new Promise((_, r) => (reject = r)));
-    render(<MapView points={[]} speciesLabel={label} withoutLocation={0} locate={locate} />);
+    const { container } = render(<MapView points={[]} speciesLabel={label} withoutLocation={0} locate={locate} />);
+    await ready(container);
     fireEvent.click(screen.getByRole("button", { name: "現在地へ" }));
     expect(await screen.findByRole("button", { name: "取得中…" })).toBeDisabled();
     reject(new Error("位置情報の利用が許可されていません"));
@@ -67,7 +86,8 @@ describe("MapView（Googleマップ。#257）", () => {
   });
   it("Error以外が投げられても既定の文言を表示する", async () => {
     locate.mockRejectedValue("x");
-    render(<MapView points={[]} speciesLabel={label} withoutLocation={0} locate={locate} />);
+    const { container } = render(<MapView points={[]} speciesLabel={label} withoutLocation={0} locate={locate} />);
+    await ready(container);
     fireEvent.click(screen.getByRole("button", { name: "現在地へ" }));
     expect(await screen.findByText("現在地を取得できませんでした")).toBeInTheDocument();
   });

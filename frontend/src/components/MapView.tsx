@@ -271,7 +271,7 @@ export default function MapView({ points, speciesLabel, withoutLocation, locate,
           </button>
         </div>
       )}
-      <button type="button" className="map-locate" onClick={goToMe} disabled={busy}>
+      <button type="button" className="map-locate" onClick={goToMe} disabled={busy || !map}>
         <span className="emoji" aria-hidden="true">
           📍
         </span>

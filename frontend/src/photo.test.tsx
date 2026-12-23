@@ -95,8 +95,9 @@ describe("fetchFlightPhoto / useFlightPhoto", () => {
   it("取得できれば飛翔画像を返し、同じ学名は1回しか取得しない", async () => {
     const f = vi.fn(() => json({ query: { pages: { a: page("File:Wagtail in flight.jpg", 1) } } }));
     vi.stubGlobal("fetch", f);
-    expect((await fetchFlightPhoto("Motacilla alba"))?.flight).toBe(true);
-    await fetchFlightPhoto("Motacilla alba");
+    // 選び直し済み一覧（flightPhotos.json）に無い学名を使う。実在種だと、自動のPRで固定された途端に通信しなくなり、落ちる
+    expect((await fetchFlightPhoto("Testus wagtailus"))?.flight).toBe(true);
+    await fetchFlightPhoto("Testus wagtailus");
     expect(f).toHaveBeenCalledTimes(1);
   });
   it("HTTPエラー・通信失敗はnull", async () => {
