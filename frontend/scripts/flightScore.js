@@ -3,6 +3,7 @@
 // そこで、候補を広く集め、画像分類（CLIP）で「飛んでいる写真」を選ぶ（#212）。
 
 import { isAllowedPhoto } from "./photoScore.js";
+import { stripTags } from "../src/domain/html.ts";
 
 // 固定する写真の、飛んでいる確度の下限。飛んでいない写真を「飛ぶ姿」と出すより、出さないほうがよいため、判定のしきい値（0.5・0.65）より高くする。
 // 確認の実行で、選べた6種は0.80〜0.96、境界の1種（走る姿に近い写真）は0.72だった
@@ -37,7 +38,7 @@ export function filterFlightCandidates(pages) {
       title: pg.title,
       thumbnail: info.thumburl,
       pageUrl: info.descriptionurl ?? "https://commons.wikimedia.org/",
-      credit: (meta.Artist?.value ?? "").replace(/<[^>]*>/g, "").trim() || undefined,
+      credit: stripTags(meta.Artist?.value ?? "").trim() || undefined,
       license,
       flightTitle: FLIGHT_WORD.test(pg.title ?? ""),
     });

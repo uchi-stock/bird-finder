@@ -489,7 +489,7 @@ for (const size of SIZES) {
     test("図鑑タブの全種の一覧に、全44種が並び、各行の頭に画像が出る。画像は画面に入った行だけ取得する", async ({ page }, testInfo) => {
       const wikiRequests: string[] = [];
       page.on("request", (r) => {
-        if (r.url().includes("ja.wikipedia.org")) wikiRequests.push(r.url());
+        if (new URL(r.url()).hostname === "ja.wikipedia.org") wikiRequests.push(r.url());
       });
       await openApp(page);
       const before = wikiRequests.length;
