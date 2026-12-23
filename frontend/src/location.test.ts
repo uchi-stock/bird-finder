@@ -53,7 +53,7 @@ describe("detectHabitats", () => {
     await detectHabitats();
     const calls = f.mock.calls.length;
     expect(await detectHabitats()).toEqual(["woodland"]);
-    expect(f.mock.calls.length).toBe(calls);
+    expect(f.mock.calls).toHaveLength(calls);
   });
   it("localStorageが壊れていても判定できる", async () => {
     setGeolocation(at(35.64, 139.55));

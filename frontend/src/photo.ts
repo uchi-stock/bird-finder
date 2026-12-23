@@ -42,7 +42,10 @@ export function fetchPhoto(title: string): Promise<BirdPhoto | null> {
       return null;
     };
     p = fetch(`https://ja.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`)
-      .then((r) => (r.ok ? r.json() : isTransient(r.status) ? fail() : null))
+      .then((r) => {
+        if (r.ok) return r.json();
+        return isTransient(r.status) ? fail() : null;
+      })
       .then((j) => {
         if (!j || j.type === "disambiguation" || !j.thumbnail?.source) return null;
         failedTitles.delete(title);

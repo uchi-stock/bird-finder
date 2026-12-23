@@ -38,6 +38,26 @@ export function Battle({ opponentId, collection, onBack }: Props) {
   const story = mine ? buildStory(mine, opp, collection) : [];
   const scene = step !== undefined ? story[step] : undefined;
 
+  // 鳥を選ぶ画面（捕まえた鳥が無いときは、案内だけ）
+  const picker =
+    caught.length === 0 ? (
+      <p className="hint">まだ鳥を捕まえていません。「探す」や「クイズ」で鳥を捕まえると、バトルできます。</p>
+    ) : (
+      <>
+        <h3 className="battle-sub">あなたの鳥を選ぶ</h3>
+        <div className="chips">
+          {caught.map((s) => (
+            <button key={s.species_id} type="button" className={mineId === s.species_id ? "chip on" : "chip"} aria-pressed={mineId === s.species_id} onClick={() => setMineId(s.species_id)}>
+              {s.name_ja}
+            </button>
+          ))}
+        </div>
+        <button type="button" className="chip battle-start" disabled={!mine} onClick={() => setStep(0)}>
+          はじめる
+        </button>
+      </>
+    );
+
   return (
     <section className="battle">
       <h2>バトル</h2>
@@ -46,23 +66,7 @@ export function Battle({ opponentId, collection, onBack }: Props) {
       </p>
 
       {!scene || !mine ? (
-        caught.length === 0 ? (
-          <p className="hint">まだ鳥を捕まえていません。「探す」や「クイズ」で鳥を捕まえると、バトルできます。</p>
-        ) : (
-          <>
-            <h3 className="battle-sub">あなたの鳥を選ぶ</h3>
-            <div className="chips">
-              {caught.map((s) => (
-                <button key={s.species_id} type="button" className={mineId === s.species_id ? "chip on" : "chip"} aria-pressed={mineId === s.species_id} onClick={() => setMineId(s.species_id)}>
-                  {s.name_ja}
-                </button>
-              ))}
-            </div>
-            <button type="button" className="chip battle-start" disabled={!mine} onClick={() => setStep(0)}>
-              はじめる
-            </button>
-          </>
-        )
+        picker
       ) : (
         <>
           <h3 className="battle-sub">

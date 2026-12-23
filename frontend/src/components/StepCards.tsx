@@ -23,7 +23,7 @@ export function StepCards({ o }: { o: ObservationState }) {
     if (!el) return;
     if (el.scrollLeft > 0 && !autoLocated) moved.current = true;
     const w = el.scrollWidth / visibleSteps.length;
-    if (!(w > 0)) return;
+    if (Number.isNaN(w) || w <= 0) return;
     setStepIdx(Math.min(visibleSteps.length - 1, Math.max(0, Math.round(el.scrollLeft / w))));
   };
   const goStep = (i: number) => {

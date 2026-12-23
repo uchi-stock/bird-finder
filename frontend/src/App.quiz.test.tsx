@@ -307,12 +307,12 @@ describe("App: クイズで正解したら、鳴き声を再生する（#173）"
         const ok = await answerFirst();
         if (ok) {
           correct++;
-          expect(unlockAudio.mock.calls.length).toBe(unlocks + 1); // 正解のタップで解錠する
-          await waitFor(() => expect(playAudio.mock.calls.length).toBe(plays + 1));
+          expect(unlockAudio.mock.calls).toHaveLength(unlocks + 1); // 正解のタップで解錠する
+          await waitFor(() => expect(playAudio.mock.calls).toHaveLength(plays + 1));
           expect(playAudio).toHaveBeenLastCalledWith("https://u/a.mp3", expect.any(Function));
         } else {
           await new Promise((r) => setTimeout(r, 30)); // 不正解では、遅れても再生されないことを確かめる
-          expect(playAudio.mock.calls.length).toBe(plays);
+          expect(playAudio.mock.calls).toHaveLength(plays);
         }
         await userEvent.click(screen.getByRole("button", { name: nextLabel(i) }));
       }
@@ -334,7 +334,7 @@ describe("App: クイズで正解したら、鳴き声を再生する（#173）"
       expect(stopAudio).toHaveBeenCalled();
     } else {
       await userEvent.click(listen); // 再生していなければ、聞ける
-      expect(playAudio.mock.calls.length).toBe(plays + 1);
+      expect(playAudio.mock.calls).toHaveLength(plays + 1);
     }
   });
   it("次へ進むと、再生を止める。次の問題へ、遅れて再生が始まらない", async () => {

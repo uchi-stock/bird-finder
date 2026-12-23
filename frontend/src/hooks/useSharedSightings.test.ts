@@ -45,7 +45,9 @@ describe("useSharedSightings", () => {
     fetchSightings.mockReturnValueOnce(new Promise((r) => (first = r))).mockResolvedValueOnce([{ speciesId: "mallard", date: "2026-11-15", lat: 35.651, lon: 139.541 }]);
     const { result } = renderHook(() => useSharedSightings());
     let p1!: Promise<void>;
-    act(() => void (p1 = result.current.load(near)));
+    act(() => {
+      p1 = result.current.load(near);
+    });
     await act(() => result.current.load(near));
     await act(async () => {
       first([{ speciesId: "sparrow", date: "2026-11-15", lat: 35.651, lon: 139.541 }]);

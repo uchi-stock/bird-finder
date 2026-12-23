@@ -1,6 +1,9 @@
 // 飛翔の画像（Wikimedia Commons）の検索と選択。UI非依存の純粋関数（画面と、GitHub Actionsの検出スクリプトの両方から使う。
 // 同じ関数で選ぶため、画面とworkflowで同じ画像が選ばれ、画像のファイル名をキーに、切り出し範囲を引ける）
 
+// GitHub Actionsのスクリプト（Nodeの型除去）が、このファイルを直接読むため、拡張子つきでimportする
+import { stripTags } from "./html.ts";
+
 /** 飛翔の画像（撮影者・ライセンスつき） */
 export interface FlightPhoto {
   thumbnail: string;
@@ -28,7 +31,7 @@ export function pickFlightPhoto(json: { query?: { pages?: Record<string, Commons
     return {
       thumbnail: info.thumburl,
       pageUrl: info.descriptionurl ?? "https://commons.wikimedia.org/",
-      credit: (meta.Artist?.value ?? "").replace(/<[^>]*>/g, "").trim() || undefined,
+      credit: stripTags(meta.Artist?.value ?? "").trim() || undefined,
       license: meta.LicenseShortName?.value,
       flight: true,
     };

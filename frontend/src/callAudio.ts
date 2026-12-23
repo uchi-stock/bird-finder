@@ -4,6 +4,7 @@
 // （dev-standards docs/ios-safari-audio-unlock-pattern.md）。
 
 import curatedJson from "./data/calls.json";
+import { stripTags } from "./domain/html";
 
 export interface CallAudio {
   src: string;
@@ -40,7 +41,7 @@ const LONG_SECONDS = 180;
 
 /** 単独の鳴き声らしくない録音か。該当しても使えなくはないため、除外はせず、後回しにする */
 function suspicious(pg: CommonsPage, info: NonNullable<CommonsPage["videoinfo"]>[number]): boolean {
-  const desc = (info.extmetadata?.ImageDescription?.value ?? "").replace(/<[^>]*>/g, " ");
+  const desc = stripTags(info.extmetadata?.ImageDescription?.value ?? "", " ");
   const cats = (pg.categories ?? []).map((c) => c.title).join(" ");
   return NOT_SOLO.test(`${pg.title} ${desc}`) || NOT_BIRD_CATEGORY.test(cats) || (info.duration ?? 0) > LONG_SECONDS;
 }
@@ -88,7 +89,7 @@ export function pickAudio(json: CommonsResponse, scientificName: string, strict:
       src,
       pageUrl: info.descriptionurl ?? "https://commons.wikimedia.org/",
       title: pg.title.replace(/^File:/, ""),
-      credit: (meta.Artist?.value ?? "").replace(/<[^>]*>/g, "").trim() || undefined,
+      credit: stripTags(meta.Artist?.value ?? "").trim() || undefined,
       license: meta.LicenseShortName?.value,
     };
   }

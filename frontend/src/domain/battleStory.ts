@@ -99,7 +99,8 @@ export function buildStory(mine: Species, opp: Species, collection: Collection =
 
   const diff = mine.size_level - opp.size_level;
   const sizeLine = (sp: Species) => `${sp.name_ja}は${SIZE_REF[sp.size_level - 1]}くらい（${SIZE_CM[sp.size_level - 1]}）`;
-  const compare = diff === 0 ? "同じくらいの大きさだ。" : diff > 0 ? `${mine.name_ja}のほうが、${diff}段階大きい。` : `${opp.name_ja}のほうが、${-diff}段階大きい。`;
+  const bigger = diff > 0 ? mine : opp;
+  const compare = diff === 0 ? "同じくらいの大きさだ。" : `${bigger.name_ja}のほうが、${Math.abs(diff)}段階大きい。`;
 
   return [
     { id: "meet", title: "出会い", text: meet, mine: "still", opponent: "still" },

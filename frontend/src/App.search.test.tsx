@@ -46,7 +46,7 @@ describe("App: 候補の表示", () => {
       expect(li.querySelector(".badge")).toHaveTextContent(/かなり近い|近い|候補のひとつ/);
       expect(within(li).queryByText(/一致:/)).toBeNull();
       expect(within(li).queryByText(/鳴き声:/)).toBeNull();
-      expect(li.textContent).not.toMatch(/%|％/); // 確率（パーセント）としては表示しない
+      expect(li.textContent).not.toMatch(/[%％]/); // 確率（パーセント）としては表示しない
     }
     expect(screen.queryByText(/確率ではありません/)).toBeNull(); // 注意文言は「ⓘ」のモーダルへ移した
   });

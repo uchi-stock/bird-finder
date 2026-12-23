@@ -1,4 +1,4 @@
-import type { MapPoint } from "./sightings";
+import { byDateDesc, type MapPoint } from "./sightings";
 
 // みんなの観察（共有された記録）を、地図に出すための純粋な関数。区画の規則は、バックエンド（backend/src/tile.js）と同じ
 
@@ -44,5 +44,5 @@ export function aggregateShared(items: SharedItem[]): MapPoint[] {
     if (prev) prev.count++;
     else byKey.set(key, { key, speciesId: i.speciesId, date: i.date, lat: i.lat, lon: i.lon, count: 1 });
   }
-  return Array.from(byKey.values()).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  return Array.from(byKey.values()).sort(byDateDesc);
 }

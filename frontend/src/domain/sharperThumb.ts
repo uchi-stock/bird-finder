@@ -19,7 +19,7 @@ export function widthForCrop(crop: Crop): number {
  * 取得に失敗するため、呼び出し側で、元のURLへ戻す
  */
 export function sharperThumb(src: string, crop: Crop | null): string {
-  if (!crop || !(crop.w > 0)) return src;
+  if (!crop || Number.isNaN(crop.w) || crop.w <= 0) return src;
   const m = src.match(/\/(\d+)px-/);
   if (!m) return src;
   const width = widthForCrop(crop);

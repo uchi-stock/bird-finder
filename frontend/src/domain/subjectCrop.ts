@@ -67,7 +67,7 @@ export function cropFromBox(box: Box, w: number, h: number): Crop | null {
   const short = Math.min(w, h);
   const subject = Math.max(box.x1 - box.x0, box.y1 - box.y0);
   const side = Math.max(subject * (1 + 2 * MARGIN), short * MIN_SIDE);
-  if (!(side > 0) || side > short * MAX_SIDE) return null;
+  if (Number.isNaN(side) || side <= 0 || side > short * MAX_SIDE) return null;
   const cx = (box.x0 + box.x1) / 2;
   const cy = (box.y0 + box.y1) / 2;
   const left = Math.min(Math.max(cx - side / 2, 0), w - side);

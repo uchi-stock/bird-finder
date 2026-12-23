@@ -45,7 +45,7 @@ describe("App: 全種の一覧（#96）", () => {
     usePhoto.mockReturnValue({ thumbnail: "https://u/330px-a.jpg", pageUrl: "https://w/x" });
     const list = await openAll();
     const imgs = list.querySelectorAll(".sp-photo .photo img");
-    expect(imgs.length).toBe(44);
+    expect(imgs).toHaveLength(44);
     expect(imgs[0]).toHaveAttribute("src", "https://u/330px-a.jpg");
   });
   it("画像の🔍で拡大表示が開き、説明・鳴き声がある。捕まえるボタンは、出ない（#211）", async () => {
