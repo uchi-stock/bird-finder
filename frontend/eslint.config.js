@@ -28,8 +28,6 @@ export default tseslint.config(
       "src/components/Quiz.tsx",
       "src/components/MapView.tsx",
       "src/components/Photo.tsx",
-      "src/domain/scoring.ts",
-      "src/domain/habitat.ts",
       "src/App.quiz.test.tsx",
       "src/App.search.test.tsx",
     ],

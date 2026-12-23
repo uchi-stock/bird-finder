@@ -13,26 +13,23 @@ const HABITAT_LABEL: Record<Habitat, string> = {
 };
 export const HABITATS = (Object.keys(HABITAT_LABEL) as Habitat[]).map((v) => ({ v, label: HABITAT_LABEL[v] }));
 
+type Tags = Record<string, string>;
+
+const isWater = (t: Tags): boolean => t.natural === "water" || t.natural === "wetland" || /^(river|riverbank|stream|canal)$/.test(t.waterway ?? "");
+const isUrbanLand = (t: Tags): boolean => /^(residential|commercial|retail|industrial)$/.test(t.landuse ?? "");
+const isWood = (t: Tags): boolean => t.natural === "wood" || t.landuse === "forest" || /^(park|garden|nature_reserve)$/.test(t.leisure ?? "");
+const isOpenLand = (t: Tags): boolean => /^(farmland|meadow|grass|orchard|vineyard)$/.test(t.landuse ?? "") || /^(grassland|scrub|heath)$/.test(t.natural ?? "");
+
 /** 周辺の地物（OpenStreetMap）から環境を判定する。該当する環境をすべて返す（複数可） */
 export function classifyHabitats(elements: OsmElement[]): Habitat[] {
-  let water = 0;
-  let buildings = 0;
-  let urbanLand = 0;
-  let wood = 0;
-  let open = 0;
-  for (const { tags: t } of elements) {
-    if (!t) continue;
-    if (t.natural === "water" || t.natural === "wetland" || /^(river|riverbank|stream|canal)$/.test(t.waterway ?? "")) water++;
-    if (t.building) buildings++;
-    if (/^(residential|commercial|retail|industrial)$/.test(t.landuse ?? "")) urbanLand++;
-    if (t.natural === "wood" || t.landuse === "forest" || /^(park|garden|nature_reserve)$/.test(t.leisure ?? "")) wood++;
-    if (/^(farmland|meadow|grass|orchard|vineyard)$/.test(t.landuse ?? "") || /^(grassland|scrub|heath)$/.test(t.natural ?? "")) open++;
-  }
+  const tags = elements.flatMap((e) => (e.tags ? [e.tags] : []));
+  const count = (match: (t: Tags) => boolean) => tags.filter(match).length;
+  const buildings = count((t) => Boolean(t.building));
   const out: Habitat[] = [];
-  if (water > 0) out.push("waterside");
-  if (buildings >= 5 || urbanLand > 0) out.push("urban");
-  if (wood > 0) out.push("woodland");
-  if (open > 0) out.push("open");
+  if (count(isWater) > 0) out.push("waterside");
+  if (buildings >= 5 || count(isUrbanLand) > 0) out.push("urban");
+  if (count(isWood) > 0) out.push("woodland");
+  if (count(isOpenLand) > 0) out.push("open");
   return out;
 }
 
@@ -55,19 +52,26 @@ export interface NominatimResult {
   address?: Record<string, string>;
 }
 
+const isNominatimWater = (cls: string, type: string, addr: Record<string, string>): boolean =>
+  cls === "waterway" || (cls === "natural" && /^(water|wetland|bay)$/.test(type)) || /^(river|riverbank|stream|canal)$/.test(addr.water ?? "") || Boolean(addr.river || addr.stream);
+
+const isNominatimUrban = (cls: string, type: string, addr: Record<string, string>): boolean =>
+  cls === "building" || cls === "highway" || (cls === "landuse" && /^(residential|commercial|retail|industrial)$/.test(type)) || Boolean(addr.house_number || addr.neighbourhood || addr.quarter);
+
 export function habitatsFromNominatim(r: NominatimResult): Habitat[] {
   const cls = r.category ?? r.class ?? "";
   const type = r.type ?? "";
   const addr = r.address ?? {};
-  const out = new Set<Habitat>();
-  if (cls === "waterway" || (cls === "natural" && /^(water|wetland|bay)$/.test(type))) out.add("waterside");
-  if (/^(river|riverbank|stream|canal)$/.test(addr.water ?? "") || addr.river || addr.stream) out.add("waterside");
-  if (cls === "natural" && /^(wood|scrub|grassland|heath)$/.test(type)) out.add(type === "wood" ? "woodland" : "open");
-  if (cls === "leisure" && /^(park|garden|nature_reserve)$/.test(type)) out.add("woodland");
-  if (cls === "landuse" && /^(forest)$/.test(type)) out.add("woodland");
-  if (cls === "landuse" && /^(farmland|meadow|grass|orchard)$/.test(type)) out.add("open");
-  if (cls === "building" || cls === "highway" || (cls === "landuse" && /^(residential|commercial|retail|industrial)$/.test(type)) || addr.house_number || addr.neighbourhood || addr.quarter) out.add("urban");
-  return Array.from(out);
+  // 上から順に、当てはまる環境を足す（返す順番は、先に当てはまったものから）
+  const rules: [boolean, Habitat][] = [
+    [isNominatimWater(cls, type, addr), "waterside"],
+    [cls === "natural" && /^(wood|scrub|grassland|heath)$/.test(type), type === "wood" ? "woodland" : "open"],
+    [cls === "leisure" && /^(park|garden|nature_reserve)$/.test(type), "woodland"],
+    [cls === "landuse" && type === "forest", "woodland"],
+    [cls === "landuse" && /^(farmland|meadow|grass|orchard)$/.test(type), "open"],
+    [isNominatimUrban(cls, type, addr), "urban"],
+  ];
+  return Array.from(new Set(rules.filter(([hit]) => hit).map(([, habitat]) => habitat)));
 }
 
 /** Wikipediaのサムネイルurlを、許可されている標準サイズ（500px）に差し替える（800px等は400で拒否される） */
