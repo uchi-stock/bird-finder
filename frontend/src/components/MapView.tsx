@@ -108,6 +108,66 @@ function unavailableMessage(e: unknown): string {
   return "Google マップを読み込めませんでした。通信の状況を確かめて、もう一度開いてください。";
 }
 
+type Mode = "mine" | "all";
+type Shared = NonNullable<Props["shared"]>;
+
+/** 「自分の記録」と「みんなの観察」の切り替え */
+function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void }) {
+  return (
+    <div className="map-mode" role="group" aria-label="表示する記録">
+      <button type="button" className={mode === "mine" ? "on" : ""} aria-pressed={mode === "mine"} onClick={() => onChange("mine")}>
+        自分の記録
+      </button>
+      <button type="button" className={mode === "all" ? "on" : ""} aria-pressed={mode === "all"} onClick={() => onChange("all")}>
+        みんなの観察
+      </button>
+    </div>
+  );
+}
+
+/** 「みんなの観察」の取得中・失敗の案内と、ダミーの注記。同じ枠に並べて出す（重ならない） */
+function SharedNote({ shared, hasDummy }: { shared: Shared; hasDummy: boolean }) {
+  const status = shared.loading ? "みんなの観察を取得しています…" : shared.message;
+  if (!status && !hasDummy) return null;
+  return (
+    <p className={hasDummy ? "map-note dummy-note" : "map-note"} role="status">
+      {status}
+      {hasDummy && <>{status ? " " : ""}「ダミー」の札つきのピンは、実際の観察ではありません（バトルの試作用）。</>}
+    </p>
+  );
+}
+
+interface NotesProps {
+  mapError: string;
+  mode: Mode;
+  shared?: Shared;
+  hasDummy: boolean;
+  pointCount: number;
+  withoutLocation: number;
+  msg: string;
+}
+
+/** 地図の上に出す案内（読み込みの失敗・取得中・記録が無い・位置が取れなかった・現在地の失敗）。出す順番は、この並び */
+function MapNotes({ mapError, mode, shared, hasDummy, pointCount, withoutLocation, msg }: NotesProps) {
+  return (
+    <>
+      {mapError && (
+        <p className="map-note" role="status">
+          {mapError}
+        </p>
+      )}
+      {!mapError && mode === "all" && shared && <SharedNote shared={shared} hasDummy={hasDummy} />}
+      {!mapError && mode === "mine" && pointCount === 0 && (
+        <p className="map-note" role="status">
+          見つけた場所つきの記録がありません。鳥を捕まえると、見つけた場所（約1kmにぼかした位置）がここに出ます。
+        </p>
+      )}
+      {withoutLocation > 0 && <p className="map-note small">位置が取れなかった記録が{withoutLocation}件あります（地図には出ません）。</p>}
+      {msg && <p className="map-note small">{msg}</p>}
+    </>
+  );
+}
+
 /** 地図に、見つけた鳥をプロットする。位置はぼかし済みの点だけを受け取る（正確な位置は渡さない） */
 export default function MapView({ points, speciesLabel, withoutLocation, locate, shared, dummy, onBattle }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
@@ -118,7 +178,7 @@ export default function MapView({ points, speciesLabel, withoutLocation, locate,
   const sharedRef = useRef<Marker[]>([]);
   const dummyRef = useRef<Marker[]>([]);
   const meRef = useRef<Marker | null>(null);
-  const [mode, setMode] = useState<"mine" | "all">("mine");
+  const [mode, setMode] = useState<Mode>("mine");
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const [mapError, setMapError] = useState("");
@@ -261,40 +321,14 @@ export default function MapView({ points, speciesLabel, withoutLocation, locate,
   return (
     <div className="map-wrap">
       <div className="map-canvas" ref={elRef} data-testid="map-canvas" />
-      {shared && (
-        <div className="map-mode" role="group" aria-label="表示する記録">
-          <button type="button" className={mode === "mine" ? "on" : ""} aria-pressed={mode === "mine"} onClick={() => setMode("mine")}>
-            自分の記録
-          </button>
-          <button type="button" className={mode === "all" ? "on" : ""} aria-pressed={mode === "all"} onClick={() => setMode("all")}>
-            みんなの観察
-          </button>
-        </div>
-      )}
+      {shared && <ModeSwitch mode={mode} onChange={setMode} />}
       <button type="button" className="map-locate" onClick={goToMe} disabled={busy || !map}>
         <span className="emoji" aria-hidden="true">
           📍
         </span>
         {busy ? "取得中…" : "現在地へ"}
       </button>
-      {mapError && (
-        <p className="map-note" role="status">
-          {mapError}
-        </p>
-      )}
-      {!mapError && mode === "all" && shared && (shared.loading || shared.message || (dummy && dummy.length > 0)) && (
-        <p className={dummy && dummy.length > 0 ? "map-note dummy-note" : "map-note"} role="status">
-          {shared.loading ? "みんなの観察を取得しています…" : shared.message}
-          {dummy && dummy.length > 0 && <>{shared.loading || shared.message ? " " : ""}「ダミー」の札つきのピンは、実際の観察ではありません（バトルの試作用）。</>}
-        </p>
-      )}
-      {!mapError && mode === "mine" && points.length === 0 && (
-        <p className="map-note" role="status">
-          見つけた場所つきの記録がありません。鳥を捕まえると、見つけた場所（約1kmにぼかした位置）がここに出ます。
-        </p>
-      )}
-      {withoutLocation > 0 && <p className="map-note small">位置が取れなかった記録が{withoutLocation}件あります（地図には出ません）。</p>}
-      {msg && <p className="map-note small">{msg}</p>}
+      <MapNotes mapError={mapError} mode={mode} shared={shared} hasDummy={Boolean(dummy?.length)} pointCount={points.length} withoutLocation={withoutLocation} msg={msg} />
       <p className="map-credit">周辺環境の判定: © OpenStreetMap contributors</p>
     </div>
   );

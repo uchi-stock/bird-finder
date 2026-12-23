@@ -21,16 +21,4 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]", argsIgnorePattern: "^_" }],
     },
   },
-  // 段階導入（#329）。まだ直していない大きな関数・ファイルだけ、一時的に外す。直したファイルは、ここから消す（最終的に空にする）。
-  // 新しく足すコードは、上の規約値で検査される
-  {
-    files: [
-      "src/components/Quiz.tsx",
-      "src/components/MapView.tsx",
-      "src/components/Photo.tsx",
-      "src/App.quiz.test.tsx",
-      "src/App.search.test.tsx",
-    ],
-    rules: { complexity: "off", "max-lines": "off", "sonarjs/cognitive-complexity": "off", "sonarjs/no-nested-conditional": "off" },
-  },
 );

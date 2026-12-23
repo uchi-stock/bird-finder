@@ -6,4 +6,4 @@
 - 構成: `frontend/`（Vite + React + TypeScript）と、共有地図のためだけのバックエンド`backend/`（AWS）。ログインなし。配信はGitHub Pages
 - 判定ロジック: `frontend/src/domain/scoring.ts`（UI非依存の純粋関数）。鳥種データ: `frontend/src/data/species.json`
 - 未入力は加点も減点もしない。スコアは確率として表示しない
-- lintは、ESLint推奨ルール＋フックの依存配列＋複雑度（15）・sonarjs・ファイルサイズ（実効300行）、`--max-warnings 0`。まだ直していない大きなファイルだけ、`frontend/eslint.config.js`の末尾で一時的に外している（#329。直したら消し、最終的に空にする）。カバレッジ閾値は85
+- lintは、ESLint推奨ルール＋フックの依存配列＋複雑度（15）・sonarjs・ファイルサイズ（実効300行）、`--max-warnings 0`。例外は無い（#329で、一時的な除外をすべて解消した）。新しく足すコードも、この規約値で検査される。カバレッジ閾値は85
