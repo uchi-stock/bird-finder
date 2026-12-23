@@ -31,7 +31,7 @@ describe("HelpNotes", () => {
     await user.click(screen.getByRole("button", { name: "閉じる" }));
     expect(onClose).toHaveBeenCalledTimes(1);
 
-    await user.click(screen.getByRole("dialog", { name: "使い方と注意" }));
+    await user.click(document.querySelector(".help-modal") as HTMLElement); // 背景（presentation）
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 });

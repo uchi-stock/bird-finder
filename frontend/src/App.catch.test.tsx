@@ -98,7 +98,7 @@ describe("App: 捕まえる・図鑑", () => {
     await renderApp();
     fireEvent.change(screen.getByPlaceholderText(/ホーホケキョ/), { target: { value: "ホーホケキョ" } });
     expect(within(uguisuCard()).getByRole("img", { name: "捕獲済み" })).toBeInTheDocument();
-    const others = within(screen.getByRole("list")).getAllByRole("listitem").filter((li) => li !== uguisuCard());
+    const others = within(screen.getByRole("list")).getAllByRole("listitem").filter((li) => !li.contains(uguisuCard()));
     for (const li of others) expect(within(li).queryByRole("img", { name: "捕獲済み" })).toBeNull();
   });
   it("メニューに、自宅の登録（共有から除外）が表示される", async () => {

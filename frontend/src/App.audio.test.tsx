@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { detectHabitats, usePhoto, fetchCallAudio, playAudio, stopAudio, unlockAudio, chip, detail, firstCard, renderApp, renderAppNoWait, setupAppTests } from "./testApp";
+import { detectHabitats, usePhoto, fetchCallAudio, playAudio, stopAudio, unlockAudio, chip, detail, firstCard, tapTarget, renderApp, renderAppNoWait, setupAppTests } from "./testApp";
 
 vi.mock("./callAudio", async () => (await import("./testApp")).callAudioMock);
 vi.mock("./location", async () => (await import("./testApp")).locationMock);
@@ -19,7 +19,7 @@ describe("App: 鳥をタップで鳴き声を再生", () => {
     // 録音者・ライセンス・出典は、結果欄と拡大表示の両方に出る
     expect(screen.getAllByText(/録音者A ／ CC BY 4.0/).length).toBeGreaterThan(0);
     for (const link of screen.getAllByRole("link", { name: "出典(Commons)" })) expect(link).toHaveAttribute("href", "https://c/File:a");
-    expect(firstCard()).toHaveClass("playing");
+    expect(firstCard().closest("li")).toHaveClass("playing");
   });
   it("探している間は「音源を探しています」を表示する", async () => {
     let resolve!: (v: unknown) => void;
@@ -87,8 +87,8 @@ describe("App: 鳥をタップで鳴き声を再生", () => {
     fetchCallAudio.mockReturnValueOnce(new Promise((r) => (resolveFirst = r)));
     await renderApp();
     const cards = within(screen.getByRole("list")).getAllByRole("listitem");
-    fireEvent.click(cards[0]);
-    fireEvent.click(cards[1]);
+    fireEvent.click(tapTarget(cards[0]));
+    fireEvent.click(tapTarget(cards[1]));
     await screen.findAllByText(/もう一度タップで停止/);
     await act(async () => resolveFirst({ src: "https://u/old.mp3", pageUrl: "x", title: "old" }));
     expect(playAudio).toHaveBeenCalledTimes(1);
@@ -152,10 +152,10 @@ describe("App: タップで再生と同時に画像を拡大", () => {
     usePhoto.mockReturnValue(photo);
     await renderApp();
     const cards = within(screen.getByRole("list")).getAllByRole("listitem");
-    fireEvent.click(cards[0]);
+    fireEvent.click(tapTarget(cards[0]));
     await waitFor(() => expect(document.querySelectorAll(".lightbox")).toHaveLength(1));
     fireEvent.click(document.querySelector(".lightbox") as HTMLElement);
-    fireEvent.click(cards[1]);
+    fireEvent.click(tapTarget(cards[1]));
     await waitFor(() => expect(document.querySelectorAll(".lightbox")).toHaveLength(1));
     // 詳細は、モーダルとして画面全体に出す（描画先はbody直下。一覧の行の中だと、行の範囲で見切れる）（#146）
     const box = document.querySelector(".lightbox") as HTMLElement;
@@ -163,7 +163,7 @@ describe("App: タップで再生と同時に画像を拡大", () => {
     expect(cards[0].contains(box) || cards[1].contains(box)).toBe(false);
     // 開いているのは、2番目にタップした鳥の詳細
     const name = cards[1].querySelector(".photo img")?.getAttribute("alt");
-    expect(box).toHaveAttribute("aria-label", `${name}の詳細`);
+    expect(box.querySelector("[role=dialog]")).toHaveAttribute("aria-label", `${name}の詳細`);
   });
   it("写真の角の🔍ボタンは、音声なしで拡大のみ行う", async () => {
     usePhoto.mockReturnValue(photo);

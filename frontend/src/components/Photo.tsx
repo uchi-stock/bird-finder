@@ -76,16 +76,14 @@ function Lightbox({ name, base, flight, pose, caption, large, onClose }: Lightbo
     <div
       className="lightbox"
       ref={modalRef}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${name}の詳細`}
+      role="presentation"
       onClick={(e) => {
         e.stopPropagation();
         // 拡大表示内のボタン・リンク・入力（共有のチェック等）では閉じない。背景をタップすると閉じる
         if (!(e.target as HTMLElement).closest("button, a, input, label")) onClose();
       }}
     >
-      <div className="lightbox-inner">
+      <div className="lightbox-inner" role="dialog" aria-modal="true" aria-label={`${name}の詳細`}>
         <button type="button" className="lb-close" onClick={onClose}>
           閉じる
         </button>

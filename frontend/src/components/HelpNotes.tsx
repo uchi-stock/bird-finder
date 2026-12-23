@@ -18,8 +18,9 @@ export function HelpNotes({ open, onClose }: { open: boolean; onClose: () => voi
   const modalRef = useModal(open, onClose);
   if (!open) return null;
   return createPortal(
-    <div className="help-modal" ref={modalRef} role="dialog" aria-modal="true" aria-label="使い方と注意" onClick={onClose}>
-      <div className="help-box" onClick={(e) => e.stopPropagation()}>
+    // 背景のタップで閉じるのは、マウス・タッチの補助。キーボードは、Escで閉じる（useModal）
+    <div className="help-modal" ref={modalRef} role="presentation" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="help-box" role="dialog" aria-modal="true" aria-label="使い方と注意">
         <h2>使い方と注意</h2>
         <ul>
           {HELP_NOTES.map((n) => (
