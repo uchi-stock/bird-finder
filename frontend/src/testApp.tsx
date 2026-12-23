@@ -33,7 +33,9 @@ export const photoMock = {
 };
 
 export const section = (title: string) => screen.getByRole("heading", { name: new RegExp(title) }).closest("section") as HTMLElement;
-export const uguisuCard = () => screen.getByText("ウグイス").closest("li") as HTMLElement;
+// 行のタップの処理は、liの中の.row-tapにある（#330）。テストは、実際のタップと同じく、その要素を押す
+export const tapTarget = (li: HTMLElement) => li.querySelector(".row-tap") as HTMLElement;
+export const uguisuCard = () => tapTarget(screen.getByText("ウグイス").closest("li") as HTMLElement);
 // 絵文字（aria-hidden）を除いたボタンの文字
 export const labelOf = (b: HTMLElement) =>
   Array.from(b.childNodes)
@@ -43,7 +45,7 @@ export const labelOf = (b: HTMLElement) =>
     .trim();
 export const chips = (title: string) => within(section(title)).getAllByRole("button").map(labelOf);
 export const chip = (title: string, label: string) => within(section(title)).getByRole("button", { name: new RegExp(label) });
-export const firstCard = () => within(screen.getByRole("list")).getAllByRole("listitem")[0];
+export const firstCard = () => tapTarget(within(screen.getByRole("list")).getAllByRole("listitem")[0]);
 export const detail = () => document.querySelector(".lightbox") as HTMLElement;
 export const openDetail = async () => {
   fireEvent.click(uguisuCard());

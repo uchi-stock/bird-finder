@@ -626,6 +626,7 @@ footer {
 /* 横にはみ出さない（1行に詰めた文字で幅が広がらないように） */
 
 .results li,
+.results .row-tap,
 .results .card,
 .results .body {
   min-width: 0;
@@ -1299,13 +1300,17 @@ footer {
 }
 
 .sp-row {
+  border-bottom: 1px solid var(--line);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 84px;
+}
+
+/* 行のタップの処理を付ける要素（#330）。行の余白も含めて、行のどこをタップしても反応するよう、配置と余白は、liでなくこちらが持つ */
+.sp-row .row-tap {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 6px 0;
-  border-bottom: 1px solid var(--line);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 84px;
 }
 
 .sp-photo {

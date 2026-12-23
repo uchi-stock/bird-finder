@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { usePhoto, section, chips, chip, firstCard, renderApp, setupAppTests, openMenu } from "./testApp";
+import { usePhoto, section, chips, chip, firstCard, tapTarget, renderApp, setupAppTests, openMenu } from "./testApp";
 
 vi.mock("./callAudio", async () => (await import("./testApp")).callAudioMock);
 vi.mock("./location", async () => (await import("./testApp")).locationMock);
@@ -153,7 +153,7 @@ describe("App: 鳴き声が聞こえなかった", () => {
     await userEvent.click(within(section("大きさ")).getByRole("button", { name: "1" }));
     await userEvent.click(screen.getByRole("button", { name: "鳴き声は聞こえなかった" }));
     expect(screen.getByText("アブラコウモリ")).toBeInTheDocument();
-    fireEvent.click(screen.getByText("アブラコウモリ").closest("li") as HTMLElement); // 説明は拡大表示（詳細）に出る
+    fireEvent.click(tapTarget(screen.getByText("アブラコウモリ").closest("li") as HTMLElement)); // 説明は拡大表示（詳細）に出る
     expect(within(document.querySelector(".lightbox") as HTMLElement).getByText(/鳥ではなくコウモリ/)).toBeInTheDocument();
   });
 });

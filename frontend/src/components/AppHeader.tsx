@@ -48,8 +48,9 @@ export function AppHeader({ tab, onTab, caught, total }: Props) {
       </button>
       {panel === "menu" &&
         createPortal(
-          <div className="help-modal" ref={modalRef} role="dialog" aria-modal="true" aria-label="メニュー" onClick={() => setPanel(null)}>
-            <div className="help-box menu-box" onClick={(e) => e.stopPropagation()}>
+          // 背景のタップで閉じるのは、マウス・タッチの補助。キーボードは、Escで閉じる（useModal）
+          <div className="help-modal" ref={modalRef} role="presentation" onClick={(e) => e.target === e.currentTarget && setPanel(null)}>
+            <div className="help-box menu-box" role="dialog" aria-modal="true" aria-label="メニュー">
               <h2>メニュー</h2>
               <nav className="menu-nav" aria-label="画面の切り替え">
                 {TABS.map((t) => (

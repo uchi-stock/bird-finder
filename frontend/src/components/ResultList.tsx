@@ -39,53 +39,55 @@ export function ResultList({ results, inputForResults, flying, reset, now, onPla
                 {now && <PlayStatus now={now} />}
                 <ol className="results">
                   {results.map((c) => (
-                    <li
-                      key={c.species.species_id}
-                      className={now?.id === c.species.species_id ? "playing" : undefined}
-                      onClick={(e) => {
-                        // 写真の拡大・捕まえる・リンクなどのボタンは、タップの対象外
-                        if ((e.target as HTMLElement).closest("button, a")) return;
-                        // 再生中の鳥をもう一度タップしたときは停止だけ（拡大しない）。それ以外は再生と拡大を同時に行う
-                        const stopping = isActive(c.species.species_id);
-                        void onPlay(c.species);
-                        if (!stopping) setZoomId(c.species.species_id);
-                      }}
-                    >
-                      <div className="tile">
-                        <Photo
-                          name={c.species.name_ja}
-                          scientificName={c.species.scientific_name}
-                          flying={flying}
-                          showNameWhenEmpty
-                          zoomed={zoomId === c.species.species_id}
-                          onZoomChange={(z) => {
-                            setZoomId(z ? c.species.species_id : null);
-                            if (!z) onStop(c.species.species_id);
-                          }}
-                          caption={
-                            <>
-                              <span className="badge">{closeness(c)}</span>
-                              <p className="note">{c.species.note}</p>
-                              <p className="note">鳴き声: {c.species.onomatopoeia.join(" / ") || "聞こえない"}</p>
-                              <p className="reasons">
-                                {c.matching.length > 0 && <span className="ok">一致: {c.matching.join("・")}</span>}
-                                {c.conflicting.length > 0 && <span className="ng">不一致: {c.conflicting.join("・")}</span>}
-                                {c.unknown.length > 0 && <span className="un">未入力: {c.unknown.join("・")}</span>}
-                              </p>
-                              {now?.id === c.species.species_id && <PlayStatus now={now} />}
-                              <CatchButton speciesId={c.species.species_id} collection={collection} onCatch={onCatch} onShare={onShare} />
-                            </>
-                          }
-                        />
-                        {/* 検索結果は、画像と近さ（段階の表示。確率ではない）だけ。詳細は拡大表示へ */}
-                        <span className="badges">
-                          {collection[c.species.species_id] && (
-                            <span className="caught" role="img" aria-label="捕獲済み">
-                              ✅
-                            </span>
-                          )}
-                          <span className="badge">{closeness(c)}</span>
-                        </span>
+                    <li key={c.species.species_id} className={now?.id === c.species.species_id ? "playing" : undefined}>
+                      <div
+                        className="row-tap"
+                        role="presentation"
+                        onClick={(e) => {
+                          // 写真の拡大・捕まえる・リンクなどのボタンは、タップの対象外
+                          if ((e.target as HTMLElement).closest("button, a")) return;
+                          // 再生中の鳥をもう一度タップしたときは停止だけ（拡大しない）。それ以外は再生と拡大を同時に行う
+                          const stopping = isActive(c.species.species_id);
+                          void onPlay(c.species);
+                          if (!stopping) setZoomId(c.species.species_id);
+                        }}
+                      >
+                        <div className="tile">
+                          <Photo
+                            name={c.species.name_ja}
+                            scientificName={c.species.scientific_name}
+                            flying={flying}
+                            showNameWhenEmpty
+                            zoomed={zoomId === c.species.species_id}
+                            onZoomChange={(z) => {
+                              setZoomId(z ? c.species.species_id : null);
+                              if (!z) onStop(c.species.species_id);
+                            }}
+                            caption={
+                              <>
+                                <span className="badge">{closeness(c)}</span>
+                                <p className="note">{c.species.note}</p>
+                                <p className="note">鳴き声: {c.species.onomatopoeia.join(" / ") || "聞こえない"}</p>
+                                <p className="reasons">
+                                  {c.matching.length > 0 && <span className="ok">一致: {c.matching.join("・")}</span>}
+                                  {c.conflicting.length > 0 && <span className="ng">不一致: {c.conflicting.join("・")}</span>}
+                                  {c.unknown.length > 0 && <span className="un">未入力: {c.unknown.join("・")}</span>}
+                                </p>
+                                {now?.id === c.species.species_id && <PlayStatus now={now} />}
+                                <CatchButton speciesId={c.species.species_id} collection={collection} onCatch={onCatch} onShare={onShare} />
+                              </>
+                            }
+                          />
+                          {/* 検索結果は、画像と近さ（段階の表示。確率ではない）だけ。詳細は拡大表示へ */}
+                          <span className="badges">
+                            {collection[c.species.species_id] && (
+                              <span className="caught" role="img" aria-label="捕獲済み">
+                                ✅
+                              </span>
+                            )}
+                            <span className="badge">{closeness(c)}</span>
+                          </span>
+                        </div>
                       </div>
                     </li>
                   ))}
