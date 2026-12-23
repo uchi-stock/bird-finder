@@ -1,7 +1,6 @@
-name: "tmp fetch wiki (一時の資料の取得。確認後に削除する)"
+name: "tmp search wiki (一時の調査。確認後に削除する)"
 
-# #68 の調査用。日本語版Wikipediaの本文を、鳥ごとに取得して、ログへ出す（サンドボックスからは、Wikipediaが、混み合いで届かないため）。
-# pushで動く（デフォルトブランチへのマージは不要）。確認後に、このファイルを削除する
+# #68 の調査用。ホンセイインコの日本語版Wikipediaのページ名を、検索で調べる。確認後に、このファイルを削除する
 on:
   push:
     branches:
@@ -12,41 +11,31 @@ on:
 permissions:
   contents: read
 
-env:
-  TITLES: "トビ,ミサゴ,チョウゲンボウ,オオタカ,ホンセイインコ,ガビチョウ,アブラコウモリ"
-
 jobs:
-  fetch:
+  search:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - name: 本文を取得してログへ出す
+      - name: 検索してログへ出す
         run: |
-          cat > fetch.mjs <<'JS'
+          cat > search.mjs <<'JS'
           const UA = "bird-finder-data-check/1.0 (+https://github.com/uchi-stock/bird-finder)";
           const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-          for (const title of process.env.TITLES.split(",")) {
-            const url = "https://ja.wikipedia.org/w/api.php?action=query&prop=extracts|info&inprop=url&explaintext=1&redirects=1&format=json&titles=" + encodeURIComponent(title);
-            let page = null;
-            for (let i = 0; i < 4 && !page; i++) {
+          for (const q of ["ホンセイインコ", "ワカケホンセイインコ", "Psittacula krameri"]) {
+            const url = "https://ja.wikipedia.org/w/api.php?action=query&list=search&srlimit=5&format=json&srsearch=" + encodeURIComponent(q);
+            let json = null;
+            for (let i = 0; i < 4 && !json; i++) {
               const res = await fetch(url, { headers: { "User-Agent": UA } });
-              if (res.ok) page = Object.values((await res.json()).query.pages)[0];
+              if (res.ok) json = await res.json();
               else await sleep(3000 * (i + 1));
             }
-            console.log(`::group::${title}`);
-            if (!page) console.log("取得できなかった");
-            else {
-              console.log(`URL: ${page.fullurl}`);
-              console.log(`リビジョン: ${page.lastrevid}`);
-              // 参考文献・関連項目より前を出す
-              const text = (page.extract ?? "").split(/\n== (参考文献|脚注|関連項目|外部リンク) ==/)[0];
-              console.log(text.slice(0, 9000));
-            }
+            console.log(`::group::${q}`);
+            for (const h of json?.query?.search ?? []) console.log(`${h.title} (pageid ${h.pageid})`);
             console.log("::endgroup::");
             await sleep(1500);
           }
           JS
-          node fetch.mjs
+          node search.mjs
