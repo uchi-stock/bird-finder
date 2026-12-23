@@ -38,7 +38,8 @@ describe("App: 全種の一覧（#96）", () => {
     expect(uguisu).toHaveTextContent("大きさ 3（ツバメくらい）");
     expect(uguisu).toHaveTextContent("茶");
     expect(uguisu).toHaveTextContent("出現: 普通");
-    expect(uguisu).toHaveTextContent("データ: 未確認");
+    // 確度は、出典の確認（#68）が進むたびに変わる。値ではなく、表示の形を確かめる
+    expect(uguisu).toHaveTextContent(/データ: (未確認|一部確認|確認済み)/);
   });
   it("各行の頭に鳥の画像が出る。写真が無ければ「写真なし」の枠に名前を出す", async () => {
     usePhoto.mockReturnValue({ thumbnail: "https://u/330px-a.jpg", pageUrl: "https://w/x" });
