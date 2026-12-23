@@ -34,7 +34,10 @@ function bigrams(s: string): string[] {
 /** 0〜1。bigramのDice係数（1文字同士は一致/不一致） */
 function dice(x: string, y: string): number {
   if (!x || !y) return 0;
-  if (x.length === 1 || y.length === 1) return x === y ? 1 : x.includes(y) || y.includes(x) ? 0.5 : 0;
+  if (x.length === 1 || y.length === 1) {
+    if (x === y) return 1;
+    return x.includes(y) || y.includes(x) ? 0.5 : 0;
+  }
   const bx = bigrams(x);
   const by = bigrams(y);
   const pool = [...by];
@@ -79,6 +82,159 @@ export function voiceSimilarity(a: string, b: string): number {
   return Math.max(phraseSimilarity(whole, y), ...parts.map((p) => PART_MATCH * phraseSimilarity(p, y)));
 }
 
+/**
+ * 1項目の採点結果。deltasは、点数への加減を、起きた順に並べたもの。
+ * 1つずつ足していくため、浮動小数点の誤差まで、項目をまとめて計算していたときと同じになる（同点の並び順が変わらない）
+ */
+interface Factor {
+  /** この項目の満点（入力があるときだけ。未入力は0） */
+  max: number;
+  deltas: number[];
+  matching: string[];
+  conflicting: string[];
+  unknown: string[];
+}
+
+const unknownFactor = (label: string): Factor => ({ max: 0, deltas: [], matching: [], conflicting: [], unknown: [label] });
+const knownFactor = (max: number): Factor => ({ max, deltas: [], matching: [], conflicting: [], unknown: [] });
+
+/** 大きさ（隣接レベルは部分一致、3段階以上離れると矛盾） */
+function scoreSize(obs: Observation, sp: Species): Factor {
+  if (obs.sizeLevel === undefined) return unknownFactor("大きさ");
+  const f = knownFactor(WEIGHT.size);
+  const diff = Math.abs(obs.sizeLevel - sp.size_level);
+  if (diff === 0) {
+    f.deltas.push(WEIGHT.size);
+    f.matching.push("大きさ");
+  } else if (diff === 1) {
+    f.deltas.push(WEIGHT.size / 2);
+    f.matching.push("大きさ（近い）");
+  } else if (diff >= 3) {
+    f.deltas.push(-CONFLICT_PENALTY);
+    f.conflicting.push("大きさ");
+  }
+  return f;
+}
+
+/** 選んだ色1つの当てはまり。主な色は1、部分的な色はMINOR_COLOR、それ以外は0 */
+function colorWeight(c: Observation["colors"][number], sp: Species): number {
+  if (sp.colors.includes(c)) return 1;
+  return sp.colors_minor.includes(c) ? MINOR_COLOR : 0;
+}
+
+/** 色（選択数に比例させず平均。主な色は1、部分的な色は少しだけ加点する） */
+function scoreColor(obs: Observation, sp: Species): Factor {
+  if (obs.colors.length === 0) return unknownFactor("羽の色");
+  const f = knownFactor(WEIGHT.color);
+  const part = obs.colors.map((c) => colorWeight(c, sp));
+  const ratio = part.reduce((a, b) => a + b, 0) / obs.colors.length;
+  if (ratio > 0) {
+    f.deltas.push(WEIGHT.color * ratio);
+    f.matching.push(part.some((p) => p === 1) ? "羽の色" : "羽の色（一部）");
+  } else {
+    f.deltas.push(-CONFLICT_PENALTY);
+    f.conflicting.push("羽の色");
+  }
+  return f;
+}
+
+/**
+ * 行動。姿が見えない（声だけ）ときの「鳴く」は自動で入る選択で、声が聞こえた以上の手がかりにならないので採点しない
+ */
+function scoreBehavior(obs: Observation, sp: Species): Factor {
+  if (obs.behaviors.length === 0 || obs.place === "unseen") return unknownFactor("行動");
+  const f = knownFactor(WEIGHT.behavior);
+  const hit = obs.behaviors.filter((b) => sp.behaviors.includes(b)).length;
+  if (hit > 0) {
+    f.deltas.push(WEIGHT.behavior * (hit / obs.behaviors.length));
+    f.matching.push("行動");
+  }
+  // 泳いでいたのに泳がない鳥は明確な矛盾
+  if (obs.behaviors.includes("swimming") && !sp.behaviors.includes("swimming")) {
+    f.deltas.push(-CONFLICT_PENALTY);
+    f.conflicting.push("行動（泳ぐ）");
+  }
+  return f;
+}
+
+/** 場所。見えない（声だけ）は場所の手がかりがないので、未入力と同じく加点も減点もしない */
+function scorePlace(obs: Observation, sp: Species): Factor {
+  if (obs.place === undefined || obs.place === "unseen") return unknownFactor("見た場所");
+  const f = knownFactor(WEIGHT.place);
+  if (sp.places.includes(obs.place)) {
+    f.deltas.push(WEIGHT.place);
+    f.matching.push("見た場所");
+  } else if (obs.place === "water") {
+    f.deltas.push(-CONFLICT_PENALTY);
+    f.conflicting.push("見た場所（水辺）");
+  }
+  return f;
+}
+
+/** 季節（矛盾しても除外はしない） */
+function scoreSeason(obs: Observation, sp: Species): Factor {
+  if (obs.month === undefined) return unknownFactor("季節");
+  const f = knownFactor(WEIGHT.season);
+  if (sp.seasons.includes(monthToSeason(obs.month))) {
+    f.deltas.push(WEIGHT.season);
+    f.matching.push("季節");
+  } else {
+    f.deltas.push(-CONFLICT_PENALTY / 2);
+    f.conflicting.push("季節");
+  }
+  return f;
+}
+
+/** 周辺環境（一致のみ加点。不一致は減点しない：環境判定は誤差が大きいため） */
+function scoreHabitat(obs: Observation, sp: Species): Factor {
+  if (obs.habitats.length === 0) return unknownFactor("周辺環境");
+  const f = knownFactor(WEIGHT.habitat);
+  const hit = obs.habitats.filter((h) => sp.habitats.includes(h)).length;
+  if (hit > 0) {
+    f.deltas.push(WEIGHT.habitat * (hit / obs.habitats.length));
+    f.matching.push("周辺環境");
+  }
+  return f;
+}
+
+/** 時間帯（不一致は軽い減点のみ。除外しない） */
+function scoreTime(obs: Observation, sp: Species): Factor {
+  if (obs.time === undefined) return unknownFactor("時間帯");
+  const f = knownFactor(WEIGHT.time);
+  if (sp.times.includes(obs.time)) {
+    f.deltas.push(WEIGHT.time);
+    f.matching.push("時間帯");
+  } else {
+    f.deltas.push(-CONFLICT_PENALTY / 4);
+    f.conflicting.push("時間帯");
+  }
+  return f;
+}
+
+/**
+ * 鳴き声。聞こえなかった場合は、普段聞こえない種だけ加点する（鳴く鳥も静かなことがあるため減点しない）。
+ * オノマトペは一致しなくても減点しない（聞き方の個人差が大きいため）
+ */
+function scoreVoice(obs: Observation, sp: Species): Factor {
+  if (obs.noVoice) {
+    const f = knownFactor(WEIGHT.voice);
+    if (sp.silent) {
+      f.deltas.push(WEIGHT.voice);
+      f.matching.push("鳴き声（聞こえない）");
+    }
+    return f;
+  }
+  if (!normalizeVoice(obs.onomatopoeia)) return unknownFactor("鳴き声");
+  const f = knownFactor(WEIGHT.voice);
+  // 普段ほとんど声を出さない種は、声が聞こえたときの候補にしない（声の一致で加点しない）
+  const best = sp.silent ? 0 : Math.max(0, ...sp.onomatopoeia.map((o) => voiceSimilarity(obs.onomatopoeia, o)));
+  if (best >= 0.4) {
+    f.deltas.push(WEIGHT.voice * best);
+    f.matching.push("鳴き声");
+  }
+  return f;
+}
+
 export function scoreSpecies(obs: Observation, sp: Species): Candidate {
   let score = 0;
   let maxScore = 0;
@@ -86,123 +242,12 @@ export function scoreSpecies(obs: Observation, sp: Species): Candidate {
   const conflicting: string[] = [];
   const unknown: string[] = [];
 
-  // 大きさ（隣接レベルは部分一致、3段階以上離れると矛盾）
-  if (obs.sizeLevel === undefined) unknown.push("大きさ");
-  else {
-    maxScore += WEIGHT.size;
-    const diff = Math.abs(obs.sizeLevel - sp.size_level);
-    if (diff === 0) {
-      score += WEIGHT.size;
-      matching.push("大きさ");
-    } else if (diff === 1) {
-      score += WEIGHT.size / 2;
-      matching.push("大きさ（近い）");
-    } else if (diff >= 3) {
-      score -= CONFLICT_PENALTY;
-      conflicting.push("大きさ");
-    }
-  }
-
-  // 色（選択数に比例させず平均。主な色は1、部分的な色は少しだけ加点する）
-  if (obs.colors.length === 0) unknown.push("羽の色");
-  else {
-    maxScore += WEIGHT.color;
-    const part: number[] = obs.colors.map((c) => (sp.colors.includes(c) ? 1 : sp.colors_minor.includes(c) ? MINOR_COLOR : 0));
-    const ratio = part.reduce((a, b) => a + b, 0) / obs.colors.length;
-    if (ratio > 0) {
-      score += WEIGHT.color * ratio;
-      matching.push(part.some((p) => p === 1) ? "羽の色" : "羽の色（一部）");
-    } else {
-      score -= CONFLICT_PENALTY;
-      conflicting.push("羽の色");
-    }
-  }
-
-  // 行動
-  // 姿が見えない（声だけ）ときの「鳴く」は自動で入る選択で、声が聞こえた以上の手がかりにならないので採点しない
-  if (obs.behaviors.length === 0 || obs.place === "unseen") unknown.push("行動");
-  else {
-    maxScore += WEIGHT.behavior;
-    const hit = obs.behaviors.filter((b) => sp.behaviors.includes(b)).length;
-    if (hit > 0) {
-      score += WEIGHT.behavior * (hit / obs.behaviors.length);
-      matching.push("行動");
-    }
-    // 泳いでいたのに泳がない鳥は明確な矛盾
-    if (obs.behaviors.includes("swimming") && !sp.behaviors.includes("swimming")) {
-      score -= CONFLICT_PENALTY;
-      conflicting.push("行動（泳ぐ）");
-    }
-  }
-
-  // 場所
-  // 見えない（声だけ）は場所の手がかりがないので、未入力と同じく加点も減点もしない
-  if (obs.place === undefined || obs.place === "unseen") unknown.push("見た場所");
-  else {
-    maxScore += WEIGHT.place;
-    if (sp.places.includes(obs.place)) {
-      score += WEIGHT.place;
-      matching.push("見た場所");
-    } else if (obs.place === "water") {
-      score -= CONFLICT_PENALTY;
-      conflicting.push("見た場所（水辺）");
-    }
-  }
-
-  // 季節（矛盾しても除外はしない）
-  if (obs.month === undefined) unknown.push("季節");
-  else {
-    maxScore += WEIGHT.season;
-    if (sp.seasons.includes(monthToSeason(obs.month))) {
-      score += WEIGHT.season;
-      matching.push("季節");
-    } else {
-      score -= CONFLICT_PENALTY / 2;
-      conflicting.push("季節");
-    }
-  }
-
-  // 周辺環境（一致のみ加点。不一致は減点しない：環境判定は誤差が大きいため）
-  if (obs.habitats.length === 0) unknown.push("周辺環境");
-  else {
-    maxScore += WEIGHT.habitat;
-    const hit = obs.habitats.filter((h) => sp.habitats.includes(h)).length;
-    if (hit > 0) {
-      score += WEIGHT.habitat * (hit / obs.habitats.length);
-      matching.push("周辺環境");
-    }
-  }
-
-  // 時間帯（不一致は軽い減点のみ。除外しない）
-  if (obs.time === undefined) unknown.push("時間帯");
-  else {
-    maxScore += WEIGHT.time;
-    if (sp.times.includes(obs.time)) {
-      score += WEIGHT.time;
-      matching.push("時間帯");
-    } else {
-      score -= CONFLICT_PENALTY / 4;
-      conflicting.push("時間帯");
-    }
-  }
-
-  // 鳴き声。聞こえなかった場合は、普段聞こえない種だけ加点する（鳴く鳥も静かなことがあるため減点しない）。
-  // オノマトペは一致しなくても減点しない（聞き方の個人差が大きいため）
-  if (obs.noVoice) {
-    maxScore += WEIGHT.voice;
-    if (sp.silent) {
-      score += WEIGHT.voice;
-      matching.push("鳴き声（聞こえない）");
-    }
-  } else if (!normalizeVoice(obs.onomatopoeia)) unknown.push("鳴き声");
-  else {
-    maxScore += WEIGHT.voice;
-    // 普段ほとんど声を出さない種は、声が聞こえたときの候補にしない（声の一致で加点しない）
-    const best = sp.silent ? 0 : Math.max(0, ...sp.onomatopoeia.map((o) => voiceSimilarity(obs.onomatopoeia, o)));
-    if (best >= 0.4) {
-      score += WEIGHT.voice * best;
-      matching.push("鳴き声");
-    }
+  for (const f of [scoreSize, scoreColor, scoreBehavior, scorePlace, scoreSeason, scoreHabitat, scoreTime, scoreVoice].map((fn) => fn(obs, sp))) {
+    maxScore += f.max;
+    for (const d of f.deltas) score += d;
+    matching.push(...f.matching);
+    conflicting.push(...f.conflicting);
+    unknown.push(...f.unknown);
   }
 
   const inputMax = maxScore;
