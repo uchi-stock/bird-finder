@@ -23,6 +23,12 @@
   "credit": "Alpsdake",
   "license": "CC BY-SA 3.0"
  },
+ "Ardea alba": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Great_egret_in_flight_in_GGP.jpg/500px-Great_egret_in_flight_in_GGP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Great_egret_in_flight_in_GGP.jpg",
+  "credit": "Brocken Inaglory",
+  "license": "CC BY-SA 3.0"
+ },
  "Ardea cinerea": {
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Flight_12.jpg/500px-Flight_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Flight_12.jpg",
@@ -117,6 +123,12 @@
   "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Monticola_solitarius_philippensis_%28female_in_flight%29.jpg/500px-Monticola_solitarius_philippensis_%28female_in_flight%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Monticola_solitarius_philippensis_(female_in_flight).jpg",
   "credit": "Alpsdake",
+  "license": "CC BY-SA 4.0"
+ },
+ "Motacilla alba": {
+  "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/White_wagtail_in_flight.jpg/500px-White_wagtail_in_flight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:White_wagtail_in_flight.jpg",
+  "credit": "Prasan Shrestha",
   "license": "CC BY-SA 4.0"
  },
  "Motacilla cinerea": {
