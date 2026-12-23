@@ -5,6 +5,7 @@ import type { NowPlaying } from "../hooks/useCallPlayer";
 import { useInView } from "../hooks/useInView";
 import { ABUNDANCE_LABEL, COLORS, CONFIDENCE_LABEL, SIZES, SPECIES } from "../options";
 import { Photo } from "./Photo";
+import { PlayButton } from "./PlayButton";
 import { PlayStatus } from "./PlayStatus";
 
 // 全種の一覧（デバッグ・図鑑用）。各行の頭に鳥の画像を出す。画像は、画面に入った行だけ取得する
@@ -60,6 +61,7 @@ function Row({ species: s, collection, now, onPlay, onStop, isActive }: RowProps
                 <>
                   <p className="note">{s.note}</p>
                   <p className="note">鳴き声: {s.onomatopoeia.join(" / ") || "聞こえない"}</p>
+                  <PlayButton species={s} onPlay={onPlay} isActive={isActive} />
                   {now?.id === s.species_id && <PlayStatus now={now} />}
                 </>
               }

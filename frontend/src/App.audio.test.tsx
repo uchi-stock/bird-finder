@@ -210,3 +210,30 @@ describe("App: オフライン（#70）", () => {
     expect(unlockAudio).toHaveBeenCalled(); // iOSの解錠は、タップの同期処理で行う
   });
 });
+
+describe("App: キーボードだけで鳴き声を再生・停止できる（#350）", () => {
+  it("拡大表示を、キーボードで開き、中の「鳴き声を再生」ボタンを、Enterで再生、Spaceで停止できる", async () => {
+    usePhoto.mockReturnValue({ thumbnail: "https://u/330px-a.jpg", pageUrl: "https://w/x" });
+    await renderApp();
+    // 行のタップは使わず、「写真を拡大」のボタンをキーボードで押す（拡大だけで、再生は始まらない）
+    within(firstCard()).getByRole("button", { name: /写真を拡大/ }).focus();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(detail()).not.toBeNull());
+    expect(playAudio).not.toHaveBeenCalled();
+    // 拡大表示の中の再生ボタンを、キーボードで押す
+    const play = within(detail()).getByRole("button", { name: "鳴き声を再生" });
+    play.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(unlockAudio).toHaveBeenCalledTimes(1); // iOS: 解錠は、操作の同期処理内
+    await waitFor(() => expect(playAudio).toHaveBeenCalledWith("https://u/a.mp3", expect.any(Function)));
+    // 再生中は、同じボタンが「鳴き声を止める」になり、Spaceで停止できる
+    const stop = await within(detail()).findByRole("button", { name: "鳴き声を止める" });
+    expect(stop).toHaveAttribute("aria-pressed", "true");
+    stop.focus();
+    await userEvent.keyboard(" ");
+    expect(stopAudio).toHaveBeenCalled();
+    expect(await within(detail()).findByRole("button", { name: "鳴き声を再生" })).toHaveAttribute("aria-pressed", "false");
+    // ボタンの操作では、拡大表示は閉じない
+    expect(detail()).not.toBeNull();
+  });
+});
