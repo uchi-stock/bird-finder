@@ -1,0 +1,23 @@
+name: CodeQL
+
+# 静的解析（データフロー解析によるセキュリティ脆弱性の検知）。開発共通の reusable-codeql.yml を呼び出す（#331）。
+# schedule は、コード変更が無い期間も、クエリセットの更新を検知するため。必須チェックにするかは、ブランチ保護の設定側
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  schedule:
+    - cron: "41 18 * * 0"
+
+jobs:
+  codeql:
+    name: "CodeQL"
+    # 呼び出し先のジョブが、解析結果（SARIF）をSecurityタブへ上げるために必要。省略すると、アップロードに失敗する
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    uses: bamiyanapp/dev-standards/.github/workflows/reusable-codeql.yml@v2.184.3
+    with:
+      languages: '["javascript-typescript"]'
