@@ -29,7 +29,7 @@ PRへの追加の依頼は、コメントの先頭に`@claude`と書く。
 
 | 項目 | 値 |
 | --- | --- |
-| 共通workflowの版 | v2.239.0 |
+| 共通workflowの版 | v2.239.0（`ci.yml`・`cd*.yml`・`codeql.yml`と、そろえている） |
 | Node.js | 22（CIと同じ） |
 | 準備のコマンド | サブモジュールの取得と、`frontend/`・`backend/`の依存の導入 |
 | 許可する検査 | `npm --prefix frontend run lint`・`npm --prefix frontend run build`・`npm --prefix frontend test`・`npm --prefix backend test` |
@@ -45,7 +45,10 @@ PRへの追加の依頼は、コメントの先頭に`@claude`と書く。
 - Secretsに`CLAUDE_CODE_OAUTH_TOKEN`と、拾い直し用の`BOT_TOKEN`を登録する（`BOT_TOKEN`は、CIの自動マージで登録済み）
 - ラベル`ready-for-auto`・`auto-running`・`needs-human`を作る（作成済み）
 
-## 未対応
+## 次のイシューへ進む（連鎖）
 
-- PRのマージ後に、次の待機分を拾う連鎖は、まだ無い。`ci.yml`が参照する共通workflowの版が古いためである。版を更新するときに、入力`post_merge_workflows`へ`claude-repick.yml`を足す
-- それまでは、着手の後片付けでの連鎖と、毎時の拾い直しで足りる
+待機したイシューは、次の3か所から、拾い直される。
+
+- 着手の後片付け: 1件が終わった直後
+- PRのマージ後: `ci.yml`の入力`post_merge_workflows`に、`claude-repick.yml`を書いている
+- 毎時17分（日本時間の9時台〜21時台）: 取りこぼしの保険

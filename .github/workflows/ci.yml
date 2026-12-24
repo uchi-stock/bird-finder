@@ -14,9 +14,9 @@ permissions:
 jobs:
   ci:
     name: "CI"
-    uses: bamiyanapp/dev-standards/.github/workflows/reusable-ci.yml@v2.184.3
+    uses: bamiyanapp/dev-standards/.github/workflows/reusable-ci.yml@v2.239.0
     with:
-      self_ref: v2.184.3
+      self_ref: v2.239.0
       packages: '[{"dir":"frontend","build":true,"node_version":"22","coverage_threshold":85},{"dir":"backend","node_version":"22","coverage_threshold":85}]'
       # dev-standardsのsymlink共有（sw.js等）の欠落・リンク切れを検知する
       enable_standards_check: true
@@ -39,5 +39,7 @@ jobs:
       # dev-standards自身のCIが検査しているため、対象にしない。このリポジトリが持つ文書だけを検査する
       enable_text_lint: true
       text_lint_paths: "docs/*.md\nREADME.md\nCLAUDE.md\nSECURITY.md"
+      # 自動マージの後に、待機中のイシュー（Claudeの自動着手）を、拾い直す（#363）。待機が無ければ、何もせずに終わる
+      post_merge_workflows: claude-repick.yml
     secrets:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
