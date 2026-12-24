@@ -27,7 +27,7 @@ jobs:
       # 共通版は、サブモジュールを取得しない。CLAUDE.md の @dev-standards/CLAUDE.md と、.claude/skills/ のリンクのために、ここで取得する
       setup_command: git submodule update --init --depth 1 && npm ci --prefix frontend && npm ci --prefix backend
       # cdを使わず、npm --prefix で書く（許可を、この形に絞るため）。E2Eは、実行環境では動かさず、CIで確認する
-      check_tools: Bash(npm --prefix frontend run lint:*),Bash(npm --prefix frontend run build:*),Bash(npm --prefix frontend test:*),Bash(npm --prefix backend test:*)
+      check_tools: Bash(npm --prefix frontend run lint:*),Bash(npm --prefix frontend run build:*),Bash(npm --prefix frontend test:*),Bash(npm --prefix backend test:*),WebFetch,WebSearch
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
