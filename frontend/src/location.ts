@@ -2,6 +2,8 @@ import { classifyHabitats, habitatsFromNominatim, overpassQuery } from "./domain
 import type { LatLon } from "./domain/privacy";
 import type { Habitat } from "./domain/types";
 
+const HABITAT_VALUES: readonly Habitat[] = ["waterside", "urban", "woodland", "open"];
+
 // 公開Overpassは混雑・制限で失敗しやすいため、複数の接続先へ同時に問い合わせ、最初の成功を使う
 const ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
@@ -59,7 +61,15 @@ function cacheKey(lat: number, lon: number): string {
 function readCache(key: string): Habitat[] | null {
   try {
     const c = JSON.parse(localStorage.getItem(CACHE_KEY) ?? "null");
-    return c && c.key === key && Date.now() - c.at < CACHE_TTL_MS ? (c.habitats as Habitat[]) : null;
+    // 保存値の形が違う・時刻が未来のキャッシュは使わない。そのまま返すと
+    // 形の違う値が判定結果として残り続け、未来時刻では期限切れにもならない
+    if (!c || c.key !== key || typeof c.at !== "number" || !Number.isFinite(c.at)) return null;
+    const ageMs = Date.now() - c.at;
+    if (ageMs < 0 || ageMs >= CACHE_TTL_MS || !Array.isArray(c.habitats)) return null;
+    const habitats = c.habitats.filter((h: unknown): h is Habitat =>
+      HABITAT_VALUES.includes(h as Habitat),
+    );
+    return habitats.length > 0 ? habitats : null;
   } catch {
     return null;
   }

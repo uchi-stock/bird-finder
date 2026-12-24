@@ -55,6 +55,23 @@ describe("detectHabitats", () => {
     expect(await detectHabitats()).toEqual(["woodland"]);
     expect(f.mock.calls).toHaveLength(calls);
   });
+  it("形の違うキャッシュ・未来時刻のキャッシュは使わず判定し直す", async () => {
+    setGeolocation(at(35.64, 139.55));
+    const f = vi.fn(() => ok({ elements: [{ tags: { waterway: "stream" } }] }));
+    vi.stubGlobal("fetch", f);
+    localStorage.setItem(
+      "bird-finder:habitat-cache:v1",
+      JSON.stringify({ key: "35.640,139.550", habitats: "waterside", at: Date.now() }),
+    );
+    expect(await detectHabitats()).toEqual(["waterside"]);
+    const calls = f.mock.calls.length;
+    localStorage.setItem(
+      "bird-finder:habitat-cache:v1",
+      JSON.stringify({ key: "35.640,139.550", habitats: ["urban"], at: Date.now() + 60_000 }),
+    );
+    expect(await detectHabitats()).toEqual(["waterside"]);
+    expect(f.mock.calls.length).toBeGreaterThan(calls);
+  });
   it("localStorageが壊れていても判定できる", async () => {
     setGeolocation(at(35.64, 139.55));
     localStorage.setItem("bird-finder:habitat-cache:v1", "{broken");
