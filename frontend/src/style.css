@@ -793,6 +793,14 @@ footer {
   border: 1px solid var(--line);
 }
 
+/* 「近くの鳥とバトル」。地図の案内と重ならないよう、地図の外（上）に置く */
+.nearby-battle {
+  flex: none;
+  align-self: center;
+  margin-top: 6px;
+  font-weight: bold;
+}
+
 .map-canvas {
   position: absolute;
   inset: 0;
@@ -1761,6 +1769,12 @@ footer {
 .battle .dummy-note-text {
   padding: 6px 8px;
   border: 1px dashed #888;
+  border-radius: 8px;
+}
+
+.battle .shared-note-text {
+  padding: 6px 8px;
+  border: 1px solid #3b8cff;
   border-radius: 8px;
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aggregateShared, MAX_TILES, tileOf, tilesInBounds } from "./shared";
+import { aggregateShared, MAX_TILES, tileOf, tilesAround, tilesInBounds } from "./shared";
 
 describe("tileOf", () => {
   it("バックエンドと同じ規則（0.05度刻み）で区画の鍵を作る", () => {
@@ -7,6 +7,14 @@ describe("tileOf", () => {
     expect(tileOf(35.66, 139.54)).toBe("713:2790");
     expect(tileOf(35.6999, 139.5499)).toBe("713:2790");
     expect(tileOf(35.71, 139.56)).toBe("714:2791");
+  });
+});
+
+describe("tilesAround", () => {
+  it("現在地の区画と、隣り合う8区画を返す（重複なし・上限の25以内）", () => {
+    const t = tilesAround(35.66, 139.54);
+    expect(t).toEqual(["712:2789", "712:2790", "712:2791", "713:2789", "713:2790", "713:2791", "714:2789", "714:2790", "714:2791"]);
+    expect(t.length).toBeLessThanOrEqual(MAX_TILES);
   });
 });
 

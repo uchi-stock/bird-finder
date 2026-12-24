@@ -23,6 +23,13 @@ export function tileOf(lat: number, lon: number): string {
   return `${Math.floor(lat / TILE_DEG)}:${Math.floor(lon / TILE_DEG)}`;
 }
 
+/** その位置の区画と、隣り合う8区画（合わせて9区画） */
+export function tilesAround(lat: number, lon: number): string[] {
+  const row = Math.floor(lat / TILE_DEG);
+  const col = Math.floor(lon / TILE_DEG);
+  return [-1, 0, 1].flatMap((dr) => [-1, 0, 1].map((dc) => `${row + dr}:${col + dc}`));
+}
+
 /** 表示範囲にかかる区画の一覧。多すぎる（地図が広すぎる）場合はnull */
 export function tilesInBounds(b: Bounds): string[] | null {
   const rowMin = Math.floor(b.south / TILE_DEG);

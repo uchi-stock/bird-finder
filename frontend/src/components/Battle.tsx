@@ -1,23 +1,45 @@
 import { useState } from "react";
 import { buildStory } from "../domain/battleStory";
 import type { Collection } from "../domain/collection";
+import type { BattleOpponent } from "../domain/nearbyBattle";
 import { SPECIES } from "../options";
 import { Photo } from "./Photo";
 
 interface Props {
-  /** 相手（ダミー）の鳥の種ID */
-  opponentId: string;
+  /** 相手の鳥（みんなの観察の記録か、ダミー） */
+  opponent: BattleOpponent;
   /** 捕まえた鳥（この中から、自分の鳥を選ぶ） */
   collection: Collection;
   onBack: () => void;
 }
 
+/** 相手が、本物の記録か、ダミーかを、明示する */
+function OpponentNote({ opponent, name }: { opponent: BattleOpponent; name: string }) {
+  const rule = "勝ち負けはありません。鳥の特徴で、物語になります。";
+  if (opponent.source === "shared") {
+    return (
+      <p className="hint shared-note-text">
+        相手は「みんなの観察の記録」の{name}です（{opponent.date}の記録。場所は、約1kmにぼかしています）。{rule}
+      </p>
+    );
+  }
+  return (
+    <>
+      {opponent.notice && <p className="hint">{opponent.notice}</p>}
+      <p className="hint dummy-note-text">
+        相手は「ダミー」の{name}です（実際の観察ではありません）。{rule}
+      </p>
+    </>
+  );
+}
+
 /**
- * バトル（#117・#221）。捕まえた鳥と、地図のダミーの鳥が、特徴を生かした短い物語で出会う。勝ち負けは無い。
- * 相手はダミー（実際の観察ではない）で、画面にも明示する
+ * バトル（#117・#221・#366）。捕まえた鳥と、みんなの観察の記録の鳥（またはダミーの鳥）が、特徴を生かした短い物語で出会う。
+ * 勝ち負けは無い。相手が本物の記録か、ダミー（実際の観察ではない）かは、画面にも明示する
  */
-export function Battle({ opponentId, collection, onBack }: Props) {
-  const opp = SPECIES.find((s) => s.species_id === opponentId);
+export function Battle({ opponent, collection, onBack }: Props) {
+  const isDummy = opponent.source === "dummy";
+  const opp = SPECIES.find((s) => s.species_id === opponent.speciesId);
   const caught = SPECIES.filter((s) => collection[s.species_id]);
   const [mineId, setMineId] = useState<string | undefined>();
   const [step, setStep] = useState<number | undefined>(); // undefinedは、鳥を選ぶ画面
@@ -61,9 +83,7 @@ export function Battle({ opponentId, collection, onBack }: Props) {
   return (
     <section className="battle">
       <h2>バトル</h2>
-      <p className="hint dummy-note-text">
-        相手は「ダミー」の{opp.name_ja}です（実際の観察ではありません）。勝ち負けはありません。鳥の特徴で、物語になります。
-      </p>
+      <OpponentNote opponent={opponent} name={opp.name_ja} />
 
       {!scene || !mine ? (
         picker
@@ -79,11 +99,14 @@ export function Battle({ opponentId, collection, onBack }: Props) {
               </div>
               <b>{mine.name_ja}</b>
             </div>
-            <div className="battle-fighter dummy">
+            <div className={isDummy ? "battle-fighter dummy" : "battle-fighter"}>
               <div className={`battle-motion motion-${scene.opponent}`}>
                 <Photo name={opp.name_ja} scientificName={opp.scientific_name} />
               </div>
-              <b>（ダミー）{opp.name_ja}</b>
+              <b>
+                {isDummy ? "（ダミー）" : "（みんなの観察の記録）"}
+                {opp.name_ja}
+              </b>
             </div>
           </div>
           <p className="battle-text" role="status">
