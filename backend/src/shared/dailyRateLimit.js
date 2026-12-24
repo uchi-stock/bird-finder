@@ -1,9 +1,5 @@
 "use strict";
 
-function todayDateKey() {
-  return new Date().toISOString().slice(0, 10); // YYYY-MM-DD (UTC)
-}
-
 // 識別子（例: メールアドレス）×当日日付の呼び出し回数をDynamoDBでアトミックに
 // インクリメントし、1日あたりの上限を超えていないか確認する。課金・レート制限の
 // ある外部API呼び出し（Gemini/OpenAI等）や、トークン発行回数の制限等に使う。
@@ -34,6 +30,13 @@ function todayDateKey() {
 //   limit: 1日あたりの上限
 //   ttlSeconds: TTL（既定: 25時間＝60*60*25。日付境界をまたいだ集計漏れを
 //     避けるため、単純な24時間ではなく1時間の余裕を持たせている）
+//   windowSeconds: 指定すると、1日ではなく、この秒数の固定の窓（例: 300＝5分）ごとに数える
+//     （総当たりの防止など、短い時間の試行回数の上限。dev-standards#1954）。キーは
+//     `${identifier}#w${windowSeconds}#<窓の番号>`になる。窓の境目で、数え直しになる（滑る窓ではない）。
+//     ttlSecondsの既定は、窓の長さ＋1時間になる。窓より短いTTLは、数え漏れになるため、窓の長さに引き上げる
+//   now: 現在時刻（ミリ秒）を返す関数。既定はDate.now。テスト用
+//   ※ 「正解でも断る」ためには、答えを確かめる前に、この関数を呼ぶこと。確かめたあとに数えると、
+//     上限を超えたあとの正解が通り、総当たりの防止にならない
 //
 // 戻り値: 上限内であればtrue、上限に達していればfalse
 async function incrementAndCheckDailyLimit({
@@ -43,10 +46,16 @@ async function incrementAndCheckDailyLimit({
   keyAttribute,
   identifier,
   limit,
-  ttlSeconds = 60 * 60 * 25,
+  ttlSeconds,
+  windowSeconds,
+  now = Date.now,
 }) {
-  const key = `${identifier}#${todayDateKey()}`;
-  const expiresAt = Math.floor(Date.now() / 1000) + ttlSeconds;
+  const nowMs = now();
+  const key = windowSeconds
+    ? `${identifier}#w${windowSeconds}#${Math.floor(nowMs / 1000 / windowSeconds)}`
+    : `${identifier}#${new Date(nowMs).toISOString().slice(0, 10)}`;
+  const ttl = windowSeconds ? Math.max(ttlSeconds ?? windowSeconds + 3600, windowSeconds) : (ttlSeconds ?? 60 * 60 * 25);
+  const expiresAt = Math.floor(nowMs / 1000) + ttl;
   try {
     await ddb.send(
       new UpdateItemCommand({
@@ -69,6 +78,15 @@ async function incrementAndCheckDailyLimit({
     }
     throw error;
   }
+}
+
+/**
+ * 固定の窓（windowSeconds）の、次の窓が始まるまでの秒数。「あとN分で、また試せる」の表示に使う。
+ * 上限に達して断るとき、この秒数を切り上げて分にして、利用者に見せる
+ */
+function secondsUntilNextWindow(windowSeconds, nowMs = Date.now()) {
+  const w = windowSeconds * 1000;
+  return Math.ceil((w - (nowMs % w)) / 1000);
 }
 
 // ---- 認証なしの公開APIを、送信元IP単位で制限するための薄いラッパー（dev-standards#1406） ----
@@ -102,4 +120,31 @@ async function checkRateLimitFailOpen({ onError = console.error, ...options }) {
   }
 }
 
-module.exports = { incrementAndCheckDailyLimit, rateLimitIdentifier, checkRateLimitFailOpen };
+/**
+ * 認証なしの公開API向けの、レート制限の薄い包みを作る（dev-standards#1834。karuta#2188のrateLimit.jsを共通化したもの）。
+ * 上限値の定義（プロダクト固有）以外の、次の処理をまとめる。
+ * - テーブル名が空（ローカル開発・テスト等で環境変数が未設定）なら、制限しない（常にtrue）
+ * - IP単位の上限（isWithinIpLimit）と、全体の総量の上限（isWithinGlobalLimit）を、呼び分ける
+ * - テーブルへのアクセス失敗は、fail-open（checkRateLimitFailOpen）
+ *
+ * options:
+ *   ddb / UpdateItemCommand / keyAttribute: incrementAndCheckDailyLimitと同じ
+ *   tableName: テーブル名の文字列、または、呼び出し時に評価する関数（環境変数を、後から読むため。例: () => process.env.RATE_LIMIT_TABLE_NAME）
+ *   onError: 記録の関数（既定: console.error）
+ *
+ * 戻り値: { isWithinIpLimit(event, { name, ip }), isWithinGlobalLimit({ name, global }) }
+ *   どちらも、上限内ならtrue、上限に達していればfalse（呼び出し側で429を返す）
+ */
+function createRateLimiter({ ddb, UpdateItemCommand, tableName, keyAttribute, onError }) {
+  async function checkLimit({ identifier, limit }) {
+    const table = typeof tableName === "function" ? tableName() : tableName;
+    if (!table) return true;
+    return checkRateLimitFailOpen({ ddb, UpdateItemCommand, tableName: table, keyAttribute, identifier, limit, ...(onError ? { onError } : {}) });
+  }
+  return {
+    isWithinIpLimit: (event, { name, ip }) => checkLimit({ identifier: rateLimitIdentifier(event, name), limit: ip }),
+    isWithinGlobalLimit: ({ name, global }) => checkLimit({ identifier: `${name}#all`, limit: global }),
+  };
+}
+
+module.exports = { incrementAndCheckDailyLimit, secondsUntilNextWindow, rateLimitIdentifier, checkRateLimitFailOpen, createRateLimiter };
