@@ -7,3 +7,4 @@
 - 判定ロジック: `frontend/src/domain/scoring.ts`（UI非依存の純粋関数）。鳥種データ: `frontend/src/data/species.json`
 - 未入力は加点も減点もしない。スコアは確率として表示しない
 - lintは、ESLint推奨ルール＋フックの依存配列＋複雑度（15）・sonarjs・ファイルサイズ（実効300行）、`--max-warnings 0`。例外は無い（#329で、一時的な除外をすべて解消した）。新しく足すコードも、この規約値で検査される。カバレッジ閾値は85
+- 自動着手（GitHub Actions）の実行環境では、検査を`npm --prefix frontend run lint`の形で動かす。`cd`は使わない。許可が、この形に絞られているため。E2Eは動かさず、CIで確認する。許可する検査の一覧は、[`docs/auto-pickup.md`](docs/auto-pickup.md)を参照する

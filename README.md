@@ -81,6 +81,7 @@
 - [構成（ディレクトリの責務と依存の向き）](docs/architecture.md): フロントエンドとバックエンドの構成、CIでの検査
 - [判定の精度](docs/accuracy.md): 絞り込みの精度の測り方と結果
 - [条件の選択肢](docs/selection-options.md): 探すタブの条件の選択肢
+- [Claudeによる自動着手](docs/auto-pickup.md): ラベルを付けるだけでPRを作る仕組みの使い方
 
 ## 技術構成の判断（フェーズ3の見直し結果）
 
