@@ -49,7 +49,7 @@
 
 ### 6. ご近所さん（関わる人・もの）
 - 利用者: 野外で鳥に出会う人（iPhoneで使う想定）
-- データ元: 写真・鳴き声はWikimedia Commons、環境判定はOpenStreetMap
+- データ元: 写真・鳴き声はWikimedia Commons（Commonsに無い鳴き声はiNaturalist）、環境判定はOpenStreetMap
 - 運用: 開発者1人。変更はすべてIssue → PR → 自動マージで進める
 
 ### 7. 夜も眠れない問題（リスク）
