@@ -1,9 +1,58 @@
 {
+ "Chloris sinica": {
+  "src": "https://static.inaturalist.org/sounds/1346850.m4a",
+  "pageUrl": "https://www.inaturalist.org/observations/266677992",
+  "title": "Chloris sinica (iNaturalist observation 266677992)",
+  "credit": "Daniel J. Layton",
+  "license": "CC BY 4.0"
+ },
+ "Emberiza cioides": {
+  "src": "https://static.inaturalist.org/sounds/2089223.m4a",
+  "pageUrl": "https://www.inaturalist.org/observations/382903268",
+  "title": "Emberiza cioides (iNaturalist observation 382903268)",
+  "credit": "mami_t_t",
+  "license": "CC BY 4.0"
+ },
+ "Emberiza spodocephala": {
+  "src": "https://static.inaturalist.org/sounds/1718178.wav",
+  "pageUrl": "https://www.inaturalist.org/observations/331074972",
+  "title": "Emberiza personata (iNaturalist observation 331074972)",
+  "credit": "Sam Hambly",
+  "license": "CC BY 4.0"
+ },
+ "Garrulax canorus": {
+  "src": "https://static.inaturalist.org/sounds/1998113.mp3",
+  "pageUrl": "https://www.inaturalist.org/observations/367885775",
+  "title": "Garrulax canorus (iNaturalist observation 367885775)",
+  "credit": "bko",
+  "license": "CC0"
+ },
+ "Lanius bucephalus": {
+  "src": "https://static.inaturalist.org/sounds/2220066.mp3",
+  "pageUrl": "https://www.inaturalist.org/observations/412925893",
+  "title": "Lanius bucephalus (iNaturalist observation 412925893)",
+  "credit": "bko",
+  "license": "CC0"
+ },
  "Mareca penelope": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/Eurasian_Wigeon_%28Anas_penelope%29_%28W1CDR0001386_BD2%29.ogg/Eurasian_Wigeon_%28Anas_penelope%29_%28W1CDR0001386_BD2%29.ogg.mp3",
   "pageUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_Wigeon_(Anas_penelope)_(W1CDR0001386_BD2).ogg",
   "title": "Eurasian Wigeon (Anas penelope) (W1CDR0001386 BD2).ogg",
   "credit": "Lawrence Shove",
   "license": "CC BY-SA 4.0"
+ },
+ "Phoenicurus auroreus": {
+  "src": "https://static.inaturalist.org/sounds/2217975.m4a",
+  "pageUrl": "https://www.inaturalist.org/observations/412521468",
+  "title": "Phoenicurus auroreus (iNaturalist observation 412521468)",
+  "credit": "IMORI MIHO",
+  "license": "CC BY 4.0"
+ },
+ "Spodiopsar cineraceus": {
+  "src": "https://static.inaturalist.org/sounds/499252.mp3",
+  "pageUrl": "https://www.inaturalist.org/observations/71857760",
+  "title": "Spodiopsar cineraceus (iNaturalist observation 71857760)",
+  "credit": "Stuart Fisher",
+  "license": "CC BY 4.0"
  }
 }

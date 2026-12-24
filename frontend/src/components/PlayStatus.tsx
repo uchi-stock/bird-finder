@@ -1,3 +1,4 @@
+import { audioSourceName } from "../domain/audioSource";
 import type { NowPlaying } from "../hooks/useCallPlayer";
 
 export function PlayStatus({ now }: { now: NowPlaying }) {
@@ -10,7 +11,7 @@ export function PlayStatus({ now }: { now: NowPlaying }) {
     <p className="hint play-status">
       🔊 {now.name}（もう一度タップで停止） ・ 音源: {i.credit ?? "不明"} ／ {i.license ?? "ライセンスはリンク先"}{" "}
       <a href={i.pageUrl} target="_blank" rel="noreferrer">
-        出典(Commons)
+        出典({audioSourceName(i.pageUrl).replace("Wikimedia ", "")})
       </a>
     </p>
   );

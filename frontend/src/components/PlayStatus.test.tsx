@@ -40,6 +40,12 @@ describe("PlayStatus: 鳴き声再生の状態表示", () => {
     expect(link.rel).toContain("noreferrer");
   });
 
+  it("iNaturalistの音源は、出典をCommonsと表示しない（#230）", () => {
+    const info = { src: "https://static.inaturalist.org/sounds/1.mp3", pageUrl: "https://www.inaturalist.org/observations/1", title: "観察 1", credit: "録音者A", license: "CC BY 4.0" };
+    render(<PlayStatus now={{ ...base, status: "playing", info }} />);
+    expect(screen.getByRole("link", { name: "出典(iNaturalist)" })).toHaveAttribute("href", info.pageUrl);
+  });
+
   it("出典者・ライセンスが不明な音源でも、空欄にせず不明であることを出す", () => {
     render(
       <PlayStatus

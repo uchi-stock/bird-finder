@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { CallAudio } from "../callAudio";
+import { audioSourceName } from "../domain/audioSource";
 import type { QuizKind, QuizQuestion } from "../domain/quiz";
 import type { Species } from "../domain/types";
 import type { QuizAudio } from "../hooks/useQuizAudio";
@@ -17,7 +18,7 @@ function choiceState(picked: string | null, id: string, answerId: string): Choic
 }
 
 /** 録音の出典（音源のリンクに出す文言） */
-const creditText = (a: CallAudio): string => `Wikimedia Commons（録音: ${a.credit ?? "不明"} ／ ${a.license ?? "ライセンスはリンク先を参照"}）`;
+const creditText = (a: CallAudio): string => `${audioSourceName(a.pageUrl)}（録音: ${a.credit ?? "不明"} ／ ${a.license ?? "ライセンスはリンク先を参照"}）`;
 
 /** 鳴き声のボタンの文言（再生中・自動再生のあと・まだ聞いていない） */
 function listenLabel(playing: boolean, autoplayed: boolean): string {

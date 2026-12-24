@@ -43,6 +43,8 @@ export async function mockExternal(page: Page): Promise<void> {
   const image = (r: import("@playwright/test").Route) => r.fulfill({ status: 200, contentType: "image/svg+xml", headers: { "access-control-allow-origin": "*" }, body: STUB_SVG });
   await page.route("https://upload.wikimedia.org/**", image);
   await page.route("https://thumb.wikimedia.org/**", image);
+  // 固定した音源（calls.json）のうち、iNaturalistのもの。検索を通らずに再生されるため、ここで模擬にする（#230）
+  await page.route("https://static.inaturalist.org/**", (r) => r.fulfill({ status: 200, contentType: "audio/mpeg", body: Buffer.alloc(64) }));
   for (const h of BLOCKED_HOSTS) await page.route(`https://${h}/**`, (r) => r.abort());
 }
 
