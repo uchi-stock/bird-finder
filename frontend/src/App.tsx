@@ -1,5 +1,6 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useCallback, useState } from "react";
 import { caughtCount } from "./domain/collection";
+import type { BattleOpponent } from "./domain/nearbyBattle";
 import { countWithoutLocation } from "./domain/sightings";
 import { getCoords } from "./location";
 import ServiceWorkerRegistration from "./components/ServiceWorkerRegistration.jsx";
@@ -7,6 +8,7 @@ import { UpdateNotifier } from "./components/UpdateNotifier";
 import { AppHeader, type Tab } from "./components/AppHeader";
 import { Battle } from "./components/Battle";
 import { Dex } from "./components/Dex";
+import { NearbyBattleButton } from "./components/NearbyBattleButton";
 import { Quiz } from "./components/Quiz";
 import { StepCards } from "./components/StepCards";
 import { ResultList } from "./components/ResultList";
@@ -27,8 +29,10 @@ const MapView = lazy(() => import("./components/MapView"));
 // 画面（探す・図鑑・クイズ・地図）の切り替えと、状態（条件・再生・図鑑）の結線だけを持つ。画面の移動は、ヘッダーのメニューから行う
 export function App() {
   const [tab, setTab] = useState<Tab>("search");
-  // バトル中の相手（ダミー）の種ID。地図のダミーのピンから始まる（#221）
-  const [battleOpp, setBattleOpp] = useState<string | null>(null);
+  // バトル中の相手。地図のダミーのピン（#221）か、「近くの鳥とバトル」（#366）から始まる
+  const [battleOpp, setBattleOpp] = useState<BattleOpponent | null>(null);
+  // 地図のピンの描き直しを防ぐため、同じ関数を渡し続ける
+  const onDummyBattle = useCallback((speciesId: string) => setBattleOpp({ speciesId, source: "dummy" }), []);
   const { collection, sightings, mapPoints, onCatch, shareSighting } = useCollection();
   const shared = useSharedSightings();
   const o = useObservation();
@@ -37,14 +41,17 @@ export function App() {
 
   // 画面（バトル・図鑑・クイズ・地図・探す）を、上から順に決める
   const renderMain = () => {
-    if (battleOpp) return <Battle opponentId={battleOpp} collection={collection} onBack={() => setBattleOpp(null)} />;
+    if (battleOpp) return <Battle opponent={battleOpp} collection={collection} onBack={() => setBattleOpp(null)} />;
     if (tab === "dex") return <Dex collection={collection} now={now} onPlay={onPlay} onStop={stop} isActive={isActive} />;
     if (tab === "quiz") return <Quiz collection={collection} onCatch={onCatch} onShare={shareSighting} />;
     if (tab === "map") {
       return (
-        <Suspense fallback={<p className="hint">地図を読み込み中…</p>}>
-          <MapView points={mapPoints} speciesLabel={speciesLabel} withoutLocation={countWithoutLocation(sightings)} locate={getCoords} shared={shared} dummy={DUMMY_POINTS} onBattle={setBattleOpp} />
-        </Suspense>
+        <>
+          <NearbyBattleButton own={mapPoints} dummies={DUMMY_POINTS} onBattle={setBattleOpp} />
+          <Suspense fallback={<p className="hint">地図を読み込み中…</p>}>
+            <MapView points={mapPoints} speciesLabel={speciesLabel} withoutLocation={countWithoutLocation(sightings)} locate={getCoords} shared={shared} dummy={DUMMY_POINTS} onBattle={onDummyBattle} />
+          </Suspense>
+        </>
       );
     }
     return (
