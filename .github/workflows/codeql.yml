@@ -18,6 +18,6 @@ jobs:
       security-events: write
       actions: read
       contents: read
-    uses: bamiyanapp/dev-standards/.github/workflows/reusable-codeql.yml@v2.312.0
+    uses: bamiyanapp/dev-standards/.github/workflows/reusable-codeql.yml@v2.312.2
     with:
       languages: '["javascript-typescript"]'
