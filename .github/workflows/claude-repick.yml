@@ -13,9 +13,9 @@ permissions:
 
 jobs:
   repick:
-    uses: bamiyanapp/dev-standards/.github/workflows/reusable-claude-repick.yml@v2.312.0
+    uses: bamiyanapp/dev-standards/.github/workflows/reusable-claude-repick.yml@v2.312.2
     with:
       # サーキットブレーカー。pickup の self_ref と同じ値にする
-      self_ref: v2.312.0
+      self_ref: v2.312.2
     secrets:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

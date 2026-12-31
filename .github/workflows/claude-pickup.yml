@@ -16,11 +16,11 @@ permissions:
 
 jobs:
   pickup:
-    uses: bamiyanapp/dev-standards/.github/workflows/reusable-claude-pickup.yml@v2.312.0
+    uses: bamiyanapp/dev-standards/.github/workflows/reusable-claude-pickup.yml@v2.312.2
     with:
       node_version: "22"
       # サーキットブレーカー（基盤の失敗が連続3回で、翌月1日0時まで止める）。uses: の版と同じ値にする
-      self_ref: v2.312.0
+      self_ref: v2.312.2
       # 既定のOpusは利用枠を多く使い、尽きると、呼び出しの開始前に失敗する（#376）。Sonnetを使う
       model: claude-sonnet-5-6
       # 共通版は、サブモジュールを取得しない。CLAUDE.md の @dev-standards/CLAUDE.md と、.claude/skills/ のリンクのために、ここで取得する
