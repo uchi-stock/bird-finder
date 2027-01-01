@@ -1,0 +1,86 @@
+{
+ "Graptopsaltria nigrofuscata": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d2/Aburazemi_07z7315.ogg/Aburazemi_07z7315.ogg.mp3",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Aburazemi_07z7315.ogg",
+  "title": "Aburazemi 07z7315.ogg",
+  "credit": "Cory (ISAKA Yoji)",
+  "license": "CC BY 2.1 jp"
+ },
+ "Hyalessa maculaticollis": {
+  "src": "https://static.inaturalist.org/sounds/2168094.m4a",
+  "pageUrl": "https://www.inaturalist.org/observations/402430030",
+  "title": "Hyalessa maculaticollis (iNaturalist observation 402430030)",
+  "credit": "mami_t_t",
+  "license": "CC BY 4.0"
+ },
+ "Meimuna opalifera": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3a/Meimuna_opalifera_v01.ogg/Meimuna_opalifera_v01.ogg.mp3",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Meimuna_opalifera_v01.ogg",
+  "title": "Meimuna opalifera v01.ogg",
+  "credit": "Σ64",
+  "license": "CC BY 3.0"
+ },
+ "Platypleura kaempferi": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/Platypleura_kaempferi_v01.ogg/Platypleura_kaempferi_v01.ogg.mp3",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Platypleura_kaempferi_v01.ogg",
+  "title": "Platypleura kaempferi v01.ogg",
+  "credit": "Σ64",
+  "license": "CC BY 3.0"
+ },
+ "Tanna japonensis": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/Tanna_japonensis_v01.ogg/Tanna_japonensis_v01.ogg.mp3",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Tanna_japonensis_v01.ogg",
+  "title": "Tanna japonensis v01.ogg",
+  "credit": "Σ64",
+  "license": "CC BY 4.0"
+ },
+ "Teleogryllus emma": {
+  "src": "https://static.inaturalist.org/sounds/1207588.m4a",
+  "pageUrl": "https://www.inaturalist.org/observations/243213355",
+  "title": "Teleogryllus emma (iNaturalist observation 243213355)",
+  "credit": "IMORI MIHO",
+  "license": "CC BY 4.0"
+ },
+ "Velarifictorus micado": {
+  "src": "https://static.inaturalist.org/sounds/133957.m4a",
+  "pageUrl": "https://www.inaturalist.org/observations/58241536",
+  "title": "Velarifictorus micado (iNaturalist observation 58241536)",
+  "credit": "Yoshihiro Tokue",
+  "license": "CC BY 4.0"
+ },
+ "Oecanthus longicauda": {
+  "src": "https://static.inaturalist.org/sounds/1166246.wav",
+  "pageUrl": "https://www.inaturalist.org/observations/236475529",
+  "title": "Oecanthus longicauda (iNaturalist observation 236475529)",
+  "credit": "WATANABE Hitoshi 渡辺仁",
+  "license": "CC BY 4.0"
+ },
+ "Ornebius kanetataki": {
+  "src": "https://static.inaturalist.org/sounds/1612514.m4a",
+  "pageUrl": "https://www.inaturalist.org/observations/308310293",
+  "title": "Ornebius kanetataki (iNaturalist observation 308310293)",
+  "credit": "岸本年郎",
+  "license": "CC BY 4.0"
+ },
+ "Truljalia hibinonis": {
+  "src": "https://static.inaturalist.org/sounds/1612462.m4a",
+  "pageUrl": "https://www.inaturalist.org/observations/308300262",
+  "title": "Truljalia hibinonis (iNaturalist observation 308300262)",
+  "credit": "岸本年郎",
+  "license": "CC BY 4.0"
+ },
+ "Gampsocleis mikado": {
+  "src": "https://static.inaturalist.org/sounds/1571016.m4a",
+  "pageUrl": "https://www.inaturalist.org/observations/298488671",
+  "title": "Gampsocleis buergeri (iNaturalist observation 298488671)",
+  "credit": "岸本年郎",
+  "license": "CC BY 4.0"
+ },
+ "Locusta migratoria": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f6/Locusta_migratoria_-_sound.oga/Locusta_migratoria_-_sound.oga.mp3",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Locusta_migratoria_-_sound.oga",
+  "title": "Locusta migratoria - sound.oga",
+  "credit": "Baudewijn Odé",
+  "license": "CC BY-SA 4.0"
+ }
+}
