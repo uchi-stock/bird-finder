@@ -188,3 +188,24 @@ export function saveQuizStats(stats: QuizStats): void {
     /* 保存できなくても、クイズは動作させる */
   }
 }
+
+// ---- ログインしているという印だけを保存する。IDトークン・名前・メールは、保存しない ----
+
+const SIGNED_IN_KEY = "bird-finder:signed-in:v1";
+
+export function loadSignedIn(): boolean {
+  try {
+    return localStorage.getItem(SIGNED_IN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function saveSignedIn(signedIn: boolean): void {
+  try {
+    if (signedIn) localStorage.setItem(SIGNED_IN_KEY, "1");
+    else localStorage.removeItem(SIGNED_IN_KEY);
+  } catch {
+    /* 保存できなくても、開いているあいだは、画面の状態で扱える */
+  }
+}
