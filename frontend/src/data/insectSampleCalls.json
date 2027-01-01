@@ -1,0 +1,30 @@
+{
+ "Graptopsaltria nigrofuscata": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d2/Aburazemi_07z7315.ogg/Aburazemi_07z7315.ogg.mp3",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Aburazemi_07z7315.ogg",
+  "title": "Aburazemi 07z7315.ogg",
+  "credit": "Cory (ISAKA Yoji)",
+  "license": "CC BY 2.1 jp"
+ },
+ "Hyalessa maculaticollis": {
+  "src": "https://static.inaturalist.org/sounds/2168094.m4a",
+  "pageUrl": "https://www.inaturalist.org/observations/402430030",
+  "title": "Hyalessa maculaticollis (iNaturalist observation 402430030)",
+  "credit": "mami_t_t",
+  "license": "CC BY 4.0"
+ },
+ "Meimuna opalifera": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3a/Meimuna_opalifera_v01.ogg/Meimuna_opalifera_v01.ogg.mp3",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Meimuna_opalifera_v01.ogg",
+  "title": "Meimuna opalifera v01.ogg",
+  "credit": "Σ64",
+  "license": "CC BY 3.0"
+ },
+ "Teleogryllus emma": {
+  "src": "https://static.inaturalist.org/sounds/1207588.m4a",
+  "pageUrl": "https://www.inaturalist.org/observations/243213355",
+  "title": "Teleogryllus emma (iNaturalist observation 243213355)",
+  "credit": "IMORI MIHO",
+  "license": "CC BY 4.0"
+ }
+}

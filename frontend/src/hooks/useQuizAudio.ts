@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { fetchCallAudio, playAudio, stopAudio, unlockAudio, type CallAudio } from "../callAudio";
+import { playAudio, stopAudio, unlockAudio, type CallAudio } from "../callAudio";
 import type { QuizKind, QuizQuestion } from "../domain/quiz";
-import { SPECIES } from "../options";
+import { ALL_SPECIES } from "../options";
+import { fetchSpeciesAudio } from "../speciesAudio";
 
-const scientificNameOf = new Map(SPECIES.map((s) => [s.species_id, s.scientific_name]));
+const speciesById = new Map(ALL_SPECIES.map((s) => [s.species_id, s]));
 
 /** 名前・状況のクイズは、正解したら、その鳥の鳴き声を再生する（#173） */
 export function speaksOnCorrect(kind: QuizKind): boolean {
@@ -46,7 +47,7 @@ export function useQuizAudio({ active, kind, question, round, index, onSkip }: P
   const loadAudio = useCallback((id: string) => {
     let p = audioCache.current.get(id);
     if (!p) {
-      p = fetchCallAudio(scientificNameOf.get(id) ?? "").catch(() => null);
+      p = fetchSpeciesAudio(speciesById.get(id)).catch(() => null);
       audioCache.current.set(id, p);
     }
     return p;

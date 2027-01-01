@@ -4,6 +4,7 @@
 // （dev-standards docs/ios-safari-audio-unlock-pattern.md）。
 
 import curatedJson from "./data/calls.json";
+import insectCallsJson from "./data/insectSampleCalls.json";
 import { stripTags } from "./domain/html";
 
 export interface CallAudio {
@@ -30,7 +31,7 @@ export type CommonsResponse = { query?: { pages?: Record<string, CommonsPage> } 
 // 選び直した音源（鳥の学名をキーにする。写真の選び直し photos.json と同じ考え方）。あれば、検索より優先し、通信しない。
 // 検索で、合唱・環境音など、単独の鳴き声でない音源が選ばれる鳥の音源を、確認したうえで固定する。
 // Commonsに録音が無い鳥は、iNaturalistの録音（種の同定が、複数の人で一致したもの）を固定する（#230）
-const curated = curatedJson as Record<string, CallAudio>;
+const curated = { ...curatedJson, ...insectCallsJson } as Record<string, CallAudio>;
 
 // 単独の鳴き声でない録音らしいファイル（合唱・群れ・環境音）の手がかり。ファイル名と説明文で見る
 // 人が鳥の名前を発音した録音（例: ドイツ語の「Silberreiher」を読み上げたファイル）も、Commonsの鳥のカテゴリに多く入っている

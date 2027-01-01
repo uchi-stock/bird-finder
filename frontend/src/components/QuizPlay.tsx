@@ -4,6 +4,7 @@ import { audioSourceName } from "../domain/audioSource";
 import type { QuizKind, QuizQuestion } from "../domain/quiz";
 import type { Species } from "../domain/types";
 import type { QuizAudio } from "../hooks/useQuizAudio";
+import { useKindDef } from "../kinds";
 import type { BirdPhoto } from "../photo";
 import { Photo } from "./Photo";
 import { ThumbImg } from "./ThumbImg";
@@ -48,6 +49,7 @@ interface FeedbackProps {
 
 /** 回答後の、正誤と正解の鳥（写真をタップすると詳細を開ける） */
 function Feedback({ answer, sizeLabel, correct, caption, extra }: FeedbackProps) {
+  const { words } = useKindDef();
   return (
     <div className="quiz-feedback" role="status">
       <div className="quiz-detail">
@@ -58,7 +60,7 @@ function Feedback({ answer, sizeLabel, correct, caption, extra }: FeedbackProps)
         <span>
           {answer.name_ja}（{answer.scientific_name}）{sizeLabel ? ` ・ ${sizeLabel}` : ""}
         </span>
-        {correct && <span className="hint">写真をタップして詳細を開くと、捕まえられます。</span>}
+        {correct && <span className="hint">{words.quizHint}</span>}
         {extra}
       </div>
     </div>
@@ -122,14 +124,15 @@ function CallChoiceRow({ id, index, state, answered, audio, onChoose, speciesNam
 /** 写真→鳴き声: 正解の鳥の写真を見せ、鳴き声を4つ聞き比べて選ぶ。回答前は、どの鳴き声がどの鳥か分からない（名前を出さない） */
 export function PhotoCallPlay({ question, answer, photos, picked, shown, limit, score, note, sizeLabel, caption, hasNext, audio, onChoose, onNext, speciesName }: PlayProps & { speciesName: (id: string) => string | undefined }) {
   const answered = picked !== null;
+  const { noun } = useKindDef();
   return (
     <section className="quiz">
       <Progress shown={shown} limit={limit} score={score} />
-      <h2 className="quiz-name">この鳥の鳴き声は？</h2>
+      <h2 className="quiz-name">この{noun}の鳴き声は？</h2>
       <div className="quiz-pc-photo">
         <ThumbImg src={photos.get(question.answerId)?.thumbnail ?? ""} alt="" />
       </div>
-      {!answered && <p className="hint">鳴き声を聞いて、この鳥だと思うものを選んでください</p>}
+      {!answered && <p className="hint">鳴き声を聞いて、この{noun}だと思うものを選んでください</p>}
       {audio.playFailed && <p className="hint warn">再生できませんでした。音が出ないときは、音量とマナーモードを確認してください。</p>}
       {note && <p className="hint">{note}</p>}
       <ul className="quiz-pc-list" aria-label="鳴き声の選択肢">
@@ -157,12 +160,13 @@ export function PhotoCallPlay({ question, answer, photos, picked, shown, limit, 
 
 /** 問題の見出し。名前のクイズは鳥の名前、鳴き声のクイズは再生ボタン、状況のクイズは手がかり（名前は出さない） */
 function QuestionHeader({ kind, question, answer, audio, note }: Pick<PlayProps, "kind" | "question" | "answer" | "audio" | "note">) {
+  const { noun } = useKindDef();
   if (kind === "call") {
     // 名前は出さない。問題が出たら自動で再生し、ボタンで何度でも聞き直せる
     const label = audio.audio === undefined ? "音源を探しています…" : listenLabel(audio.playing, audio.autoplayed);
     return (
       <div className="quiz-call">
-        <h2 className="quiz-name">この鳴き声の鳥は？</h2>
+        <h2 className="quiz-name">この鳴き声の{noun}は？</h2>
         <button type="button" className="quiz-play" onClick={() => void audio.play()} disabled={!audio.audio} aria-pressed={audio.playing}>
           {label}
         </button>
@@ -175,7 +179,7 @@ function QuestionHeader({ kind, question, answer, audio, note }: Pick<PlayProps,
     // 名前は出さない。状況の手がかりをすべて満たす鳥が、選択肢の中に1つだけある
     return (
       <div className="quiz-situation">
-        <h2 className="quiz-name">この状況にあてはまる鳥は？</h2>
+        <h2 className="quiz-name">この状況にあてはまる{noun}は？</h2>
         <ul className="quiz-clues">
           {(question.clues ?? []).map((c) => (
             <li key={c}>{c}</li>
@@ -187,12 +191,13 @@ function QuestionHeader({ kind, question, answer, audio, note }: Pick<PlayProps,
   return <h2 className="quiz-name">{answer.name_ja}</h2>;
 }
 
-const TAP_HINT: Record<QuizKind, string> = {
-  call: "聞こえた鳥の写真をタップしてください",
-  situation: "すべてにあてはまる鳥の写真をタップしてください",
-  name: "この鳥の写真をタップしてください",
-  photoCall: "",
-};
+const tapHint = (kind: QuizKind, noun: string): string =>
+  ({
+    call: `聞こえた${noun}の写真をタップしてください`,
+    situation: `すべてにあてはまる${noun}の写真をタップしてください`,
+    name: `この${noun}の写真をタップしてください`,
+    photoCall: "",
+  })[kind];
 
 const MARK: Record<ChoiceState, string> = { correct: "✓", wrong: "✗", "": "" };
 const STATE_LABEL: Record<ChoiceState, string> = { correct: "（正解）", wrong: "（不正解）", "": "" };
@@ -222,11 +227,12 @@ function PhotoChoices({ question, photos, picked, locked, onChoose }: Pick<PlayP
 export function PhotoChoicePlay(props: PlayProps) {
   const { kind, question, answer, photos, picked, shown, limit, score, note, sizeLabel, caption, hasNext, audio, onChoose, onNext } = props;
   const isCall = kind === "call";
+  const { noun } = useKindDef();
   return (
     <section className="quiz">
       <Progress shown={shown} limit={limit} score={score} />
       <QuestionHeader kind={kind} question={question} answer={answer} audio={audio} note={note} />
-      {picked === null && <p className="hint">{TAP_HINT[kind]}</p>}
+      {picked === null && <p className="hint">{tapHint(kind, noun)}</p>}
       <PhotoChoices question={question} photos={photos} picked={picked} locked={isCall && audio.audio === undefined} onChoose={onChoose} />
       {picked !== null && (
         <>

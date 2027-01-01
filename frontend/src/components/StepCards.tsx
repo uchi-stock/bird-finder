@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { allowedBehaviors, allowedPlaces } from "../domain/choices";
 import { HABITATS } from "../domain/habitat";
-import { STEP_TITLES } from "../domain/labels";
 import type { ObservationState } from "../hooks/useObservation";
-import { BEHAVIORS, COLORS, HABITAT_EMOJI, PLACES, SIZES, TIMES, VOICE_MAX_LENGTH, toggle } from "../options";
+import { useKindDef } from "../kinds";
+import { BEHAVIORS, COLORS, HABITAT_EMOJI, PLACES, TIMES, VOICE_MAX_LENGTH, toggle } from "../options";
 import { Emoji } from "./Emoji";
 
 /** 条件を入力するカード（横スライド）と、現在位置・回答済みを示すドット */
@@ -13,6 +13,7 @@ export function StepCards({ o }: { o: ObservationState }) {
     habitats, setHabitats, time, setTime, voice, setVoice, noVoice, setNoVoice,
     locMsg, locBusy, locate, autoLocated, visibleSteps, stepDone,
   } = o;
+  const { sizes, places, stepTitles, colorTitle, voiceExample } = useKindDef();
   const stepsRef = useRef<HTMLDivElement>(null);
   const [rawIdx, setStepIdx] = useState(0);
   const moved = useRef(false);
@@ -43,11 +44,11 @@ export function StepCards({ o }: { o: ObservationState }) {
           <div className="step-nav">
             <div className="dots">
               {visibleSteps.map((step, pos) => (
-                <button key={step} aria-label={`${pos + 1}. ${STEP_TITLES[step]}`} className={`dot-step${pos === stepIdx ? " cur" : ""}${stepDone[step] ? " done" : ""}`} onClick={() => goStep(pos)} />
+                <button key={step} aria-label={`${pos + 1}. ${stepTitles[step]}`} className={`dot-step${pos === stepIdx ? " cur" : ""}${stepDone[step] ? " done" : ""}`} onClick={() => goStep(pos)} />
               ))}
             </div>
             <span className="step-title">
-              {stepIdx + 1}/{visibleSteps.length} {STEP_TITLES[visibleSteps[stepIdx] ?? 0]}{"\u3000"}← スライド →
+              {stepIdx + 1}/{visibleSteps.length} {stepTitles[visibleSteps[stepIdx] ?? 0]}{"\u3000"}← スライド →
             </span>
           </div>
           <div className="steps" ref={stepsRef} onScroll={onStepsScroll}>
@@ -82,7 +83,7 @@ export function StepCards({ o }: { o: ObservationState }) {
             <section className="step" hidden={!show(1)}>
               <h2>どこで見たか</h2>
               <div className="chips">
-                {PLACES.filter((p) => allowedPlaces(habitats).includes(p.v)).map((p) => (
+                {PLACES.filter((p) => places.includes(p.v) && allowedPlaces(habitats).includes(p.v)).map((p) => (
                   <button key={p.v} className={place === p.v ? "chip on" : "chip"} aria-pressed={place === p.v} onClick={() => selectPlace(place === p.v ? undefined : p.v)}>
                     <Emoji c={p.emoji} />
                     {p.label}
@@ -106,7 +107,7 @@ export function StepCards({ o }: { o: ObservationState }) {
             <section className="step" hidden={!show(4)}>
               <h2>大きさ</h2>
               <div className="sizes">
-                {SIZES.map((s) => (
+                {sizes.map((s) => (
                   <button key={s.level} className={sizeLevel === s.level ? "chip on" : "chip"} aria-pressed={sizeLevel === s.level} onClick={() => setSizeLevel(sizeLevel === s.level ? undefined : s.level)}>
                     <Emoji c={s.emoji} />
                     {s.level}
@@ -114,12 +115,12 @@ export function StepCards({ o }: { o: ObservationState }) {
                 ))}
               </div>
               <p className="hint">
-                {sizeLevel ? `${SIZES[sizeLevel - 1].ref}くらい（${SIZES[sizeLevel - 1].cm}）` : "1（最小）〜7（最大）。もう一度タップで解除"}
+                {sizeLevel ? `${sizes[sizeLevel - 1].ref}くらい（${sizes[sizeLevel - 1].cm}）` : "1（最小）〜7（最大）。もう一度タップで解除"}
               </p>
             </section>
 
             <section className="step" hidden={!show(5)}>
-              <h2>羽の色（複数可）</h2>
+              <h2>{colorTitle}（複数可）</h2>
               <div className="chips">
                 {COLORS.map((c) => (
                   <button key={c.v} className={colors.includes(c.v) ? "chip on" : "chip"} aria-pressed={colors.includes(c.v)} onClick={() => setColors(toggle(colors, c.v))}>
@@ -137,7 +138,7 @@ export function StepCards({ o }: { o: ObservationState }) {
                 value={voice}
                 maxLength={VOICE_MAX_LENGTH}
                 disabled={noVoice}
-                placeholder="例: ホーホケキョ、ピーヒョロロ、チチチ"
+                placeholder={`例: ${voiceExample}`}
                 onChange={(e) => setVoice(e.target.value)}
               />
               <div className="chips">

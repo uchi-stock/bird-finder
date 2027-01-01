@@ -2,9 +2,11 @@ import { useCallback, useRef, useState } from "react";
 import { fetchSightings } from "../api";
 import { aggregateShared, tilesInBounds, type Bounds } from "../domain/shared";
 import type { MapPoint } from "../domain/sightings";
+import type { Kind } from "../domain/types";
+import { ofKind } from "../kinds";
 
 /** みんなの観察（共有された記録）を、地図の表示範囲に合わせて取得する。地図が広すぎるときは取得せず、拡大を案内する */
-export function useSharedSightings() {
+export function useSharedSightings(kind: Kind = "bird") {
   const [points, setPoints] = useState<MapPoint[]>([]);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -22,7 +24,7 @@ export function useSharedSightings() {
     setLoading(true);
     setMessage("");
     try {
-      const items = await fetchSightings(tiles);
+      const items = ofKind(await fetchSightings(tiles), kind);
       if (mine !== token.current) return;
       setPoints(aggregateShared(items));
       setMessage(items.length === 0 ? "この範囲には、まだ共有された観察がありません。" : "");
@@ -33,7 +35,7 @@ export function useSharedSightings() {
     } finally {
       if (mine === token.current) setLoading(false);
     }
-  }, []);
+  }, [kind]);
 
   return { points, message, loading, load };
 }
