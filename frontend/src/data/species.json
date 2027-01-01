@@ -32,7 +32,7 @@
    "ジュクジュク"
   ],
   "note": "市街地で最も身近な小鳥",
-  "source": "出現・季節（留鳥＝通年）を確認: 大田区水生生物調査（令和元年度、多摩川等で確認、留鳥区分） http://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/hogo/suisei-seibutsu_chousa.files/303_mizu-seibutu.pdf。色・大きさ・鳴き声・生息環境は一般的な図鑑知識に基づく暫定値",
+  "source": "出現・季節（留鳥＝通年）を確認: 大田区水生生物調査（令和元年度、多摩川等で確認、留鳥区分） http://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/hogo/suisei-seibutsu_chousa.files/303_mizu-seibutu.pdf。確認: ja.wikipedia「スズメ」の大きさ（全長14-15cm）・色（褐色、喉と眼の周りが黒、胸腹は白とも表現）・環境（都市や農村）・聞きなし（ちゅんちゅん、ジュクジュク）。https://ja.wikipedia.org/w/index.php?oldid=111805664（2027-01-01取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（1年中）・環境（人家周辺、農耕地、川原、公園）・場所（地面、電線、屋根の隙間、街路樹、上空）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。未確認: 場所の「餌台」・色の「灰」（引いた資料に記述が無い）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -87,11 +87,14 @@
   "onomatopoeia": [
    "ギャーギャー",
    "ジュルジュル",
-   "キュルキュル"
+   "キュルキュル",
+   "ギュルギュル",
+   "ミチミチ",
+   "ジャーッ"
   ],
   "note": "群れで行動。くちばしと足がオレンジ",
-  "source": "出現・季節（留鳥＝通年）を確認: 大田区水生生物調査（令和元年度、多摩川等で確認、留鳥区分） http://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/hogo/suisei-seibutsu_chousa.files/303_mizu-seibutu.pdf。色・大きさ・鳴き声・生息環境は一般的な図鑑知識に基づく暫定値",
-  "confidence": "partial",
+  "source": "出現・季節（留鳥＝通年）を確認: 大田区水生生物調査（令和元年度、多摩川等で確認、留鳥区分） http://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/hogo/suisei-seibutsu_chousa.files/303_mizu-seibutu.pdf。確認: ja.wikipedia「ムクドリ」の色（灰色から灰褐色、眼の周りは白、繁殖期の雄の頭は黒）・聞きなし（ギャーギャー、ギュルギュル、ミチミチ）。https://ja.wikipedia.org/w/index.php?oldid=111976830（2027-01-01取得）。確認: キヤノン野鳥写真図鑑「ムクドリ」の大きさ（全長約24cm）・色（くちばしと足はオレンジ色。ja.wikipediaは黄色と書く）・聞きなし（ジャーッ）。https://global.canon/ja/bird-branch/photo-gallery/mukudori/（2027-01-01取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（年間を通して）・環境（市街地、河川、農耕地、公園）・場所（地面、電線、庭の木、屋根の隙間、上空）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "evening"
@@ -144,7 +147,7 @@
    "ピーッ"
   ],
   "note": "波状飛行。大きな声でよく鳴く",
-  "source": "出現・季節（留鳥＝通年）を確認: 大田区水生生物調査（令和元年度、多摩川等で確認、留鳥区分） http://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/hogo/suisei-seibutsu_chousa.files/303_mizu-seibutu.pdf。色・大きさ・鳴き声・生息環境は一般的な図鑑知識に基づく暫定値",
+  "source": "出現・季節（留鳥＝通年）を確認: 大田区水生生物調査（令和元年度、多摩川等で確認、留鳥区分） http://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/hogo/suisei-seibutsu_chousa.files/303_mizu-seibutu.pdf。確認: ja.wikipedia「ヒヨドリ」の大きさ（全長30cmほど）・色（灰色、耳羽は栗色）・環境（森林、里山、公園）・聞きなし（ピィーヨ、ヒィーヨ）。https://ja.wikipedia.org/w/index.php?oldid=111976787（2027-01-01取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（一年を通して）・環境（公園、河川、緑地、住宅地）・場所（樹木の枝、群れの飛翔）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。未確認: 場所の「柵や電線の上」・色の「白」（引いた資料に記述が無い）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -194,10 +197,12 @@
   "onomatopoeia": [
    "ポッポー",
    "クルックー",
-   "クルル"
+   "クルル",
+   "クックー",
+   "ゴロッポ"
   ],
   "note": "首元が緑や紫に光る",
-  "source": "出現・季節（留鳥＝通年）を確認: 環境省・国指定葛西沖三枚洲鳥獣保護区計画書（留鳥区分） https://www.env.go.jp/council/12nature/900432700.pdf。色・大きさ・鳴き声・生息環境は一般的な図鑑知識に基づく暫定値",
+  "source": "出現・季節（留鳥＝通年）を確認: 環境省・国指定葛西沖三枚洲鳥獣保護区計画書（留鳥区分） https://www.env.go.jp/council/12nature/900432700.pdf。確認: ja.wikipedia「カワラバト」の大きさ（全長30-35cm）・色（灰・黒・白など多彩、首は緑や紫に光る）・環境（市街地の寺社・公園・駅）・聞きなし（クックー、ゴロッポ）。https://ja.wikipedia.org/w/index.php?oldid=112241099（2027-01-01取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（繁殖は1年中可能で、普通に見られる）・場所（橋の欄干、建物のベランダ、草地）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。未確認: 場所の「空（飛んでいた）」（引いた資料に記述が無い）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -246,10 +251,11 @@
   "onomatopoeia": [
    "ポッポー",
    "デデッポーポー",
-   "ホーホー"
+   "ホーホー",
+   "デーデーポッポー"
   ],
   "note": "首に縞模様",
-  "source": "出現・季節（留鳥＝通年）を確認: 環境省・国指定葛西沖三枚洲鳥獣保護区計画書（留鳥区分） https://www.env.go.jp/council/12nature/900432700.pdf。色・大きさ・鳴き声・生息環境は一般的な図鑑知識に基づく暫定値",
+  "source": "出現・季節（留鳥＝通年）を確認: 環境省・国指定葛西沖三枚洲鳥獣保護区計画書（留鳥区分） https://www.env.go.jp/council/12nature/900432700.pdf。確認: ja.wikipedia「キジバト」の大きさ（全長約33cm）・色（茶褐色から紫灰色、翼に黒と赤褐色の模様、首に横縞）・環境（明るい森林、都市部）・聞きなし（デーデーポッポー）。https://ja.wikipedia.org/w/index.php?oldid=111386535（2027-01-01取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（一年中）・環境（河川敷、公園、畑地、住宅地）・場所（地面、樹木）・聞きなし（デデッポーポー）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。未確認: 場所の「柵や電線の上」（引いた資料に記述が無い）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -304,7 +310,7 @@
    "ガーガー"
   ],
   "note": "くちばしが太く額が出っ張る。澄んだ声",
-  "source": "出現・季節（留鳥＝通年）を確認: 大田区水生生物調査（令和元年度、多摩川等で確認、留鳥区分） http://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/hogo/suisei-seibutsu_chousa.files/303_mizu-seibutu.pdf。色・大きさ・鳴き声・生息環境は一般的な図鑑知識に基づく暫定値",
+  "source": "出現・季節（留鳥＝通年）を確認: 大田区水生生物調査（令和元年度、多摩川等で確認、留鳥区分） http://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/hogo/suisei-seibutsu_chousa.files/303_mizu-seibutu.pdf。確認: ja.wikipedia「ハシブトガラス」の大きさ（全長57cm）・色（全身黒）・環境（市街地から農村）。https://ja.wikipedia.org/w/index.php?oldid=111805245（2027-01-01取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（通年）・環境（公園、河川敷、住宅街）・場所（高木、中州、飛翔）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。未確認: 場所の「建物や屋根の上」「柵や電線の上」（引いた資料に記述が無い）・聞きなし（資料は、名の由来としての「カァカァ」だけ）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -355,7 +361,7 @@
    "ガラガラ"
   ],
   "note": "地面を歩き回る。濁った声",
-  "source": "出現・季節（留鳥＝通年）を確認: 大田区水生生物調査（令和元年度、多摩川等で確認、留鳥区分） http://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/hogo/suisei-seibutsu_chousa.files/303_mizu-seibutu.pdf。色・大きさ・鳴き声・生息環境は一般的な図鑑知識に基づく暫定値",
+  "source": "出現・季節（留鳥＝通年）を確認: 大田区水生生物調査（令和元年度、多摩川等で確認、留鳥区分） http://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/hogo/suisei-seibutsu_chousa.files/303_mizu-seibutu.pdf。確認: ja.wikipedia「ハシボソガラス」の大きさ（全長50cmほど）・色（全身黒）・環境（河川敷や農耕地）・聞きなし（ガーガー）。https://ja.wikipedia.org/w/index.php?oldid=111777582（2027-01-01取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（1年を通して）・環境（川原、田園的な所、市街地）・場所（地面、樹木、上空）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。未確認: 場所の「柵や電線の上」（引いた資料に記述が無い）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -402,10 +408,12 @@
   "onomatopoeia": [
    "ツーピー",
    "ツツピー",
-   "ジュクジュク"
+   "ジュクジュク",
+   "ツーピツーピ",
+   "ジャージャー"
   ],
   "note": "白い頬と黒いネクタイ模様",
-  "source": "出現・季節（留鳥＝通年）を確認: 大田区水生生物調査（令和元年度、多摩川等で確認、留鳥区分） http://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/hogo/suisei-seibutsu_chousa.files/303_mizu-seibutu.pdf。色・大きさ・鳴き声・生息環境は一般的な図鑑知識に基づく暫定値",
+  "source": "出現・季節（留鳥＝通年）を確認: 大田区水生生物調査（令和元年度、多摩川等で確認、留鳥区分） http://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/hogo/suisei-seibutsu_chousa.files/303_mizu-seibutu.pdf。確認: ja.wikipedia「シジュウカラ」の大きさ（全長約14.5cm）・色（青みがかった灰色、黒い頭、白い頬）・環境（市街地の公園や庭、林）・聞きなし（ツーピツーピ、ジャージャー）。https://ja.wikipedia.org/w/index.php?oldid=111888017（2027-01-01取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（1年を通して）・場所（樹林の枝）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。未確認: 場所の「餌台」・色の「緑」（引いた資料に記述が無い）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -455,7 +463,7 @@
    "チィチィ"
   ],
   "note": "目の周りの白い輪",
-  "source": "確認: ja.wikipedia「メジロ」の全長・色（緑がかった背）・環境（里山や市街地の庭木・街路樹）・聞きなし（チー、チー）。https://ja.wikipedia.org/w/index.php?oldid=111908467（2026-12-23取得）。未確認: 季節（多摩川中流域での見られ方）・大きさの区分（約12cmで、区分1と2の境目）。",
+  "source": "確認: ja.wikipedia「メジロ」の全長・色（緑がかった背）・環境（里山や市街地の庭木・街路樹）・聞きなし（チー、チー）。https://ja.wikipedia.org/w/index.php?oldid=111908467（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（2000年以降は年間を通して）・場所（樹上。花の蜜や実を採食）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。大きさは約12cmで、区分1（約10cm）と2（約14cm）の中間のため、2のまま。未確認: 場所の「餌台」（引いた資料に記述が無い）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -511,8 +519,8 @@
    "ピューイ"
   ],
   "note": "長い青い尾。群れで行動",
-  "source": "確認: ja.wikipedia「オナガ」の大きさ（全長34-39cmで、キジバトより一回り大きい）・色・環境（明るい森林や竹林、近接する市街地）・季節（年間を通じ同じ群れで暮らす）・聞きなし。https://ja.wikipedia.org/w/index.php?oldid=112251309（2026-12-23取得）。未確認: 多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「オナガ」の大きさ（全長34-39cmで、キジバトより一回り大きい）・色・環境（明るい森林や竹林、近接する市街地）・季節（年間を通じ同じ群れで暮らす）・聞きなし。https://ja.wikipedia.org/w/index.php?oldid=112251309（2026-12-23取得）。確認: ja.wikipedia「オナガ」の色の詳細（黒く見える濃紺の頭、喉元は白、胸腹は灰色、翼と尾は青灰色）。https://ja.wikipedia.org/w/index.php?oldid=112251309（2027-01-01取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（1年を通して）・場所（樹上、電線、上空通過）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day"
@@ -551,7 +559,8 @@
   ],
   "seasons": [
    "spring",
-   "summer"
+   "summer",
+   "autumn"
   ],
   "onomatopoeia": [
    "チュビチュビ",
@@ -560,7 +569,7 @@
    "ジュビジュビ"
   ],
   "note": "深く切れ込んだ尾。空中で飛びながら採食",
-  "source": "確認: ja.wikipedia「ツバメ」の色（青みがかった黒・白い腹・赤い顔）・季節（夏鳥。春から秋に日本で過ごす）・環境（人里近くに巣を作る）。https://ja.wikipedia.org/w/index.php?oldid=110925301（2026-12-23取得）。未確認: 大きさの数値・聞きなし・秋の扱い（渡去の時期）。",
+  "source": "確認: ja.wikipedia「ツバメ」の色（青みがかった黒・白い腹・赤い顔）・季節（夏鳥。春から秋に日本で過ごす）・環境（人里近くに巣を作る）。https://ja.wikipedia.org/w/index.php?oldid=110925301（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（3月中旬頃に渡来し、9、10月頃に去る。秋を追加）・場所（人家の巣、上空）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: キヤノン野鳥写真図鑑「ツバメ」の大きさ（全長約17cm）。https://global.canon/ja/bird-branch/photo-gallery/tsubame/（2027-01-01取得）。未確認: 聞きなし（引いた資料に文字の表記が無い）・場所の「柵や電線の上」。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -608,8 +617,8 @@
    "ケケケケケ"
   ],
   "note": "オスは青とオレンジ。高い所でさえずる",
-  "source": "確認: ja.wikipedia「イソヒヨドリ」の大きさ（全長23cmで、ヒヨドリより少し小さい）・色（雄は暗青と赤褐色、雌は茶褐色）・環境と場所（住宅地・ビル・電線・屋上）・聞きなし（警戒時のケケケケケ）。https://ja.wikipedia.org/w/index.php?oldid=111714317（2026-12-23取得）。未確認: 季節（通年かどうか）。かつての主な生息地の海岸は、環境の選択肢に無い。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「イソヒヨドリ」の大きさ（全長23cmで、ヒヨドリより少し小さい）・色（雄は暗青と赤褐色、雌は茶褐色）・環境と場所（住宅地・ビル・電線・屋上）・聞きなし（警戒時のケケケケケ）。https://ja.wikipedia.org/w/index.php?oldid=111714317（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（2007年以降は毎年、1年を通して）・場所（橋の欄干、鉄橋、屋根、アンテナ）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。かつての主な生息地の海岸は、環境の選択肢に無い。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -659,8 +668,8 @@
    "チュチン"
   ],
   "note": "地面を歩き、尾を上下に振る",
-  "source": "確認: ja.wikipedia「ハクセキレイ」の大きさ（全長21cm）・色・環境（水辺・畑・市街地）・季節（留鳥または漂鳥）・聞きなし（チュチン、チチッ）。https://ja.wikipedia.org/w/index.php?oldid=112107289（2026-12-23取得）。未確認: 多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「ハクセキレイ」の大きさ（全長21cm）・色・環境（水辺・畑・市街地）・季節（留鳥または漂鳥）・聞きなし（チュチン、チチッ）。https://ja.wikipedia.org/w/index.php?oldid=112107289（2026-12-23取得）。確認: ja.wikipedia「ハクセキレイ」の色（冬羽の灰色）。https://ja.wikipedia.org/w/index.php?oldid=112107289（2027-01-01取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（多摩川では年中。夏は少ない）・場所（川原、中州の水際）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -712,7 +721,7 @@
    "ジュビッ"
   ],
   "note": "背中が黒い。尾を上下に振る",
-  "source": "確認: ja.wikipedia「セグロセキレイ」の大きさ（全長20-22cmで、ハクセキレイと同大）・色・季節（留鳥または漂鳥）・環境（水辺）・聞きなし（ジュビッ）。https://ja.wikipedia.org/w/index.php?oldid=106395425（2026-12-23取得）。未確認: 環境の「草地・農地」（資料では、畑など乾いた場所での採食は少ない）。",
+  "source": "確認: ja.wikipedia「セグロセキレイ」の大きさ（全長20-22cmで、ハクセキレイと同大）・色・季節（留鳥または漂鳥）・環境（水辺）・聞きなし（ジュビッ）。https://ja.wikipedia.org/w/index.php?oldid=106395425（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（1年を通して）・場所（河川の水際、中州）・聞きなし（ジジッ）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。未確認: 環境の「草地・農地」（目録も、生息地は河川の水際に限られると書く。値は残す）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -764,8 +773,8 @@
    "ツツ"
   ],
   "note": "腹が黄色。水辺の石の上",
-  "source": "確認: ja.wikipedia「キセキレイ」の色（背は灰色、腹は黄色）・環境（渓流・湖沼・水田脇）・季節（冬は暖地や都市近郊へ移る）。https://ja.wikipedia.org/w/index.php?oldid=111706718（2026-12-23取得）。未確認: 大きさの数値・聞きなし。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「キセキレイ」の色（背は灰色、腹は黄色）・環境（渓流・湖沼・水田脇）・季節（冬は暖地や都市近郊へ移る）。https://ja.wikipedia.org/w/index.php?oldid=111706718（2026-12-23取得）。確認: キヤノン野鳥写真図鑑「キセキレイ」の大きさ（全長約20cm）・聞きなし（チチン、チチチチ）。https://global.canon/ja/bird-branch/photo-gallery/kisekirei/（2027-01-01取得）。確認: ja.wikipedia「キセキレイ」の色（喉は夏羽で黒、眉斑と翼の縁は白）。https://ja.wikipedia.org/w/index.php?oldid=111706718（2027-01-01取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（9～10月に飛来し3～4月に去るが、夏も観察される）・場所（水辺）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -819,7 +828,7 @@
    "チョンチョンジューイン"
   ],
   "note": "翼の黄色い帯が目立つ",
-  "source": "確認: ja.wikipedia「カワラヒワ」の大きさ（約14cmで、スズメよりやや小さい）・色（黄褐色、翼に黄色）・環境（低山から低地の森林、市街地の公園や川原）・聞きなし。https://ja.wikipedia.org/w/index.php?oldid=111732771（2026-12-23取得）。未確認: 季節（通年かどうか）。",
+  "source": "確認: ja.wikipedia「カワラヒワ」の大きさ（約14cmで、スズメよりやや小さい）・色（黄褐色、翼に黄色）・環境（低山から低地の森林、市街地の公園や川原）・聞きなし。https://ja.wikipedia.org/w/index.php?oldid=111732771（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（一年中）・場所（樹上、草地）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。未確認: 場所の「柵や電線の上」（引いた資料に記述が無い）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -858,17 +867,19 @@
    "ground"
   ],
   "seasons": [
+   "spring",
    "autumn",
    "winter"
   ],
   "onomatopoeia": [
    "クワッ",
    "キュッキュッ",
-   "ククッ"
+   "ククッ",
+   "キュッキュー"
   ],
   "note": "地面で立ち止まっては歩く",
-  "source": "確認: ja.wikipedia「ツグミ」の大きさ（全長24cm）・色（褐色）・季節（冬鳥）。https://ja.wikipedia.org/w/index.php?oldid=111099725（2026-12-23取得）。未確認: 環境・場所・聞きなし、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「ツグミ」の大きさ（全長24cm）・色（褐色）・季節（冬鳥）。https://ja.wikipedia.org/w/index.php?oldid=111099725（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（11月頃に渡来し、4月頃に去る。春を追加）・環境（河川敷、公園、畑地、民家周辺）・場所（地上）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: キヤノン野鳥写真図鑑「ツグミ」の大きさ（全長約24cm）・聞きなし（キュッキュー）。https://global.canon/ja/bird-branch/photo-gallery/tsugumi/（2027-01-01取得）。確認: ja.wikipedia「ツグミ」の色（褐色、赤褐色の羽縁、胸腹の白い羽縁）。https://ja.wikipedia.org/w/index.php?oldid=111099725（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -917,8 +928,8 @@
    "ギチギチ"
   ],
   "note": "高い所から獲物を見張る。目に黒い帯",
-  "source": "確認: ja.wikipedia「モズ」の大きさ（スズメより若干大きい）・色（褐色で黒い過眼線）・季節（周年生息する留鳥。北部や山地の個体は秋に南下）・環境（開けた森林や林縁、河畔林、農耕地）。https://ja.wikipedia.org/w/index.php?oldid=111508343（2026-12-23取得）。未確認: 環境の「住宅街・市街地」・場所・聞きなし、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「モズ」の大きさ（スズメより若干大きい）・色（褐色で黒い過眼線）・季節（周年生息する留鳥。北部や山地の個体は秋に南下）・環境（開けた森林や林縁、河畔林、農耕地）。https://ja.wikipedia.org/w/index.php?oldid=111508343（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（繁殖する。観察は9～3月に多い）・環境（河川、住宅地、公園、畑）・場所（杭、樹木）・聞きなし（キィーキィー、キチキチキチ）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: キヤノン野鳥写真図鑑「モズ」の大きさ（全長約20cm）・聞きなし（ギチギチギチ）。https://global.canon/ja/bird-branch/photo-gallery/mozu/（2027-01-01取得）。確認: ja.wikipedia「モズ」の色（灰色の背、黒い風切、白い喉、赤褐色の頭）。https://ja.wikipedia.org/w/index.php?oldid=111508343（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -972,7 +983,7 @@
    "ピリチュリチュー"
   ],
   "note": "頭に白黒の模様",
-  "source": "確認: ja.wikipedia「ホオジロ」の大きさ（全長17cm）・色（褐色、白い頬、雄は黒い過眼線）・季節（本州以南は留鳥）・環境（森林周辺、農耕地、草原、河原）・聞きなし（ピッピチュ・ピーチュー・ピリチュリチュー）。https://ja.wikipedia.org/w/index.php?oldid=110594414（2026-12-23取得）。未確認: 場所・色の「灰」、多摩川中流域での見られ方。",
+  "source": "確認: ja.wikipedia「ホオジロ」の大きさ（全長17cm）・色（褐色、白い頬、雄は黒い過眼線）・季節（本州以南は留鳥）・環境（森林周辺、農耕地、草原、河原）・聞きなし（ピッピチュ・ピーチュー・ピリチュリチュー）。https://ja.wikipedia.org/w/index.php?oldid=110594414（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（一年中。夏は少数）・場所（草地、藪、地上）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。未確認: 色の「灰」（引いた資料に記述が無い）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -1013,6 +1024,7 @@
    "grass"
   ],
   "seasons": [
+   "spring",
    "autumn",
    "winter"
   ],
@@ -1022,8 +1034,8 @@
    "ツツ"
   ],
   "note": "草むらの地面で採食",
-  "source": "確認: ja.wikipedia「アオジ」の色（下面は黄色、頭は緑がかった暗灰色、雌は緑褐色）・環境（開けた森林や林縁、非繁殖期は藪地）。https://ja.wikipedia.org/w/index.php?oldid=112238493（2026-12-23取得）。未確認: 季節・大きさ・場所・聞きなし、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「アオジ」の色（下面は黄色、頭は緑がかった暗灰色、雌は緑褐色）・環境（開けた森林や林縁、非繁殖期は藪地）。https://ja.wikipedia.org/w/index.php?oldid=112238493（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（10月下旬～11月に飛来し、4月中旬～5月初旬に去る。春を追加）・場所（草地の地面、藪）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: キヤノン野鳥写真図鑑「アオジ」の大きさ（全長約16cm）・聞きなし（チッ、チッ）。https://global.canon/ja/bird-branch/photo-gallery/aoji/（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -1073,7 +1085,7 @@
    "キッキッ"
   ],
   "note": "翼の白い斑点。尾を震わせる",
-  "source": "確認: ja.wikipedia「ジョウビタキ」の大きさ（体長13.5-15.5cmで、スズメよりわずかに小さい）・色（雄は頭上が白、胸腹と尾が橙色）・季節（冬鳥）・環境（明るく開けた林、人里や都市部の公園）・聞きなし（ヒッ、キッ、カッ）。https://ja.wikipedia.org/w/index.php?oldid=111973125（2026-12-23取得）。未確認: 場所（電線・木・地面）、多摩川中流域での見られ方。",
+  "source": "確認: ja.wikipedia「ジョウビタキ」の大きさ（体長13.5-15.5cmで、スズメよりわずかに小さい）・色（雄は頭上が白、胸腹と尾が橙色）・季節（冬鳥）・環境（明るく開けた林、人里や都市部の公園）・聞きなし（ヒッ、キッ、カッ）。https://ja.wikipedia.org/w/index.php?oldid=111973125（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（10月頃に渡来し、3月頃に去る）・場所（アンテナ、電線、植込み、草地の地上）・聞きなし（ヒッヒッ、カッカッカッ）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。未確認: 色の「灰」（ja.wikipediaは雄の頭上を白と書き、灰色の記述が無い）。春は3月だけのため、季節に足していない。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -1121,7 +1133,7 @@
    "チャッチャッ"
   ],
   "note": "声はよく聞くが姿は藪の中でほぼ見えない",
-  "source": "確認: ja.wikipedia「ウグイス」の色（背はオリーブ褐色）・季節（漂鳥または留鳥）・環境（藪や笹の多い林下）・聞きなし（ホーホケキョ、ケキョケキョ、チャッチャッ）。https://ja.wikipedia.org/w/index.php?oldid=111908545（2026-12-23取得）。未確認: 大きさの区分（オス16cm・メス14cmで、区分2と3の境目）・場所、多摩川中流域での見られ方。",
+  "source": "確認: ja.wikipedia「ウグイス」の色（背はオリーブ褐色）・季節（漂鳥または留鳥）・環境（藪や笹の多い林下）・聞きなし（ホーホケキョ、ケキョケキョ、チャッチャッ）。https://ja.wikipedia.org/w/index.php?oldid=111908545（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（1年中）・場所（藪、樹木の枝）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: キヤノン野鳥写真図鑑「ウグイス」の大きさ（全長約14～15.5cm）。https://global.canon/ja/bird-branch/photo-gallery/uguisu/（2027-01-01取得）。大きさは、雄16cm・雌14cmで区分2と3の境目。雄に合う3のまま。未確認: 色の「灰」（引いた資料は、腹面を白と書く）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -1167,8 +1179,8 @@
    "ケケシ"
   ],
   "note": "ヨシ原で大きな声でさえずる",
-  "source": "確認: ja.wikipedia「オオヨシキリ」の大きさ（全長17-19cm）・色（オリーブ褐色、バフ白の眉斑）・環境（ヨシ原）。https://ja.wikipedia.org/w/index.php?oldid=110561225（2026-12-23取得）。未確認: 季節（夏鳥かどうか）・場所・聞きなし、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「オオヨシキリ」の大きさ（全長17-19cm）・色（オリーブ褐色、バフ白の眉斑）・環境（ヨシ原）。https://ja.wikipedia.org/w/index.php?oldid=110561225（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（4月下旬に渡来し、9月頃までに去る）・場所（ヨシ原）・聞きなし（ギョシ、ギョシ）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day"
@@ -1218,7 +1230,7 @@
    "グワグワ"
   ],
   "note": "くちばしの先が黄色い",
-  "source": "確認: ja.wikipedia「カルガモ」の大きさ（全長51.5-64.5cm）・色（黒褐色）・季節（周年生息する留鳥）・環境（河川・湖沼・湿地・干潟・水田）。https://ja.wikipedia.org/w/index.php?oldid=111955358（2026-12-23取得）。未確認: 場所・聞きなし、多摩川中流域での見られ方。",
+  "source": "確認: ja.wikipedia「カルガモ」の大きさ（全長51.5-64.5cm）・色（黒褐色）・季節（周年生息する留鳥）・環境（河川・湖沼・湿地・干潟・水田）。https://ja.wikipedia.org/w/index.php?oldid=111955358（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（通年）・場所（河川の水面、中州、岸）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: キヤノン野鳥写真図鑑「カルガモ」の大きさ（全長約61cm）・声（成鳥はアヒルに似たしわがれ声）。https://global.canon/ja/bird-branch/photo-gallery/karugamo/（2027-01-01取得）。未確認: 聞きなし（引いた資料は声の説明だけで、文字の表記が無い）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -1260,17 +1272,19 @@
    "water"
   ],
   "seasons": [
+   "spring",
    "autumn",
    "winter"
   ],
   "onomatopoeia": [
    "ガーガー",
    "グェッ",
-   "グワッ"
+   "グワッ",
+   "グェッグェッ"
   ],
   "note": "オスは頭が緑色",
-  "source": "確認: ja.wikipedia「マガモ」の色（雄は緑の頭・栗色の胸・灰褐色の背、雌は褐色）・季節（冬鳥。9月ごろ飛来し、4月ごろ去る）・環境（湖沼、池、湿地の周辺）。https://ja.wikipedia.org/w/index.php?oldid=111805096（2026-12-23取得）。未確認: 大きさ・聞きなし・場所、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「マガモ」の色（雄は緑の頭・栗色の胸・灰褐色の背、雌は褐色）・季節（冬鳥。9月ごろ飛来し、4月ごろ去る）・環境（湖沼、池、湿地の周辺）。https://ja.wikipedia.org/w/index.php?oldid=111805096（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（10～11月頃に渡来し、3月中旬～4月中旬頃に去る。春を追加）・場所（水面）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: キヤノン野鳥写真図鑑「マガモ」の大きさ（全長約59cm）・聞きなし（グェッグェッ）。https://global.canon/ja/bird-branch/photo-gallery/magamo/（2027-01-01取得）。確認: ja.wikipedia「マガモ」の色（首の白い輪）。https://ja.wikipedia.org/w/index.php?oldid=111805096（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -1306,6 +1320,7 @@
    "water"
   ],
   "seasons": [
+   "spring",
    "autumn",
    "winter"
   ],
@@ -1317,7 +1332,7 @@
    "クゥェックゥェッ"
   ],
   "note": "小型のカモ",
-  "source": "確認: ja.wikipedia「コガモ」の季節（冬鳥）・環境（湖沼、池、河川、干潟）・聞きなし（雄はピリピリッ、雌はクゥェックゥェッ）。https://ja.wikipedia.org/w/index.php?oldid=109535091（2026-12-23取得）。未確認: 大きさ・色・場所、多摩川中流域での見られ方。",
+  "source": "確認: ja.wikipedia「コガモ」の季節（冬鳥）・環境（湖沼、池、河川、干潟）・聞きなし（雄はピリピリッ、雌はクゥェックゥェッ）。https://ja.wikipedia.org/w/index.php?oldid=109535091（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（9月頃に渡来し、5月中旬頃に去る。春を追加）・場所（水面、川岸の浅瀬）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: キヤノン野鳥写真図鑑「コガモ」の大きさ（全長約37.5cm）。https://global.canon/ja/bird-branch/photo-gallery/kogamo/（2027-01-01取得）。確認: ja.wikipedia「コガモ」の色（雄の栗色の頭と暗緑色、雌の褐色）。https://ja.wikipedia.org/w/index.php?oldid=109535091（2027-01-01取得）。未確認: 色の「灰」「白」（引いた資料に記述が無い）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -1357,6 +1372,7 @@
    "ground"
   ],
   "seasons": [
+   "spring",
    "autumn",
    "winter"
   ],
@@ -1367,8 +1383,8 @@
    "ガァー"
   ],
   "note": "オスは頭が赤茶色で額が黄白色",
-  "source": "確認: ja.wikipedia「ヒドリガモ」の大きさ（全長は雄が約53cm、雌が約43cm）・色（雄は茶褐色の顔と灰色の背、雌は赤褐色）・季節（冬鳥）・環境（湖沼、池、河川、河口、海岸、干潟）・聞きなし（雄はピュー、雌はガァー）。https://ja.wikipedia.org/w/index.php?oldid=109804675（2026-12-23取得）。未確認: 環境の「草地・農地」（資料は、岸や中洲に上がって植物を食べると書く）・場所、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「ヒドリガモ」の大きさ（全長は雄が約53cm、雌が約43cm）・色（雄は茶褐色の顔と灰色の背、雌は赤褐色）・季節（冬鳥）・環境（湖沼、池、河川、河口、海岸、干潟）・聞きなし（雄はピュー、雌はガァー）。https://ja.wikipedia.org/w/index.php?oldid=109804675（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（10月頃から渡来し、4月中旬～5月上旬に去る。春を追加）・環境（河川敷の草地に上がって青草を採食）・場所（水面、草地）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: ja.wikipedia「ヒドリガモ」の色（灰色の背、白い腹、黒い下尾筒）。https://ja.wikipedia.org/w/index.php?oldid=109804675（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -1423,8 +1439,8 @@
    "グワワワ"
   ],
   "note": "潜水して魚を捕る。翼を広げて乾かす",
-  "source": "確認: ja.wikipedia「カワウ」の大きさ（全長約82cm）・色（ほぼ全身が黒色で、背や翼に褐色み）・季節（留鳥または漂鳥）・環境（河川や湖沼）・聞きなし（グルルルル、グワワワ、グワッ）。https://ja.wikipedia.org/w/index.php?oldid=109092203（2026-12-23取得）。未確認: 場所、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「カワウ」の大きさ（全長約82cm）・色（ほぼ全身が黒色で、背や翼に褐色み）・季節（留鳥または漂鳥）・環境（河川や湖沼）・聞きなし（グルルルル、グワワワ、グワッ）。https://ja.wikipedia.org/w/index.php?oldid=109092203（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（一年中）・場所（中州、浅瀬、樹上、上空）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: ja.wikipedia「カワウ」の色（繁殖期の頭と腰の白）。https://ja.wikipedia.org/w/index.php?oldid=109092203（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -1475,8 +1491,8 @@
    "グワーア"
   ],
   "note": "長い首。浅瀬で動かず待つ",
-  "source": "確認: ja.wikipedia「アオサギ」の大きさ（全長88-98cm）・色（体上面は青灰色、下面は白、黒い縦縞）・季節（本州・四国では周年生息する留鳥）・環境（河川・湖沼・湿原・干潟・水田）・聞きなし（グァン、グワーア、ゴアーッ）。https://ja.wikipedia.org/w/index.php?oldid=111997466（2026-12-23取得）。未確認: 場所、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「アオサギ」の大きさ（全長88-98cm）・色（体上面は青灰色、下面は白、黒い縦縞）・季節（本州・四国では周年生息する留鳥）・環境（河川・湖沼・湿原・干潟・水田）・聞きなし（グァン、グワーア、ゴアーッ）。https://ja.wikipedia.org/w/index.php?oldid=111997466（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（一年中）・場所（浅瀬、中州、上空）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -1529,8 +1545,8 @@
    "ガァァァ"
   ],
   "note": "大型の白いサギ",
-  "source": "確認: ja.wikipedia「ダイサギ」の大きさ（体長90cmほど）・色（全身が白色）・季節（亜種ダイサギは冬鳥、亜種チュウダイサギは夏鳥で、ほぼ一年中見られる）・環境（水田や川、湖沼）・聞きなし（ゴァー、ガァァァ、ガガガ）。https://ja.wikipedia.org/w/index.php?oldid=108877852（2026-12-23取得）。未確認: 場所、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「ダイサギ」の大きさ（体長90cmほど）・色（全身が白色）・季節（亜種ダイサギは冬鳥、亜種チュウダイサギは夏鳥で、ほぼ一年中見られる）・環境（水田や川、湖沼）・聞きなし（ゴァー、ガァァァ、ガガガ）。https://ja.wikipedia.org/w/index.php?oldid=108877852（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（一年中。春から夏は少ない）・場所（早瀬、水際、上空通過）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -1579,8 +1595,8 @@
    "ガォ"
   ],
   "note": "足の指が黄色い白いサギ",
-  "source": "確認: ja.wikipedia「コサギ」の大きさ（全長55-65cm）・色（全体が白色）・季節（日本では留鳥）・環境（湖、川辺、池、沼地、水田）・聞きなし（ギャウ、ガァー、ガォ）。https://ja.wikipedia.org/w/index.php?oldid=106887143（2026-12-23取得）。未確認: 色の「黒・黄」（嘴や足）・場所、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「コサギ」の大きさ（全長55-65cm）・色（全体が白色）・季節（日本では留鳥）・環境（湖、川辺、池、沼地、水田）・聞きなし（ギャウ、ガァー、ガォ）。https://ja.wikipedia.org/w/index.php?oldid=106887143（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（一年中）・場所（川の浅瀬）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: ja.wikipedia「コサギ」の色（くちばしと脚は黒、足は黄色）。https://ja.wikipedia.org/w/index.php?oldid=106887143（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -1624,10 +1640,12 @@
   "onomatopoeia": [
    "キョッ",
    "クワッ",
-   "ピョッ"
+   "ピョッ",
+   "キョン",
+   "キュッキュー"
   ],
   "note": "黒い体に白い額",
-  "source": "確認: ja.wikipedia「オオバン」の大きさ（全長32-39cm）・色（黒い羽毛、灰黒色の胴体、次列風切の先端は白）・季節（冬鳥もしくは留鳥）・環境（湖沼、湿原、水田）。https://ja.wikipedia.org/w/index.php?oldid=109804627（2026-12-23取得）。未確認: 聞きなし・場所、多摩川中流域での見られ方。",
+  "source": "確認: ja.wikipedia「オオバン」の大きさ（全長32-39cm）・色（黒い羽毛、灰黒色の胴体、次列風切の先端は白）・季節（冬鳥もしくは留鳥）・環境（湖沼、湿原、水田）。https://ja.wikipedia.org/w/index.php?oldid=109804627（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（9月下旬～12月に飛来し、3～5月頃に去る）・場所（水面）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: キヤノン野鳥写真図鑑「オオバン」の大きさ（全長約39cm）・季節（各地の湖沼で一年中）・聞きなし（キョン、キョン、キュッキュー）。https://global.canon/ja/bird-branch/photo-gallery/oban/（2027-01-01取得）。未確認: 多摩川中流域の夏（上の目録は秋から春とする。大田区の下流の調査は留鳥とする http://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/hogo/suisei-seibutsu_chousa.files/303_mizu-seibutu.pdf 。食い違うため、値は残す）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -1674,7 +1692,7 @@
    "ピッ"
   ],
   "note": "小さく、よく潜る",
-  "source": "確認: ja.wikipedia「カイツブリ」の大きさ（全長約26cm）・季節（本州中部以南では留鳥として周年生息）・環境（流れの緩やかな河川、湖沼、湿原）・聞きなし（キリッキリッ、キリリリ、ピッ）。https://ja.wikipedia.org/w/index.php?oldid=111959882（2026-12-23取得）。未確認: 色・場所、多摩川中流域での見られ方。",
+  "source": "確認: ja.wikipedia「カイツブリ」の大きさ（全長約26cm）・季節（本州中部以南では留鳥として周年生息）・環境（流れの緩やかな河川、湖沼、湿原）・聞きなし（キリッキリッ、キリリリ、ピッ）。https://ja.wikipedia.org/w/index.php?oldid=111959882（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（9月～翌4月頃。夏はまれ）・場所（水面）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: ja.wikipedia「カイツブリ」の色（暗褐色の体、黒や暗灰色のくちばし）。https://ja.wikipedia.org/w/index.php?oldid=111959882（2027-01-01取得）。未確認: 色の「白」（引いた資料に記述が無い）。夏はまれだが、値は残す。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -1712,6 +1730,7 @@
    "sky"
   ],
   "seasons": [
+   "spring",
    "autumn",
    "winter"
   ],
@@ -1721,7 +1740,7 @@
    "キーキー"
   ],
   "note": "赤いくちばしと足",
-  "source": "確認: ja.wikipedia「ユリカモメ」の大きさ（全長約40cm）・色（冬羽は頭が白く、夏羽は頭が黒褐色。足とくちばしは赤）・季節（冬鳥）・環境（海岸、河川、沼地、湖沼）。https://ja.wikipedia.org/w/index.php?oldid=110434897（2026-12-23取得）。未確認: 聞きなし・場所、多摩川中流域での見られ方。",
+  "source": "確認: ja.wikipedia「ユリカモメ」の大きさ（全長約40cm）・色（冬羽は頭が白く、夏羽は頭が黒褐色。足とくちばしは赤）・季節（冬鳥）・環境（海岸、河川、沼地、湖沼）。https://ja.wikipedia.org/w/index.php?oldid=110434897（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（10月頃に渡来し、4月頃に去る。春を追加）・場所（水面、中州、川原、上空）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: キヤノン野鳥写真図鑑「ユリカモメ」の大きさ（全長約41cm）・色（赤いくちばしと足、夏羽の黒い頭）・声（成鳥はしわがれた声、若鳥はミー）。https://global.canon/ja/bird-branch/photo-gallery/yurikamome/（2027-01-01取得）。未確認: 聞きなし（成鳥の声の文字表記が無い）・色の「灰」。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -1766,11 +1785,12 @@
   "onomatopoeia": [
    "チーリーリー",
    "ピーピー",
-   "ツィリリ"
+   "ツィリリ",
+   "ピョー"
   ],
   "note": "尾を上下に振りながら水辺を歩く",
-  "source": "確認: ja.wikipedia「イソシギ」の大きさ（全長20cm）・色（上面は灰褐色、下面は白）・季節（九州以北で周年生息する留鳥。本州中部以北では夏鳥）・環境（河川、湖沼、水田）。https://ja.wikipedia.org/w/index.php?oldid=110448816（2026-12-23取得）。未確認: 聞きなし・場所、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「イソシギ」の大きさ（全長20cm）・色（上面は灰褐色、下面は白）・季節（九州以北で周年生息する留鳥。本州中部以北では夏鳥）・環境（河川、湖沼、水田）。https://ja.wikipedia.org/w/index.php?oldid=110448816（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（年中）・場所（中州の砂礫地、水際）・聞きなし（ピョー、ツィリーリー）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -1821,8 +1841,8 @@
    "チーッ"
   ],
   "note": "青く光る背中。水面へ飛び込む",
-  "source": "確認: ja.wikipedia「カワセミ」の大きさ（全長17cmほど）・色（背中と翼は青、腹はオレンジ）・環境（清流や、都市近郊の小川）・聞きなし（チーッ）。https://ja.wikipedia.org/w/index.php?oldid=112112960（2026-12-23取得）。未確認: 季節・環境の「森・林・公園」・場所、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「カワセミ」の大きさ（全長17cmほど）・色（背中と翼は青、腹はオレンジ）・環境（清流や、都市近郊の小川）・聞きなし（チーッ）。https://ja.wikipedia.org/w/index.php?oldid=112112960（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（一年を通して）・環境（砧公園など、水辺のある公園）・場所（枝、石の上、水面）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: ja.wikipedia「カワセミ」の色（白い喉）。https://ja.wikipedia.org/w/index.php?oldid=112112960（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -1865,11 +1885,13 @@
   "onomatopoeia": [
    "ピオ",
    "ピオピオ",
-   "ピョ"
+   "ピョ",
+   "ピィピョ",
+   "ピッピッピッ"
   ],
   "note": "目の周りの黄色い輪。河原の砂礫地",
-  "source": "確認: ja.wikipedia「コチドリ」の大きさ（全長約16cm）・色（背面は灰褐色、腹面は白）・環境（海岸、河川の中流域、湖、池、沼、水田、畑）。https://ja.wikipedia.org/w/index.php?oldid=111955438（2026-12-23取得）。未確認: 季節・聞きなし・場所・色の「黒」、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「コチドリ」の大きさ（全長約16cm）・色（背面は灰褐色、腹面は白）・環境（海岸、河川の中流域、湖、池、沼、水田、畑）。https://ja.wikipedia.org/w/index.php?oldid=111955438（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（3月頃に渡来し、8～9月頃に去る）・場所（中州の砂礫地、浅瀬）・聞きなし（ピッピッピッ）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: ja.wikipedia「コチドリ」の色（黒い過眼線と首の帯）・聞きなし（ピィ、ピィピョ）。https://ja.wikipedia.org/w/index.php?oldid=111955438（2027-01-01取得）。秋は去る時期だけのため、季節に足していない。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day",
@@ -1920,8 +1942,8 @@
    "ピーヒョロヒョロ"
   ],
   "note": "輪を描いて高く舞う",
-  "source": "確認: ja.wikipedia「トビ」の大きさ（全長はオスが約59cm、メスが約69cm）・色（褐色と白のまだら模様）・季節（日本では留鳥）・環境（高山から海岸線、農地、都市部。漁港の周辺に多い）・聞きなし（ピーヒョロロロロ）。https://ja.wikipedia.org/w/index.php?oldid=111121891（2026-12-23取得）。未確認: 場所、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「トビ」の大きさ（全長はオスが約59cm、メスが約69cm）・色（褐色と白のまだら模様）・季節（日本では留鳥）・環境（高山から海岸線、農地、都市部。漁港の周辺に多い）・聞きなし（ピーヒョロロロロ）。https://ja.wikipedia.org/w/index.php?oldid=111121891（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（一年中。夏は少ない）・場所（大木の枝、川岸、上空）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "day"
   ],
@@ -1968,8 +1990,8 @@
    "ピョピョ"
   ],
   "note": "水面へダイブして魚を捕る",
-  "source": "確認: ja.wikipedia「ミサゴ」の大きさ（全長54-64cm）・色（背と翼の上面は黒褐色、腹と翼の下面は白）・季節（留鳥として全国に分布。北日本は冬に少なく、北海道では夏鳥）・環境（海岸、内陸の湖沼、広い河川、河口）。https://ja.wikipedia.org/w/index.php?oldid=111681379（2026-12-23取得）。未確認: 聞きなし・場所、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「ミサゴ」の大きさ（全長54-64cm）・色（背と翼の上面は黒褐色、腹と翼の下面は白）・季節（留鳥として全国に分布。北日本は冬に少なく、北海道では夏鳥）・環境（海岸、内陸の湖沼、広い河川、河口）。https://ja.wikipedia.org/w/index.php?oldid=111681379（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（ほぼ1年中。夏は少ない）・場所（川面、上空）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: キヤノン野鳥写真図鑑「ミサゴ」の大きさ（全長約58～60cm）・聞きなし（ピョッ、ピョッ）。https://global.canon/ja/bird-branch/photo-gallery/misago/（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "day"
   ],
@@ -2013,7 +2035,7 @@
    "キィキィキィキィ"
   ],
   "note": "空中で停止（ホバリング）する",
-  "source": "確認: ja.wikipedia「チョウゲンボウ」の大きさ（全長は雄が約33cm、雌が約39cm）・色（体上面は赤褐色で黒斑。雄の頭と尾は青灰色）・季節（本州の北部から中部で繁殖。冬は残る個体と暖地へ移る個体がいて、冬鳥としても全国に渡来）・環境（農耕地、原野、川原、干拓地、丘陵地帯）・聞きなし（キィキィキィキィ）。https://ja.wikipedia.org/w/index.php?oldid=111452117（2026-12-23取得）。未確認: 環境の「住宅街・市街地」・場所、多摩川中流域での見られ方。",
+  "source": "確認: ja.wikipedia「チョウゲンボウ」の大きさ（全長は雄が約33cm、雌が約39cm）・色（体上面は赤褐色で黒斑。雄の頭と尾は青灰色）・季節（本州の北部から中部で繁殖。冬は残る個体と暖地へ移る個体がいて、冬鳥としても全国に渡来）・環境（農耕地、原野、川原、干拓地、丘陵地帯）・聞きなし（キィキィキィキィ）。https://ja.wikipedia.org/w/index.php?oldid=111452117（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（1996年頃から1年を通して）・環境（公園や住宅地でも観察）・場所（電線、ポール、アンテナ、上空）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。未確認: 色の「白」（引いた資料に記述が無い）。",
   "confidence": "partial",
   "times": [
    "day"
@@ -2060,16 +2082,18 @@
   "onomatopoeia": [
    "ケッケッ",
    "ケンケン",
-   "キッキッ"
+   "キッキッ",
+   "ピャーウ"
   ],
   "note": "大型の猛禽。森の中を素早く飛ぶ",
-  "source": "確認: ja.wikipedia「オオタカ」の大きさ（雄の全長約50cm、雌は約56.5cm）・季節（留鳥として九州以北に分布。一部は越冬のため南下）・環境（平地から山岳地帯の里山）。https://ja.wikipedia.org/w/index.php?oldid=111655001（2026-12-23取得）。未確認: 色・聞きなし・場所・環境の「住宅街・市街地」（資料は、明治神宮や皇居など、都市部にも定着すると書く）、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「オオタカ」の大きさ（雄の全長約50cm、雌は約56.5cm）・季節（留鳥として九州以北に分布。一部は越冬のため南下）・環境（平地から山岳地帯の里山）。https://ja.wikipedia.org/w/index.php?oldid=111655001（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（一年中。夏は少ない）・環境（砧公園などの公園。多摩川の中州で繁殖）・場所（樹木、上空）・聞きなし（キッキッ）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: キヤノン野鳥写真図鑑「オオタカ」の大きさ（全長約50～57cm）・色（上面は灰色、下面は白地に横斑、幼鳥は褐色）・環境（東京近辺の都市部でも繁殖。住宅街・市街地を追加）・聞きなし（ケッケッケッ、ピャーウ）。https://global.canon/ja/bird-branch/photo-gallery/ootaka/（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day"
   ],
   "habitats": [
+   "urban",
    "woodland"
   ],
   "abundance": "rare",
@@ -2112,7 +2136,7 @@
    "ケケ"
   ],
   "note": "緑色で長い尾。群れで大きな声",
-  "source": "確認: ja.wikipedia「ワカケホンセイインコ」（日本で野生化している亜種のページ。日本語版に「ホンセイインコ」のページは無い）の環境（大木や街路樹に集団ねぐらをとる。都市部で野生化し定着）。https://ja.wikipedia.org/w/index.php?oldid=110059928（2026-12-23取得）。未確認: 大きさ・色・季節・聞きなし・場所、多摩川中流域での見られ方。",
+  "source": "確認: ja.wikipedia「ワカケホンセイインコ」（日本で野生化している亜種のページ。日本語版に「ホンセイインコ」のページは無い）の環境（大木や街路樹に集団ねぐらをとる。都市部で野生化し定着）。https://ja.wikipedia.org/w/index.php?oldid=110059928（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（1年中）・環境（住宅地、公園、河川）・場所（樹木、電線、上空）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。確認: 国立環境研究所 侵入生物データベースの大きさ（全長約40cm。区分5のまま）・色（黄緑色、目の周りにオレンジ）。https://www.nies.go.jp/biodiversity/invasive/DB/detail/20090.html（2027-01-01取得）。未確認: 聞きなし（引いた資料に文字の表記が無い）。",
   "confidence": "partial",
   "times": [
    "morning",
@@ -2156,11 +2180,12 @@
   "onomatopoeia": [
    "ピーヒョロ",
    "キョロキョロ",
-   "ピーチュピ"
+   "ピーチュピ",
+   "ガビガビキョロロ"
   ],
   "note": "外来種。茂みから大きな声で鳴く。目の周りに白い線",
-  "source": "確認: ja.wikipedia「ガビチョウ」の大きさ（体長約22-25cm）・色（茶褐色から黄褐色。眼の周りに白い眉状の紋様）・季節（日本では留鳥）・環境（里山や、人家に近い低山の雑木林・藪、河原）。https://ja.wikipedia.org/w/index.php?oldid=109899545（2026-12-23取得）。未確認: 聞きなし・場所、多摩川中流域での見られ方。",
-  "confidence": "partial",
+  "source": "確認: ja.wikipedia「ガビチョウ」の大きさ（体長約22-25cm）・色（茶褐色から黄褐色。眼の周りに白い眉状の紋様）・季節（日本では留鳥）・環境（里山や、人家に近い低山の雑木林・藪、河原）。https://ja.wikipedia.org/w/index.php?oldid=109899545（2026-12-23取得）。確認: 世田谷区鳥類目録2020（多摩川中流域の下流寄り）の季節（一年中）・環境（川岸の樹木、草原、ささ藪）・場所（地面、樹木）・聞きなし（ガビガビキョロロ）。https://www.setagayatm.or.jp/wp/wp-content/uploads/2025/12/2020_birdslist.pdf（2027-01-01取得）。",
+  "confidence": "verified",
   "times": [
    "morning",
    "day"
@@ -2211,7 +2236,7 @@
   "onomatopoeia": [],
   "silent": true,
   "note": "鳥ではなくコウモリ。夕方から夜に、空を素早く不規則に飛ぶ小さな影。鳴き声は超音波で人には聞こえない",
-  "source": "確認: ja.wikipedia「アブラコウモリ」の大きさ（頭胴長38-60mm）・色（体毛は黒褐色から暗灰褐色）・季節（11月中ごろから3月中下旬まで冬眠。都市部では冬眠しない個体もいる）・環境（市街地を中心に平野部。河川の水面上や、田畑・駐車場の上を飛ぶ）。https://ja.wikipedia.org/w/index.php?oldid=112068877（2026-12-23取得）。未確認: 場所。聞きなしは、超音波で鳴くため、元から無い、多摩川中流域での見られ方。",
+  "source": "確認: ja.wikipedia「アブラコウモリ」の大きさ（頭胴長38-60mm）・色（体毛は黒褐色から暗灰褐色）・季節（11月中ごろから3月中下旬まで冬眠。都市部では冬眠しない個体もいる）・環境（市街地を中心に平野部。河川の水面上や、田畑・駐車場の上を飛ぶ）。https://ja.wikipedia.org/w/index.php?oldid=112068877（2026-12-23取得）。確認: ja.wikipedia「アブラコウモリ」の場所（家屋の瓦の下など、建物の隙間をねぐらにする）。https://ja.wikipedia.org/w/index.php?oldid=112068877（2027-01-01取得）。未確認: 多摩川中流域での季節（鳥類の目録の対象外で、全国の記述だけ）。聞きなしは、超音波で鳴くため、元から無い。",
   "confidence": "partial",
   "colors_minor": [
    "black",
