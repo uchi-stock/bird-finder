@@ -1,15 +1,21 @@
+import insectJson from "./data/insectSamples.json";
 import speciesJson from "./data/species.json";
 import { BEHAVIOR_LABEL, PLACE_LABEL } from "./domain/labels";
 import type { Behavior, Candidate, Color, Habitat, Place, Species, TimeSlot } from "./domain/types";
 
 // 画面の選択肢の定義（表示名・絵文字）と、画面で共通に使う小さな関数
 
+/** 鳥の種（バトル・ダミーの地図は、鳥だけを使う） */
 export const SPECIES = speciesJson as Species[];
+/** 昆虫の種。いまは、仕組みを確かめるための見本だけ（#378。本番のデータは#379） */
+export const INSECTS = insectJson as Species[];
+export const ALL_SPECIES: Species[] = [...SPECIES, ...INSECTS];
 
-/** 地図のピンに使う、種IDから表示名・絵文字を引く（コウモリ以外は鳥） */
+/** 地図のピンに使う、種IDから表示名・絵文字を引く */
 export function speciesLabel(id: string): { name: string; emoji: string } {
-  const sp = SPECIES.find((s) => s.species_id === id);
-  return { name: sp?.name_ja ?? id, emoji: id === "pipistrelle_bat" ? "🦇" : "🐦" };
+  const sp = ALL_SPECIES.find((s) => s.species_id === id);
+  const emoji = sp?.kind === "insect" ? "🐞" : "🐦";
+  return { name: sp?.name_ja ?? id, emoji: id === "pipistrelle_bat" ? "🦇" : emoji };
 }
 
 /** 鳴き声（オノマトペ）の入力欄の文字数の上限。鳥のデータの表記は最長11文字で、複数の聞こえ方を区切って書いても、数十文字で足りる。長い文字列で、判定が重くなるのを防ぐ（#353） */
@@ -23,6 +29,16 @@ export const SIZES = [
   { level: 5, ref: "ハト", cm: "約33cm", emoji: "🕊️" },
   { level: 6, ref: "カラス", cm: "約50cm", emoji: "🦉" },
   { level: 7, ref: "アオサギ", cm: "約90cm", emoji: "🦢" },
+];
+/** 昆虫の大きさの段階（体長。チョウは前翅長の2倍が目安）。#379の調査の提案を、暫定で使う */
+export const INSECT_SIZES = [
+  { level: 1, ref: "ナナホシテントウ", cm: "1cm未満", emoji: "🐞" },
+  { level: 2, ref: "カンタン", cm: "約1〜2cm", emoji: "🐜" },
+  { level: 3, ref: "ニイニイゼミ", cm: "約2〜3cm", emoji: "🐝" },
+  { level: 4, ref: "ミンミンゼミ", cm: "約3〜4cm", emoji: "🪰" },
+  { level: 5, ref: "アブラゼミ", cm: "約4〜6cm", emoji: "🪲" },
+  { level: 6, ref: "モンシロチョウ", cm: "約6〜8cm", emoji: "🦋" },
+  { level: 7, ref: "オオカマキリ", cm: "8cm以上", emoji: "🦗" },
 ];
 export const HABITAT_EMOJI: Record<Habitat, string> = { waterside: "🏞️", urban: "🏘️", woodland: "🌳", open: "🌾" };
 /** 出現頻度の表示名（暫定値。識別確率ではない） */

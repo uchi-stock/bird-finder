@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useKindDef } from "../kinds";
 import { getCoords } from "../location";
 import { clearHome, loadHome, saveHome } from "../storage";
 import type { LatLon } from "../domain/privacy";
@@ -8,6 +9,7 @@ export function PrivacySettings() {
   const [home, setHome] = useState<LatLon | null>(loadHome);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const { noun } = useKindDef();
 
   const register = async () => {
     setBusy(true);
@@ -42,7 +44,7 @@ export function PrivacySettings() {
         自宅の登録（共有から除外）
       </h2>
       <p className="hint">
-        自宅の周辺（約2km以内）で見つけた鳥は、みんなへの共有から自動で除外されます。登録した場所は、この端末の中にだけ保存し、送信しません。共有する位置も、端末の中で約1km四方にぼかしてからずらして送ります。
+        自宅の周辺（約2km以内）で見つけた{noun}は、みんなへの共有から自動で除外されます。登録した場所は、この端末の中にだけ保存し、送信しません。共有する位置も、端末の中で約1km四方にぼかしてからずらして送ります。
       </p>
       {home ? (
         <div className="row">
