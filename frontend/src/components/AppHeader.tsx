@@ -6,6 +6,7 @@ import { KINDS, useKindDef } from "../kinds";
 import formatBuildTime from "../shared/formatBuildTime.js";
 import { Emoji } from "./Emoji";
 import { HelpNotes } from "./HelpNotes";
+import { LoginMenu } from "./LoginMenu";
 import { PrivacySettings } from "./PrivacySettings";
 
 export type Tab = "search" | "dex" | "quiz" | "map";
@@ -32,7 +33,7 @@ interface Props {
  * 全画面で共通のヘッダー。アプリ名と、メニュー（☰）を持つ。
  * 画面の移動（探す・図鑑・クイズ・地図）は、メニューの一覧から行う（下部のボタンは廃止した。#199）。
  * 生きものの種別（鳥・昆虫）も、メニューで切り替える（#378）。鳥でないときは、見出しの横に種別の名前を出す。
- * メニューには、そのほか、画面をまたいで共通の操作（使い方と注意・自宅の登録）と、バージョンを置く。
+ * メニューには、そのほか、画面をまたいで共通の操作（使い方と注意・ログイン・自宅の登録）と、バージョンを置く。
  */
 export function AppHeader({ tab, onTab, caught, total, onKind }: Props) {
   const def = useKindDef();
@@ -103,6 +104,7 @@ export function AppHeader({ tab, onTab, caught, total, onKind }: Props) {
               <button className="menu-item" onClick={openHelp}>
                 使い方と注意
               </button>
+              <LoginMenu />
               <PrivacySettings />
               <p className="version" data-volatile="true">
                 v{__APP_VERSION__} ・ 更新: {formatBuildTime(__APP_BUILD_TIME__)}

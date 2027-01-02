@@ -27,6 +27,12 @@ check "CORS 許可したオリジン" "$ORIGIN" "$allow"
 other=$(curl -s -o /dev/null -D - --max-time 20 -X OPTIONS -H "Origin: https://example.com" -H "Access-Control-Request-Method: POST" "$URL/sightings" | grep -ci '^access-control-allow-origin: https://example.com')
 check "CORS 他のオリジンは許可しない" 0 "$other"
 
+# ログインの確認（正しいトークンは作れないため、拒否されることと、CORSの許可を確かめる）
+check "GET /me トークンなし" 401 "$(http "$URL/me")"
+check "GET /me 形の違うトークン" 401 "$(http -H 'Authorization: Bearer x.y.z' "$URL/me")"
+auth=$(curl -s -o /dev/null -D - --max-time 20 -X OPTIONS -H "Origin: $ORIGIN" -H "Access-Control-Request-Method: GET" -H "Access-Control-Request-Headers: authorization" "$URL/me" | grep -i '^access-control-allow-headers' | grep -ci 'authorization')
+check "CORS Authorizationヘッダーを許可" 1 "$auth"
+
 # 正しい投稿を1件送り、取得できることを確認する（太平洋の真ん中の点。確認後に削除する）
 today=$(date -u +%F)
 check "POST 正しい投稿" 201 "$(http -X POST -H 'Content-Type: application/json' -d "{\"speciesId\":\"sparrow\",\"date\":\"$today\",\"lat\":30.0,\"lon\":150.0}" "$URL/sightings")"

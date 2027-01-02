@@ -1462,6 +1462,20 @@ footer {
   gap: 8px;
 }
 
+/* ログイン（#372）。ボタンの幅は、ほかのメニュー項目とそろえる */
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Googleの公式ボタン（高さ40px）が出るまで、下の要素が動かないようにする */
+.login-google {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
 /* 鳥でない種別を選んでいるときの、見出しの横の名前（#378） */
 .kind-badge {
   flex: none;

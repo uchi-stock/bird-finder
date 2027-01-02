@@ -1,4 +1,4 @@
-# みんなが見つけた鳥の投稿・取得API（ログインなし）。API Gateway（HTTP API）+ Lambda + DynamoDB
+# みんなが見つけた鳥の投稿・取得API（ログインは任意。投稿・取得には要らない）。API Gateway（HTTP API）+ Lambda + DynamoDB
 service: bird-finder-api
 frameworkVersion: '4'
 
@@ -19,7 +19,7 @@ provider:
       allowedOrigins:
         - ${self:custom.allowedOrigin}
       allowedMethods: [GET, POST, OPTIONS]
-      allowedHeaders: [Content-Type]
+      allowedHeaders: [Content-Type, Authorization]
       maxAge: 3600
   environment:
     SIGHTINGS_TABLE: ${self:service}-${sls:stage}-sightings
@@ -28,6 +28,9 @@ provider:
     DAILY_LIMIT: ${self:custom.dailyLimit}
     # アクセス元（IP）のハッシュに混ぜる秘密の値。デプロイのたびにCDが新しく作る（コードやログには残さない）
     RATE_PEPPER: ${env:RATE_PEPPER, 'local-dev-pepper'}
+    # GoogleログインのOAuthクライアントID（公開してよい値）。空のあいだは、GET /me はすべて401になる。
+    # 有効にするときは、frontend/src/config.ts の GOOGLE_CLIENT_ID にも、同じ値を入れる
+    GOOGLE_CLIENT_ID: ""
   iam:
     role:
       statements:
@@ -43,6 +46,7 @@ package:
     - '!**'
     - 'src/**'
     - '!src/**/*.test.js'
+    - '!src/**/*.testKeys.js'
 
 functions:
   postSighting:
@@ -57,6 +61,12 @@ functions:
       - httpApi:
           method: GET
           path: /sightings
+  getMe:
+    handler: src/handlers/getMe.handler
+    events:
+      - httpApi:
+          method: GET
+          path: /me
 
 resources:
   # Serverlessが作るHTTP APIのステージに、既定の流量制限を加える（毎秒10件・瞬間20件。個人利用の規模に十分で、暴走時の請求を抑える）。
