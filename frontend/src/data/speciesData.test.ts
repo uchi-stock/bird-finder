@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { BEHAVIOR_LABEL, HABITAT_LABEL, PLACE_LABEL, SEASON_LABEL, TIME_LABEL } from "../domain/labels";
+import insectsJson from "./insects.json";
 import speciesJson from "./species.json";
 
 // 鳥種データの出典・確度を段階的に確認していくための整合性チェック（issue #68）。
 // partial/verifiedへ上げる際は、出典（URL付き）を必ず記録すること。
-describe("species.json", () => {
-  const species = speciesJson as Array<Record<string, unknown>>;
+// 昆虫のデータ（issue #379）も、同じ形なので、同じ検査をする
+describe.each([
+  ["species.json", speciesJson],
+  ["insects.json", insectsJson],
+])("%s", (_file, json) => {
+  const species = json as Array<Record<string, unknown>>;
 
   it("species_idが重複していない", () => {
     const ids = species.map((s) => s.species_id);
