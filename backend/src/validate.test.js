@@ -49,7 +49,9 @@ describe("validateSighting（投稿の検証）", () => {
 
 describe("受け付ける種の一覧", () => {
   it("フロントエンドの種データと一致している（種を足したらこちらも更新する）", () => {
-    const front = JSON.parse(readFileSync(new URL("../../frontend/src/data/species.json", import.meta.url), "utf-8")).map((s) => s.species_id);
+    // 鳥と、昆虫の見本（#378）の、両方の種を受け付ける
+    const read = (name) => JSON.parse(readFileSync(new URL(`../../frontend/src/data/${name}`, import.meta.url), "utf-8"));
+    const front = [...read("species.json"), ...read("insectSamples.json")].map((s) => s.species_id);
     const back = JSON.parse(readFileSync(new URL("./species.json", import.meta.url), "utf-8"));
     expect([...back].sort()).toEqual([...front].sort());
   });

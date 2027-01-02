@@ -4,7 +4,7 @@ import { largeImageUrl } from "../domain/habitat";
 import { retryPhoto, useFlightPhoto, usePhoto, usePhotoFailed } from "../photo";
 import { useModal } from "../hooks/useModal";
 import { Emoji } from "./Emoji";
-import { SPECIES } from "../options";
+import { ALL_SPECIES } from "../options";
 import { FlightImg, ThumbImg } from "./ThumbImg";
 
 interface PhotoProps {
@@ -22,7 +22,8 @@ interface PhotoProps {
 
 /** 1枚目（ベース）の姿の名前。水に浮かぶ鳥（鳥のデータの行動に「泳ぐ」がある）は「浮かぶ姿」、それ以外は「立ち姿」 */
 export function poseLabel(scientificName?: string): string {
-  const sp = scientificName ? SPECIES.find((s) => s.scientific_name === scientificName) : undefined;
+  const sp = scientificName ? ALL_SPECIES.find((s) => s.scientific_name === scientificName) : undefined;
+  if (sp?.kind === "insect") return "姿";
   return sp?.behaviors.includes("swimming") ? "浮かぶ姿" : "立ち姿";
 }
 

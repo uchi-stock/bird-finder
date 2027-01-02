@@ -7,30 +7,36 @@ import { buildSituationRound } from "../domain/situationQuiz";
 import type { Species } from "../domain/types";
 import { useOnline } from "../hooks/useOnline";
 import { speaksOnCorrect, useQuizAudio } from "../hooks/useQuizAudio";
-import { SPECIES, SIZES } from "../options";
+import { useKindDef, type KindDef } from "../kinds";
 import { fetchPhoto, type BirdPhoto } from "../photo";
 import { loadQuizStats, saveQuizStats, type QuizStats } from "../storage";
 import { CatchButton } from "./CatchButton";
+import { DoNotTouch } from "./DoNotTouch";
 import { PhotoCallPlay, PhotoChoicePlay, type PlayProps } from "./QuizPlay";
 import { QuizIntro, QuizLoading, QuizResult, ROUND_SIZE } from "./QuizScreens";
 
 // 鳴き声のクイズは、音源が見つからない鳥を飛ばして別の問題に差し替えるため、予備の問題を多めに作る。
 // 写真→鳴き声は、4つの選択肢すべての音源が必要なため、飛ばす問題が増える。予備をさらに多めに作る
 const RESERVE: Record<QuizKind, number> = { name: 0, situation: 0, call: 6, photoCall: 12 };
-const byId = new Map(SPECIES.map((s) => [s.species_id, s]));
 
 type Phase = "intro" | "loading" | "playing" | "result" | "unavailable";
 
 /** 写真を取得できた鳥だけを、出題の対象にする（取得済みの写真はキャッシュされる） */
-async function fetchAllPhotos(): Promise<Map<string, BirdPhoto>> {
+async function fetchAllPhotos(species: Species[]): Promise<Map<string, BirdPhoto>> {
   const got = new Map<string, BirdPhoto>();
   await Promise.all(
-    SPECIES.map(async (s) => {
+    species.map(async (s) => {
       const p = await fetchPhoto(s.name_ja);
       if (p) got.set(s.species_id, p);
     }),
   );
   return got;
+}
+
+/** 出題の対象。鳴き声を聞く問題では、鳴かない昆虫を除く（選択肢に混ざると、問題を作れないため） */
+function candidatesFor(def: KindDef, mode: QuizKind, photos: Map<string, BirdPhoto>): Species[] {
+  const needsCall = def.kind === "insect" && (mode === "call" || mode === "photoCall");
+  return def.species.filter((s) => photos.has(s.species_id) && !(needsCall && s.silent));
 }
 
 function makeQuestions(mode: QuizKind, candidates: Species[], prefer: string[]): QuizQuestion[] {
@@ -65,9 +71,11 @@ interface QuizProps {
 
 export function Quiz({ collection, onCatch, onShare }: QuizProps) {
   const online = useOnline();
+  const def = useKindDef();
+  const byId = useMemo(() => new Map(def.species.map((s) => [s.species_id, s])), [def]);
   const [phase, setPhase] = useState<Phase>("intro");
   const [kind, setKind] = useState<QuizKind>("name");
-  const [stats, setStats] = useState<QuizStats>(loadQuizStats);
+  const [stats, setStats] = useState<QuizStats>(() => loadQuizStats(def.kind));
   const [photos, setPhotos] = useState<Map<string, BirdPhoto>>(new Map());
   const [round, setRound] = useState<QuizQuestion[]>([]);
   const [index, setIndex] = useState(0);
@@ -94,9 +102,9 @@ export function Quiz({ collection, onCatch, onShare }: QuizProps) {
       if (mode === "call" || mode === "photoCall") unlockAudio();
       setKind(mode);
       setPhase("loading");
-      const got = await fetchAllPhotos();
+      const got = await fetchAllPhotos(def.species);
       setPhotos(got);
-      const questions = makeQuestions(mode, SPECIES.filter((s) => got.has(s.species_id)), review ? Object.keys(stats.wrong) : []);
+      const questions = makeQuestions(mode, candidatesFor(def, mode, got), review ? Object.keys(stats.wrong) : []);
       if (questions.length === 0) {
         setPhase("unavailable");
         return;
@@ -111,13 +119,13 @@ export function Quiz({ collection, onCatch, onShare }: QuizProps) {
       resetAudio();
       setPhase("playing");
     },
-    [stats.wrong, resetAudio],
+    [stats.wrong, resetAudio, def],
   );
 
   // ラウンドの終了: 成績を保存する（正解した鳥は復習の対象から外し、間違えた鳥を足す）
   const finish = (finalScore: number, finalMissed: string[], asked: QuizQuestion[]) => {
     const updated = recordRound(stats, kind, finalScore, finalMissed, asked);
-    saveQuizStats(updated);
+    saveQuizStats(updated, def.kind);
     setStats(updated);
     audio.halt();
     setPhase("result");
@@ -180,6 +188,7 @@ export function Quiz({ collection, onCatch, onShare }: QuizProps) {
   const caption = (
     <>
       <p className="note">{answer.note}</p>
+      <DoNotTouch species={answer} />
       {picked === question.answerId && <CatchButton speciesId={answer.species_id} collection={collection} onCatch={onCatch} onShare={onShare} />}
     </>
   );
@@ -193,7 +202,7 @@ export function Quiz({ collection, onCatch, onShare }: QuizProps) {
     limit,
     score,
     note,
-    sizeLabel: SIZES.find((s) => s.level === answer.size_level)?.cm,
+    sizeLabel: def.sizes.find((s) => s.level === answer.size_level)?.cm,
     caption,
     hasNext,
     audio,

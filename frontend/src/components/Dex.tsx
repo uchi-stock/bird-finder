@@ -2,7 +2,7 @@ import { useState } from "react";
 import { caughtCount, type Collection } from "../domain/collection";
 import type { Species } from "../domain/types";
 import type { NowPlaying } from "../hooks/useCallPlayer";
-import { SPECIES } from "../options";
+import { collectionOfKind, useKindDef } from "../kinds";
 import { canSaveToStorage } from "../storage";
 import { Photo } from "./Photo";
 import { SpeciesList } from "./SpeciesList";
@@ -17,15 +17,16 @@ interface Props {
 }
 
 export function Dex({ collection, now, onPlay, onStop, isActive }: Props) {
-  const total = SPECIES.length;
-  const got = caughtCount(collection);
+  const { kind, species, words } = useKindDef();
+  const total = species.length;
+  const got = caughtCount(collectionOfKind(collection, kind));
   // 集めた鳥（捕まえた順に埋まる）／全種の一覧（デバッグ・図鑑用）
   const [view, setView] = useState<"got" | "all">("got");
   return (
     <section>
       <h2>図鑑</h2>
       <p className="hint">
-        {got} / {total} 種を捕まえた
+        {got} / {total} {words.dexCount}
       </p>
       {!canSaveToStorage() && <p className="hint warn">この端末の設定では、図鑑を保存できません（プライベートブラウズ等）。</p>}
       <div className="bar">
@@ -33,7 +34,7 @@ export function Dex({ collection, now, onPlay, onStop, isActive }: Props) {
       </div>
       <div className="dex-view" role="group" aria-label="図鑑の表示">
         <button type="button" className={view === "got" ? "on" : ""} aria-pressed={view === "got"} onClick={() => setView("got")}>
-          集めた鳥
+          {words.dexGot}
         </button>
         <button type="button" className={view === "all" ? "on" : ""} aria-pressed={view === "all"} onClick={() => setView("all")}>
           全種の一覧
@@ -43,7 +44,7 @@ export function Dex({ collection, now, onPlay, onStop, isActive }: Props) {
         <SpeciesList collection={collection} now={now} onPlay={onPlay} onStop={onStop} isActive={isActive} />
       ) : (
         <ul className="dex">
-          {SPECIES.map((s) => {
+          {species.map((s) => {
             const c = collection[s.species_id];
             return (
               <li key={s.species_id} className={c ? "got" : "lock"}>

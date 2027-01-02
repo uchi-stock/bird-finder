@@ -1,6 +1,7 @@
-import { useRef, useState } from "react";
-import { fetchCallAudio, playAudio, stopAudio, unlockAudio, type CallAudio } from "../callAudio";
+import { useEffect, useRef, useState } from "react";
+import { playAudio, stopAudio, unlockAudio, type CallAudio } from "../callAudio";
 import type { Species } from "../domain/types";
+import { fetchSpeciesAudio } from "../speciesAudio";
 import { isOnlineNow } from "./useOnline";
 
 export type NowPlaying = { id: string; name: string; status: "loading" | "playing" | "none" | "error" | "offline"; info?: CallAudio };
@@ -10,6 +11,14 @@ export function useCallPlayer() {
   const [now, setNow] = useState<NowPlaying | null>(null);
   // 別の鳥をタップしたとき、古い取得結果を捨てるための番号（描画に使わないのでrefで持つ）
   const playToken = useRef(0);
+  // 画面ごと作り直すとき（生きものの種別の切り替え）に、再生を残さない
+  useEffect(
+    () => () => {
+      playToken.current++;
+      stopAudio();
+    },
+    [],
+  );
   // iOS対策: 解錠（unlockAudio）は、タップの同期処理内（最初のawaitより前）で行う。この順序を変えないこと
   const onPlay = async (sp: Species) => {
     if (now?.id === sp.species_id && (now.status === "playing" || now.status === "loading")) {
@@ -25,7 +34,7 @@ export function useCallPlayer() {
       return;
     }
     setNow({ id: sp.species_id, name: sp.name_ja, status: "loading" });
-    const info = await fetchCallAudio(sp.scientific_name);
+    const info = await fetchSpeciesAudio(sp);
     if (token !== playToken.current) return; // 別の鳥をタップした
     if (!info) {
       setNow({ id: sp.species_id, name: sp.name_ja, status: "none" });

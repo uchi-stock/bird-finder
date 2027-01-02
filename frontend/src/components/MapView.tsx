@@ -4,6 +4,7 @@ import type { MapPoint } from "../domain/sightings";
 import type { LatLon } from "../domain/privacy";
 import type { Bounds } from "../domain/shared";
 import type { DummyPoint } from "../domain/dummySpots";
+import { useKindDef } from "../kinds";
 
 interface Props {
   points: MapPoint[];
@@ -149,6 +150,7 @@ interface NotesProps {
 
 /** 地図の上に出す案内（読み込みの失敗・取得中・記録が無い・位置が取れなかった・現在地の失敗）。出す順番は、この並び */
 function MapNotes({ mapError, mode, shared, hasDummy, pointCount, withoutLocation, msg }: NotesProps) {
+  const { words } = useKindDef();
   return (
     <>
       {mapError && (
@@ -159,7 +161,7 @@ function MapNotes({ mapError, mode, shared, hasDummy, pointCount, withoutLocatio
       {!mapError && mode === "all" && shared && <SharedNote shared={shared} hasDummy={hasDummy} />}
       {!mapError && mode === "mine" && pointCount === 0 && (
         <p className="map-note" role="status">
-          見つけた場所つきの記録がありません。鳥を捕まえると、見つけた場所（約1kmにぼかした位置）がここに出ます。
+          見つけた場所つきの記録がありません。{words.mapEmpty}
         </p>
       )}
       {withoutLocation > 0 && <p className="map-note small">位置が取れなかった記録が{withoutLocation}件あります（地図には出ません）。</p>}

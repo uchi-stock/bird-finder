@@ -1476,6 +1476,33 @@ footer {
   min-height: 44px;
 }
 
+/* 鳥でない種別を選んでいるときの、見出しの横の名前（#378） */
+.kind-badge {
+  flex: none;
+  margin-right: auto;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.kind-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.kind-switch .menu-item {
+  text-align: center;
+}
+
+/* 毒などがある種の詳細の一言 */
+.no-touch {
+  margin: 4px 0;
+  font-weight: bold;
+}
+
 /* クイズ */
 .quiz-name {
   margin: 4px 0;
