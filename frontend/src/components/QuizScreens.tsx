@@ -1,6 +1,7 @@
 import type { Species } from "../domain/types";
 import type { QuizKind } from "../domain/quiz";
 import { bestOf, hasAnyBest } from "../domain/quizStats";
+import { useKindDef } from "../kinds";
 import type { QuizStats } from "../storage";
 import { Photo } from "./Photo";
 
@@ -18,6 +19,7 @@ interface IntroProps {
 
 /** クイズの種類を選ぶ画面 */
 export function QuizIntro({ stats, unavailable, online, wrongCount, onStart }: IntroProps) {
+  const { noun } = useKindDef();
   return (
     <section className="quiz">
       <h2>クイズ</h2>
@@ -44,7 +46,7 @@ export function QuizIntro({ stats, unavailable, online, wrongCount, onStart }: I
         {!online && <p className="hint">鳴き声のクイズは、オフラインでは使えません（音源を通信で取得するため）。</p>}
         {wrongCount > 0 && (
           <button type="button" onClick={() => onStart("name", true)}>
-            間違えた鳥を復習（{wrongCount}種）
+            間違えた{noun}を復習（{wrongCount}種）
           </button>
         )}
       </div>
@@ -78,6 +80,7 @@ interface ResultProps {
 
 /** ラウンドの結果の画面 */
 export function QuizResult({ score, answered, kind, stats, missed, wrongCount, onStart, onMenu }: ResultProps) {
+  const { noun } = useKindDef();
   return (
     <section className="quiz">
       <h2>結果</h2>
@@ -87,7 +90,7 @@ export function QuizResult({ score, answered, kind, stats, missed, wrongCount, o
       <p className="hint">最高: {bestOf(stats, kind)}問正解</p>
       {missed.length > 0 && (
         <>
-          <h3>間違えた鳥</h3>
+          <h3>間違えた{noun}</h3>
           <ul className="quiz-missed">
             {missed.map((s) => (
               <li key={s.species_id}>
@@ -104,7 +107,7 @@ export function QuizResult({ score, answered, kind, stats, missed, wrongCount, o
         </button>
         {wrongCount > 0 && (
           <button type="button" onClick={() => onStart("name", true)}>
-            間違えた鳥を復習（{wrongCount}種）
+            間違えた{noun}を復習（{wrongCount}種）
           </button>
         )}
         <button type="button" onClick={onMenu}>

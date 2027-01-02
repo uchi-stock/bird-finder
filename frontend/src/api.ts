@@ -69,3 +69,14 @@ function isSharedItem(value: unknown): value is SharedItem {
     item.lon <= 154
   );
 }
+
+/** GoogleのIDトークンを、サーバーで確かめる。トークンは、このリクエストに付けるだけで、保存しない */
+export async function verifyLogin(idToken: string): Promise<void> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/me`, { headers: { Authorization: `Bearer ${idToken}` } });
+  } catch {
+    throw new Error("ログインできませんでした（通信を確認してください）");
+  }
+  if (res.status !== 200) throw new Error("ログインできませんでした");
+}

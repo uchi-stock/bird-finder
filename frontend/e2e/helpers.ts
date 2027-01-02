@@ -13,6 +13,7 @@ const BLOCKED_HOSTS = [
   "overpass.private.coffee",
   "maps.mail.ru",
   "nominatim.openstreetmap.org",
+  "accounts.google.com",
   "maps.googleapis.com",
   "maps.gstatic.com",
   "cyberjapandata.gsi.go.jp",

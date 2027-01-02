@@ -1,0 +1,269 @@
+[
+ {
+  "species_id": "large_brown_cicada",
+  "kind": "insect",
+  "name_ja": "アブラゼミ",
+  "scientific_name": "Graptopsaltria nigrofuscata",
+  "family": "セミ科",
+  "stage": "adult",
+  "size_level": 5,
+  "size_mm": {
+   "min": 56,
+   "max": 60,
+   "measure": "body"
+  },
+  "colors": [
+   "brown",
+   "black"
+  ],
+  "colors_minor": [],
+  "behaviors": [],
+  "places": [
+   "tree"
+  ],
+  "habitats": [
+   "urban",
+   "woodland"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "times": [
+   "day",
+   "evening"
+  ],
+  "onomatopoeia": [
+   "ジジジジ",
+   "ジリジリ"
+  ],
+  "silent": false,
+  "abundance": "very_common",
+  "similar": [
+   "robust_cicada"
+  ],
+  "do_not_touch": false,
+  "note": "翅が不透明な褐色のセミ。午後から日没後によく鳴く",
+  "source": "確認: 国土交通省の多摩川の河川水辺の国勢調査（陸上の昆虫の確認種一覧、2009年度）で、多摩川水系（支流の浅川を含む）での確認と科。https://www.ktr.mlit.go.jp/ktr_content/content/000057849.pdf（2027-01-01取得）。確認: ja.wikipedia「アブラゼミ」の大きさ・色・出現時期（7〜9月上旬）・鳴く時間帯・鳴き声・都市部に多いこと。https://ja.wikipedia.org/w/index.php?oldid=111312026（2027-01-01取得）。暫定: 大きさ・場所・環境・出現しやすさ・似た種（引いた資料に、記述が無いか、足りない）。",
+  "confidence": "partial",
+  "provisional": [
+   "size",
+   "places",
+   "habitats",
+   "abundance",
+   "similar"
+  ]
+ },
+ {
+  "species_id": "robust_cicada",
+  "kind": "insect",
+  "name_ja": "ミンミンゼミ",
+  "scientific_name": "Hyalessa maculaticollis",
+  "family": "セミ科",
+  "stage": "adult",
+  "size_level": 4,
+  "size_mm": {
+   "min": 33,
+   "max": 36,
+   "measure": "body"
+  },
+  "colors": [
+   "black",
+   "green"
+  ],
+  "colors_minor": [
+   "blue",
+   "white"
+  ],
+  "behaviors": [],
+  "places": [
+   "tree"
+  ],
+  "habitats": [
+   "woodland",
+   "urban"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "times": [
+   "morning",
+   "day"
+  ],
+  "onomatopoeia": [
+   "ミーンミンミンミー"
+  ],
+  "silent": false,
+  "abundance": "common",
+  "similar": [
+   "large_brown_cicada"
+  ],
+  "do_not_touch": false,
+  "note": "黒地に緑や水色の模様があるセミ。午前中によく鳴く",
+  "source": "確認: 国土交通省の多摩川の河川水辺の国勢調査（陸上の昆虫の確認種一覧、2009年度）で、多摩川水系（支流の浅川を含む）での確認と科。https://www.ktr.mlit.go.jp/ktr_content/content/000057849.pdf（2027-01-01取得）。確認: ja.wikipedia「ミンミンゼミ」の大きさ・色・森林性・出現時期（7〜9月上旬）・鳴く時間帯・鳴き声。https://ja.wikipedia.org/w/index.php?oldid=110874976（2027-01-01取得）。暫定: 場所・環境・出現しやすさ・似た種（引いた資料に、記述が無いか、足りない）。",
+  "confidence": "partial",
+  "provisional": [
+   "places",
+   "habitats",
+   "abundance",
+   "similar"
+  ]
+ },
+ {
+  "species_id": "walker_cicada",
+  "kind": "insect",
+  "name_ja": "ツクツクボウシ",
+  "scientific_name": "Meimuna opalifera",
+  "family": "セミ科",
+  "stage": "adult",
+  "size_level": 4,
+  "size_mm": {
+   "min": 30,
+   "max": 30,
+   "measure": "body"
+  },
+  "colors": [
+   "black",
+   "green"
+  ],
+  "colors_minor": [],
+  "behaviors": [],
+  "places": [
+   "tree"
+  ],
+  "habitats": [
+   "woodland",
+   "urban"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "times": [
+   "day",
+   "evening"
+  ],
+  "onomatopoeia": [
+   "ツクツクボーシ",
+   "オーシツクツク"
+  ],
+  "silent": false,
+  "abundance": "common",
+  "similar": [],
+  "do_not_touch": false,
+  "note": "夏の終わりに声が目立つ、細身のセミ",
+  "source": "確認: 国土交通省の多摩川の河川水辺の国勢調査（陸上の昆虫の確認種一覧、2009年度）で、多摩川水系（支流の浅川を含む）での確認と科。https://www.ktr.mlit.go.jp/ktr_content/content/000057849.pdf（2027-01-01取得）。確認: ja.wikipedia「ツクツクボウシ」の大きさ（30mm前後）・色・環境・出現時期（7〜10月上旬）・鳴く時間帯・似た種。https://ja.wikipedia.org/w/index.php?oldid=111937200（2027-01-01取得）。暫定: 場所・鳴き声のオノマトペ・出現しやすさ（引いた資料に、記述が無いか、足りない）。",
+  "confidence": "partial",
+  "provisional": [
+   "places",
+   "onomatopoeia",
+   "abundance"
+  ]
+ },
+ {
+  "species_id": "emma_field_cricket",
+  "kind": "insect",
+  "name_ja": "エンマコオロギ",
+  "scientific_name": "Teleogryllus emma",
+  "family": "コオロギ科",
+  "stage": "adult",
+  "size_level": 3,
+  "size_mm": {
+   "min": 26,
+   "max": 32,
+   "measure": "body"
+  },
+  "colors": [
+   "black",
+   "brown"
+  ],
+  "colors_minor": [],
+  "behaviors": [],
+  "places": [
+   "ground",
+   "grass"
+  ],
+  "habitats": [
+   "open",
+   "urban"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "times": [
+   "night",
+   "day"
+  ],
+  "onomatopoeia": [
+   "コロコロリー",
+   "キリリリー"
+  ],
+  "silent": false,
+  "abundance": "very_common",
+  "similar": [],
+  "do_not_touch": false,
+  "note": "身近で大きいコオロギ。秋が深まると昼も鳴く",
+  "source": "確認: 国土交通省の多摩川の河川水辺の国勢調査（陸上の昆虫の確認種一覧、2009年度）で、多摩川水系（支流の浅川を含む）での確認と科。https://www.ktr.mlit.go.jp/ktr_content/content/000057849.pdf（2027-01-01取得）。確認: ja.wikipedia「エンマコオロギ」の大きさ・色・草の陰にいること・出現時期（8〜11月）・鳴く時間帯・鳴き声。https://ja.wikipedia.org/w/index.php?oldid=111681227（2027-01-01取得）。暫定: 環境・出現しやすさ・似た種（引いた資料に、記述が無いか、足りない）。",
+  "confidence": "partial",
+  "provisional": [
+   "habitats",
+   "abundance",
+   "similar"
+  ]
+ },
+ {
+  "species_id": "asian_giant_hornet",
+  "kind": "insect",
+  "name_ja": "オオスズメバチ",
+  "scientific_name": "Vespa mandarinia",
+  "family": "スズメバチ科",
+  "stage": "adult",
+  "size_level": 4,
+  "size_mm": {
+   "min": 27,
+   "max": 39,
+   "measure": "body"
+  },
+  "colors": [
+   "yellow",
+   "black"
+  ],
+  "colors_minor": [
+   "brown"
+  ],
+  "behaviors": [],
+  "places": [
+   "tree",
+   "ground",
+   "sky"
+  ],
+  "habitats": [
+   "woodland"
+  ],
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "times": [
+   "day",
+   "night"
+  ],
+  "onomatopoeia": [],
+  "silent": true,
+  "abundance": "uncommon",
+  "similar": [],
+  "do_not_touch": true,
+  "note": "大きなハチ。刺されると危険。カチカチと音を出したら離れる",
+  "source": "確認: 国土交通省の多摩川の河川水辺の国勢調査（陸上の昆虫の確認種一覧、2009年度）で、多摩川水系（支流の浅川を含む）での確認と科。https://www.ktr.mlit.go.jp/ktr_content/content/000057849.pdf（2027-01-01取得）。確認: ja.wikipedia「オオスズメバチ」の大きさ（働きバチ）・色・巣の場所・活動時間・毒性。https://ja.wikipedia.org/w/index.php?oldid=111715046（2027-01-01取得）。確認: 大田区「スズメバチとアシナガバチ」（スズメバチ類全般）の活動する時期（4月下旬〜）。https://www.city.ota.tokyo.jp/seikatsu/hoken/eisei/sumai_soudan/hati/suzume-asinagabati.html（2027-01-01取得）。暫定: 場所・環境・出現しやすさ・似た種（引いた資料に、記述が無いか、足りない）。",
+  "confidence": "partial",
+  "provisional": [
+   "places",
+   "habitats",
+   "abundance",
+   "similar"
+  ]
+ }
+]

@@ -7,6 +7,7 @@
     { "source": "shared/e2e/screenshot.js", "target": "frontend/e2e/screenshot.js" }
   ],
   "copies": [
+    { "source": "shared/lambda/bearerToken.js", "target": "backend/src/shared/bearerToken.js" },
     { "source": "shared/lambda/dailyRateLimit.js", "target": "backend/src/shared/dailyRateLimit.js" },
     { "source": "shared/lambda/httpResponse.js", "target": "backend/src/shared/httpResponse.js" }
   ]

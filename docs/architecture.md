@@ -5,7 +5,7 @@
 ## 全体
 
 - `frontend/`: Vite・React・TypeScriptで作る、PWA。GitHub Pagesで配信する
-- `backend/`: 共有の地図のためだけのバックエンド。AWS（API Gateway・Lambda・DynamoDB）。ログインは無い
+- `backend/`: 共有の地図と、任意ログインの確認のためのバックエンド。AWS（API Gateway・Lambda・DynamoDB）
 - `dev-standards/`: 開発共通の規約（Gitのsubmodule）。CIの共通部品と、規約のファイルを持つ
 
 ## frontend/src のディレクトリ
@@ -17,7 +17,7 @@
 - `shared/`: 画面に依存しない、小さな共通の部品（ビルド時刻の整形など）
 - 直下のファイルは、3種類に分かれる
   - アプリの入口: `main.tsx`・`App.tsx`
-  - 外部とのやり取り: `api.ts`・`photo.ts`・`callAudio.ts`・`googleMaps.ts`・`location.ts`
+  - 外部とのやり取り: `api.ts`・`photo.ts`・`callAudio.ts`・`googleMaps.ts`・`googleSignIn.ts`・`location.ts`
   - 端末内の保存: `storage.ts`
 
 ## 依存の向き
@@ -36,12 +36,12 @@
 
 - `frontend/`と`backend/`は、互いにimportしない。dependency-cruiserが検知する
 - 両者に共通の約束（投稿の項目・タイルの大きさ0.05度など）は、それぞれが、自分の側に持つ。同じ規則を、両側のコードに、書き写している
-- 通信は、HTTPのAPI（`POST /sightings`・`GET /sightings`）だけで行う
+- 通信は、HTTPのAPI（`POST /sightings`・`GET /sightings`・`GET /me`）だけで行う
 
 ## backend/src のディレクトリ
 
-- `handlers/`: Lambdaの入口。`postSighting.js`（投稿）と`getSightings.js`（取得）
-- `shared/`: 入口で共通して使う部品（HTTPの応答・1日の投稿数の上限）
+- `handlers/`: Lambdaの入口。`postSighting.js`（投稿）・`getSightings.js`（取得）・`getMe.js`（ログインの確認）
+- `shared/`: 入口で共通して使う部品（HTTPの応答・1日の投稿数の上限・GoogleのIDトークンの検証）
 - `validate.js`・`tile.js`: 入力の検証と、位置のタイルへの丸め。純粋な関数（`species.json`は、鳥の識別子の一覧）
 - `ops/`: 運用者が、不正な投稿を消すときの計画づくり（純粋な関数）。区画と日付が必須で、全件は消せない
 

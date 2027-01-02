@@ -2,8 +2,10 @@ import { useState } from "react";
 import type { Collection } from "../domain/collection";
 import type { Candidate, Species } from "../domain/types";
 import type { NowPlaying } from "../hooks/useCallPlayer";
+import { useKindDef } from "../kinds";
 import { closeness } from "../options";
 import { CatchButton } from "./CatchButton";
+import { DoNotTouch } from "./DoNotTouch";
 import { Photo } from "./Photo";
 import { PlayButton } from "./PlayButton";
 import { PlayStatus } from "./PlayStatus";
@@ -27,6 +29,7 @@ interface Props {
 export function ResultList({ results, inputForResults, flying, reset, now, onPlay, onStop, isActive, collection, onCatch, onShare }: Props) {
   // 拡大表示中の候補
   const [zoomId, setZoomId] = useState<string | null>(null);
+  const { noun, words } = useKindDef();
   return (
           <div className="results-area">
             <div className="row between">
@@ -34,7 +37,7 @@ export function ResultList({ results, inputForResults, flying, reset, now, onPla
               <button className="link" onClick={reset}>入力をクリア</button>
             </div>
             {!inputForResults ? (
-              <p className="hint">上のカードを横にスライドして、覚えていることを1つ以上入力すると、近い鳥が表示されます。</p>
+              <p className="hint">上のカードを横にスライドして、覚えていることを1つ以上入力すると、近い{noun}が表示されます。</p>
             ) : (
               <>
                 {now && <PlayStatus now={now} />}
@@ -68,6 +71,7 @@ export function ResultList({ results, inputForResults, flying, reset, now, onPla
                               <>
                                 <span className="badge">{closeness(c)}</span>
                                 <p className="note">{c.species.note}</p>
+                                <DoNotTouch species={c.species} />
                                 <p className="note">鳴き声: {c.species.onomatopoeia.join(" / ") || "聞こえない"}</p>
                                 <p className="reasons">
                                   {c.matching.length > 0 && <span className="ok">一致: {c.matching.join("・")}</span>}
@@ -83,7 +87,7 @@ export function ResultList({ results, inputForResults, flying, reset, now, onPla
                           {/* 検索結果は、画像と近さ（段階の表示。確率ではない）だけ。詳細は拡大表示へ */}
                           <span className="badges">
                             {collection[c.species.species_id] && (
-                              <span className="caught" role="img" aria-label="捕獲済み">
+                              <span className="caught" role="img" aria-label={words.mark}>
                                 ✅
                               </span>
                             )}
@@ -94,7 +98,7 @@ export function ResultList({ results, inputForResults, flying, reset, now, onPla
                     </li>
                   ))}
                 </ol>
-                {results.length === 0 && <p className="hint">近い鳥が見つかりませんでした。入力を減らすか、別の特徴に変えてみてください。</p>}
+                {results.length === 0 && <p className="hint">近い{noun}が見つかりませんでした。入力を減らすか、別の特徴に変えてみてください。</p>}
               </>
             )}
           </div>

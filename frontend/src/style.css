@@ -1462,6 +1462,47 @@ footer {
   gap: 8px;
 }
 
+/* ログイン（#372）。ボタンの幅は、ほかのメニュー項目とそろえる */
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Googleの公式ボタン（高さ40px）が出るまで、下の要素が動かないようにする */
+.login-google {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
+/* 鳥でない種別を選んでいるときの、見出しの横の名前（#378） */
+.kind-badge {
+  flex: none;
+  margin-right: auto;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.kind-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.kind-switch .menu-item {
+  text-align: center;
+}
+
+/* 毒などがある種の詳細の一言 */
+.no-touch {
+  margin: 4px 0;
+  font-weight: bold;
+}
+
 /* クイズ */
 .quiz-name {
   margin: 4px 0;
